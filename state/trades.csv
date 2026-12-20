@@ -1,0 +1,38 @@
+zeit_utc,agent,coin,seite,menge,kurs,wert_usdt,gebuehr,grund
+2026-12-20 17:22,trend,AVAX,BUY,4.492173,6.011005,27.00,0.0405,Trend 1/4
+2026-12-20 17:22,trend,ADA,BUY,193.65361,0.1326325,25.68,0.0385,Trend 1/4
+2026-12-20 17:22,trend,ETH,BUY,0.014989501,1545.0935,23.16,0.0347,Trend 1/4
+2026-12-20 17:22,trend,LINK,BUY,3.2354468,7.910903,25.60,0.0384,Trend 1/4
+2026-12-20 17:22,meme_trend,BONK,BUY,24726517,2.01201e-06,49.75,0.0746,Trend 2/4
+2026-12-20 17:22,meme_trend,DOGE,BUY,1007.7109,0.04936932,49.75,0.0746,Trend 2/4
+2026-12-20 17:22,meme_trend,FLOKI,BUY,3123840.3,1.592591e-05,49.75,0.0746,Trend 2/4
+2026-12-20 17:22,meme_trend,PEPE,BUY,24049753,4.06406e-06,97.74,0.1466,Trend 4/4
+2026-12-20 17:22,meme_trend,PENGU,BUY,7496.2745,0.003318315,24.88,0.0373,Trend 1/4
+2026-12-20 17:22,meme_trend,TRUMP,BUY,57.121943,0.753753,43.06,0.0646,Trend 2/4
+2026-12-20 17:22,meme_trend,SHIB,BUY,15629025,3.18318e-06,49.75,0.0746,Trend 2/4
+2026-12-20 17:22,meme_trend,WIF,BUY,214.7809,0.1158157,24.88,0.0373,Trend 1/4
+2026-12-20 17:22,hold_btc,BTC,BUY,0.021259145,46803.387,995.00,1.4925,Monatlich gleich verteilen
+2026-12-20 17:22,hold_majors,BNB,BUY,0.27507361,452.1517,124.38,0.1866,Monatlich gleich verteilen
+2026-12-20 17:22,hold_majors,AVAX,BUY,20.691216,6.011005,124.38,0.1866,Monatlich gleich verteilen
+2026-12-20 17:22,hold_majors,ADA,BUY,937.7415,0.1326325,124.38,0.1866,Monatlich gleich verteilen
+2026-12-20 17:22,hold_majors,ETH,BUY,0.080496744,1545.0935,124.38,0.1866,Monatlich gleich verteilen
+2026-12-20 17:22,hold_majors,BTC,BUY,0.0026573932,46803.387,124.38,0.1866,Monatlich gleich verteilen
+2026-12-20 17:22,hold_majors,LINK,BUY,15.721973,7.910903,124.38,0.1866,Monatlich gleich verteilen
+2026-12-20 17:22,hold_majors,SOL,BUY,2.0674002,60.1601,124.38,0.1866,Monatlich gleich verteilen
+2026-12-20 17:22,hold_majors,XRP,BUY,158.4831,0.784784,124.38,0.1866,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,1000SATS,BUY,10441239,5.95595e-06,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,ACT,BUY,8418.0724,0.00738738,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,BOME,BUY,143014.21,0.0004348344,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,BONK,BUY,30908147,2.01201e-06,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,DOGE,BUY,1259.6386,0.04936932,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,DOGS,BUY,2865561.6,2.170168e-05,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,FLOKI,BUY,3904800.4,1.592591e-05,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,NEIRO,BUY,1570012,3.960957e-05,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,MEME,BUY,181123.54,0.000343343,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,PEOPLE,BUY,14583.421,0.00426426,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,PEPE,BUY,15301816,4.06406e-06,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,PENGU,BUY,18740.686,0.003318315,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,TRUMP,BUY,82.503818,0.753753,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,SHIB,BUY,19536281,3.18318e-06,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,TURBO,BUY,135349.4,0.000459459,62.19,0.0933,Monatlich gleich verteilen
+2026-12-20 17:22,hold_memes,WIF,BUY,536.95224,0.1158157,62.19,0.0933,Monatlich gleich verteilen
