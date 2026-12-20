@@ -1,0 +1,401 @@
+"""Die Agenten der Liga. Jeder Agent hat eigenes Spielgeld und genau eine feste Regel.
+
+Die Parameter sind vorher festgelegt (Standardwerte aus Literatur und Praxis) und wurden NICHT
+auf die Testdaten optimiert. Optimieren wuerde den Backtest schoener machen, aber nicht die Zukunft.
+
+Schnittstelle:
+  prepare(series)                 -> Indikatoren einmal vorberechnen
+  decide(t, pf, equity, prices)   -> {coin: (ziel_gewicht, meta, grund)}; fehlende Coins bleiben wie sie sind
+"""
+import time
+
+from . import indicators as ind
+
+PERIODS_PER_YEAR = {"1h": 24 * 365, "4h": 6 * 365, "1d": 365}
+STEP_MS = {"1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}
+BARS_PER_DAY = {"1h": 24, "4h": 6, "1d": 1}
+
+
+def weekday(t_ms):
+    return time.gmtime(t_ms / 1000).tm_wday  # 0 = Montag
+
+
+class Agent:
+    key = ""
+    name = ""
+    timeframe = "1d"
+    universe = "majors"   # majors | memes | all
+    about = ""
+    max_positions = 99
+    min_history = 1
+
+    def coins(self, cfg):
+        if self.universe == "majors":
+            return list(cfg["majors"])
+        if self.universe == "memes":
+            return list(cfg["memes"])
+        return list(cfg["majors"]) + list(cfg["memes"])
+
+    def prepare(self, series):
+        self.s = series
+        self.x = {c: self.indicators(s) for c, s in series.items()}
+
+    def indicators(self, s):
+        return {}
+
+    def at(self, coin, t):
+        s = self.s.get(coin)
+        return None if s is None else s.idx.get(t)
+
+    def liquid(self, coin, i, min_usdt_per_day):
+        liq = self.x[coin].get("liq")
+        return liq is not None and liq[i] is not None and liq[i] >= min_usdt_per_day
+
+    def decide(self, t, pf, equity, prices):
+        return {}
+
+
+# ----------------------------------------------------------------------------------- Halten (Vergleich)
+class HoldAgent(Agent):
+    """Kaufen und halten, monatlich gleich verteilen. Der ehrliche Massstab fuer alle anderen."""
+
+    def __init__(self, key, name, universe, about, only=None):
+        self.key, self.name, self.universe, self.about, self.only = key, name, universe, about, only
+
+    def decide(self, t, pf, equity, prices):
+        # ohne gespeicherten Zustand: kaufen wenn leer, sonst nur am Monatsersten ausgleichen
+        if pf.pos and time.gmtime(t / 1000).tm_mday != 1:
+            return {}
+        avail = [c for c in self.s if self.at(c, t) is not None and (self.only is None or c in self.only)]
+        if not avail:
+            return {}
+        w = 0.995 / len(avail)
+        orders = {c: (w, None, "Monatlich gleich verteilen") for c in avail
+                  if abs(pf.weight(c, prices, equity) - w) > 0.02 or c not in pf.pos}
+        for c in pf.pos:
+            if c not in avail and self.at(c, t) is not None:
+                orders[c] = (0.0, None, "Nicht mehr im Korb")
+        return orders
+
+
+# ----------------------------------------------------------------------------------- Trend
+class TrendAgent(Agent):
+    """Trend-Ensemble: Anteil der Durchschnitte, ueber denen der Kurs liegt, mal Risiko-Faktor.
+
+    Bei 4 von 4 Durchschnitten unter dem Kurs voll investiert, bei 0 von 4 ganz draussen.
+    Wilde Coins bekommen kleinere Positionen (Ziel-Schwankung), damit kein einzelner Coin alles kaputt macht.
+    """
+
+    def __init__(self, key, name, universe, about, lookbacks=(20, 50, 100, 200), target_vol=0.6,
+                 min_liq=0.0, band=0.02):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.lookbacks, self.target_vol, self.min_liq, self.band = lookbacks, target_vol, min_liq, band
+        self.min_history = max(lookbacks) + 1
+
+    def indicators(self, s):
+        return {"smas": [ind.sma(s.c, n) for n in self.lookbacks],
+                "vol": ind.volatility(s.c, 30, PERIODS_PER_YEAR[self.timeframe]),
+                "liq": ind.sma(s.qv, 30)}
+
+    def decide(self, t, pf, equity, prices):
+        ready = {}
+        for c in self.s:
+            i = self.at(c, t)
+            if i is None:
+                continue
+            ok = i >= self.min_history and (self.min_liq <= 0 or self.liquid(c, i, self.min_liq))
+            ready[c] = (i, ok)
+        n = sum(1 for _, ok in ready.values() if ok)
+        orders = {}
+        for c, (i, ok) in ready.items():
+            cur = pf.weight(c, prices, equity)
+            if not ok:
+                if cur > 0:
+                    orders[c] = (0.0, None, "Zu wenig Handel/Historie")
+                continue
+            x, close = self.x[c], self.s[c].c[i]
+            score = sum(1 for sm in x["smas"] if close > sm[i]) / len(self.lookbacks)
+            vol = x["vol"][i] or 0.0
+            volf = min(1.0, self.target_vol / vol) if vol > 0 else 0.0
+            w = 0.995 * score * volf / n
+            if w < 0.002:
+                w = 0.0
+            if (w == 0.0 and cur > 0) or abs(w - cur) > self.band:
+                why = f"Trend {int(score * 4)}/4" if self.lookbacks and len(self.lookbacks) == 4 else f"Trend {score:.0%}"
+                orders[c] = (w, None, why)
+        return orders
+
+
+# ----------------------------------------------------------------------------------- Momentum-Rotation
+class MomentumAgent(Agent):
+    """Jeden Montag: die staerksten Coins der letzten Wochen kaufen, die schwachen raus.
+
+    Nur Coins mit positivem Lauf UND Kurs ueber dem 50-Tage-Schnitt. Sonst bleibt das Geld bar.
+    """
+
+    def __init__(self, key, name, universe, about, lookback=21, top_k=3, sma_n=50, min_liq=2e6):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.lookback, self.top_k, self.sma_n, self.min_liq = lookback, top_k, sma_n, min_liq
+        self.min_history = max(lookback, sma_n) + 1
+
+    def indicators(self, s):
+        return {"ret": ind.pct_change(s.c, self.lookback), "sma": ind.sma(s.c, self.sma_n),
+                "liq": ind.sma(s.qv, 30)}
+
+    def decide(self, t, pf, equity, prices):
+        if weekday(t) != 0:
+            return {}
+        cands = []
+        for c in self.s:
+            i = self.at(c, t)
+            if i is None or i < self.min_history or not self.liquid(c, i, self.min_liq):
+                continue
+            x, close = self.x[c], self.s[c].c[i]
+            if x["ret"][i] is not None and x["ret"][i] > 0 and close > x["sma"][i]:
+                cands.append((x["ret"][i], c))
+        top = [c for _, c in sorted(cands, reverse=True)[: self.top_k]]
+        w = 0.995 / self.top_k
+        orders = {}
+        for c in list(pf.pos):
+            if c not in top and self.at(c, t) is not None:
+                orders[c] = (0.0, None, "Nicht mehr unter den Stärksten")
+        for c in top:
+            if c not in pf.pos or abs(pf.weight(c, prices, equity) - w) > 0.05:
+                r = self.x[c]["ret"][self.at(c, t)]
+                orders[c] = (w, None, f"Top {self.top_k}: {r:+.0%} in {self.lookback} Tagen")
+        return orders
+
+
+# ----------------------------------------------------------------------------------- Meme-Jaeger
+class PumpHunterAgent(Agent):
+    """Springt auf Meme-Coins auf, die in 7 Tagen stark gestiegen sind, und steigt aus, sobald der
+    kurze Trend bricht (Schluss unter dem 10-Tage-Schnitt) oder 25 % unter Einstieg."""
+
+    def __init__(self, key, name, universe, about, ret_n=7, ret_min=0.20, max_positions=2, min_liq=1e6):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.ret_n, self.ret_min, self.max_positions, self.min_liq = ret_n, ret_min, max_positions, min_liq
+        self.min_history = 21
+
+    def indicators(self, s):
+        return {"ret": ind.pct_change(s.c, self.ret_n), "sma20": ind.sma(s.c, 20), "sma10": ind.sma(s.c, 10),
+                "liq": ind.sma(s.qv, 30)}
+
+    def decide(self, t, pf, equity, prices):
+        orders = {}
+        for c, p in pf.pos.items():
+            i = self.at(c, t)
+            if i is None:
+                continue
+            close, x = self.s[c].c[i], self.x[c]
+            if close < p["entry"] * 0.75:
+                orders[c] = (0.0, None, "Stopp -25 %")
+            elif x["sma10"][i] is not None and close < x["sma10"][i]:
+                orders[c] = (0.0, None, "Kurzer Trend gebrochen")
+        free = self.max_positions - (len(pf.pos) - len(orders))
+        if free <= 0:
+            return orders
+        cands = []
+        for c in self.s:
+            i = self.at(c, t)
+            if c in pf.pos or i is None or i < self.min_history or not self.liquid(c, i, self.min_liq):
+                continue
+            x, close = self.x[c], self.s[c].c[i]
+            if x["ret"][i] is not None and x["ret"][i] >= self.ret_min and close > x["sma20"][i]:
+                cands.append((x["ret"][i], c))
+        for r, c in sorted(cands, reverse=True)[:free]:
+            orders[c] = (0.995 / self.max_positions, None, f"Pump +{r:.0%} in {self.ret_n} Tagen")
+        return orders
+
+
+# ----------------------------------------------------------------------------------- Daytrader
+class DaytraderAgent(Agent):
+    """Stunden-Ausbruch: Kurs schliesst ueber dem Hoch der letzten 24 Stunden, mit doppeltem Volumen,
+    im Aufwaertstrend (ueber dem 200-Stunden-Schnitt). Stopp 2x ATR, Nachzieh-Stopp 3x ATR, nach
+    24 Stunden raus. Pro Trade 1 % Risiko, hoechstens 3 Positionen."""
+
+    timeframe = "1h"
+
+    def __init__(self, key, name, universe, about, max_positions=3, risk=0.01, cap=0.33, min_liq=2e6):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.max_positions, self.risk, self.cap, self.min_liq = max_positions, risk, cap, min_liq
+        self.min_history = 201
+
+    def indicators(self, s):
+        return {"hh": ind.shift(ind.rolling_max(s.h, 24), 1), "vavg": ind.shift(ind.sma(s.qv, 24), 1),
+                "sma": ind.sma(s.c, 200), "atr": ind.atr(s.h, s.l, s.c, 14),
+                "liq": [None if v is None else v * 24 for v in ind.sma(s.qv, 24)]}
+
+    def decide(self, t, pf, equity, prices):
+        orders = {}
+        for c, p in pf.pos.items():
+            i = self.at(c, t)
+            if i is None:
+                continue
+            close, atr, m = self.s[c].c[i], self.x[c]["atr"][i], p["meta"]
+            m["high"] = max(m.get("high", close), close)
+            level = max(m["stop"], m["high"] - 3.0 * atr)
+            if close < level:
+                orders[c] = (0.0, None, "Stopp" if level == m["stop"] else "Nachzieh-Stopp")
+            elif t + STEP_MS[self.timeframe] - p["t"] >= 24 * STEP_MS[self.timeframe] - STEP_MS[self.timeframe] // 2:
+                orders[c] = (0.0, None, "24 Stunden vorbei")
+        free = self.max_positions - (len(pf.pos) - len(orders))
+        if free <= 0:
+            return orders
+        cands = []
+        for c in self.s:
+            i = self.at(c, t)
+            if c in pf.pos or i is None or i < self.min_history or not self.liquid(c, i, self.min_liq):
+                continue
+            s, x = self.s[c], self.x[c]
+            close = s.c[i]
+            if x["hh"][i] is None or x["vavg"][i] is None or x["atr"][i] is None or x["vavg"][i] <= 0:
+                continue
+            vr = s.qv[i] / x["vavg"][i]
+            if close > x["hh"][i] and vr >= 2.0 and close > x["sma"][i]:
+                cands.append((vr, c, close, x["atr"][i]))
+        for vr, c, close, atr in sorted(cands, reverse=True)[:free]:
+            stop = close - 2.0 * atr
+            dist = (close - stop) / close
+            if dist <= 0.002:
+                continue
+            w = min(self.cap, self.risk / dist)
+            orders[c] = (w, {"stop": stop, "high": close}, f"Ausbruch, Volumen x{vr:.1f}")
+        return orders
+
+
+# ----------------------------------------------------------------------------------- Kerzen
+class CandleAgent(Agent):
+    """Kerzenmuster (bullisches Engulfing oder Hammer) im Aufwaertstrend nach einem Ruecksetzer.
+    Stopp unter dem Muster, Ziel 2x Risiko, nach 12 Kerzen (2 Tage) raus."""
+
+    timeframe = "4h"
+
+    def __init__(self, key, name, universe, about, max_positions=3, risk=0.01, cap=0.33, min_liq=2e6):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.max_positions, self.risk, self.cap, self.min_liq = max_positions, risk, cap, min_liq
+        self.min_history = 51
+
+    def indicators(self, s):
+        return {"sma": ind.sma(s.c, 50), "rsi": ind.rsi(s.c, 14),
+                "liq": [None if v is None else v * 6 for v in ind.sma(s.qv, 6)]}
+
+    @staticmethod
+    def pattern(s, i):
+        o, h, l, c = s.o[i], s.h[i], s.l[i], s.c[i]
+        po, pc = s.o[i - 1], s.c[i - 1]
+        engulf = pc < po and c > o and o <= pc and c >= po
+        rng, body = h - l, abs(c - o)
+        hammer = rng > 0 and (min(o, c) - l) >= 0.6 * rng and (h - max(o, c)) <= 0.15 * rng and body > 0
+        return "Engulfing" if engulf else ("Hammer" if hammer else None)
+
+    def decide(self, t, pf, equity, prices):
+        orders = {}
+        for c, p in pf.pos.items():
+            i = self.at(c, t)
+            if i is None:
+                continue
+            close, m = self.s[c].c[i], p["meta"]
+            if close < m["stop"]:
+                orders[c] = (0.0, None, "Stopp")
+            elif close >= m["target"]:
+                orders[c] = (0.0, None, "Ziel erreicht")
+            elif t + STEP_MS[self.timeframe] - p["t"] >= 12 * STEP_MS[self.timeframe] - STEP_MS[self.timeframe] // 2:
+                orders[c] = (0.0, None, "Zeit vorbei")
+        free = self.max_positions - (len(pf.pos) - len(orders))
+        if free <= 0:
+            return orders
+        cands = []
+        for c in self.s:
+            i = self.at(c, t)
+            if c in pf.pos or i is None or i < self.min_history or not self.liquid(c, i, self.min_liq):
+                continue
+            s, x = self.s[c], self.x[c]
+            pat = self.pattern(s, i)
+            if not pat or x["rsi"][i - 1] is None or x["rsi"][i - 1] >= 50 or s.c[i] <= x["sma"][i]:
+                continue
+            stop = min(s.l[i], s.l[i - 1])
+            dist = (s.c[i] - stop) / s.c[i]
+            if dist < 0.005:
+                continue
+            cands.append((dist, c, pat, s.c[i], stop))
+        for dist, c, pat, close, stop in sorted(cands)[:free]:
+            w = min(self.cap, self.risk / dist)
+            orders[c] = (w, {"stop": stop, "target": close + 2.0 * (close - stop)}, pat)
+        return orders
+
+
+# ----------------------------------------------------------------------------------- Ichimoku (alter Bot)
+class IchimokuAgent(Agent):
+    """Die Regel deines alten Bitpanda-Bots (vereinfacht): Schluss ueber der Wolke, Tenkan ueber Kijun,
+    Chikou bestaetigt. Raus bei Tenkan unter Kijun, Stopp 2x ATR, Ziel 6x ATR. 1 % Risiko pro Trade."""
+
+    def __init__(self, key, name, universe, about, max_positions=6, risk=0.01, cap=0.25):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.max_positions, self.risk, self.cap = max_positions, risk, cap
+        self.min_history = 80
+
+    def indicators(self, s):
+        d = ind.ichimoku(s.h, s.l, s.c)
+        d["atr"] = ind.atr(s.h, s.l, s.c, 14)
+        return d
+
+    def decide(self, t, pf, equity, prices):
+        orders = {}
+        for c, p in pf.pos.items():
+            i = self.at(c, t)
+            if i is None:
+                continue
+            x, close, m = self.x[c], self.s[c].c[i], p["meta"]
+            if close < m["stop"]:
+                orders[c] = (0.0, None, "Stopp")
+            elif close >= m["target"]:
+                orders[c] = (0.0, None, "Ziel erreicht")
+            elif x["tenkan"][i] < x["kijun"][i]:
+                orders[c] = (0.0, None, "Tenkan unter Kijun")
+        free = self.max_positions - (len(pf.pos) - len(orders))
+        if free <= 0:
+            return orders
+        for c in self.s:
+            if free <= 0:
+                break
+            i = self.at(c, t)
+            if c in pf.pos or i is None or i < self.min_history:
+                continue
+            x, close = self.x[c], self.s[c].c[i]
+            if None in (x["cloud_top"][i], x["tenkan"][i], x["kijun"][i], x["chikou_ok"][i], x["atr"][i]):
+                continue
+            if close > x["cloud_top"][i] and x["tenkan"][i] > x["kijun"][i] and x["chikou_ok"][i] and close > x["kijun"][i]:
+                atr = x["atr"][i]
+                dist = 2.0 * atr / close
+                w = min(self.cap, self.risk / dist) if dist > 0 else 0.0
+                orders[c] = (w, {"stop": close - 2.0 * atr, "target": close + 6.0 * atr}, "Über der Wolke")
+                free -= 1
+        return orders
+
+
+# ----------------------------------------------------------------------------------- Die Liga
+def league():
+    """Alle Agenten in fester Reihenfolge. Neue Instanzen bei jedem Aufruf (Agenten haben Zustand)."""
+    return [
+        TrendAgent("trend", "Trend-Agent", "majors",
+                   "Große Coins, nur im Aufwärtstrend investiert (4 Durchschnitte), wilde Coins bekommen kleinere Positionen."),
+        MomentumAgent("momentum", "Momentum-Agent", "all",
+                      "Jeden Montag die 3 stärksten Coins (groß + Meme) der letzten 3 Wochen, sonst Bargeld."),
+        TrendAgent("meme_trend", "Meme-Trend-Agent", "memes",
+                   "Meme-Coins, nur im Aufwärtstrend, nur wenn genug gehandelt wird.",
+                   lookbacks=(10, 20, 50, 100), target_vol=1.0, min_liq=1e6),
+        PumpHunterAgent("meme_hunter", "Meme-Jäger", "memes",
+                        "Springt auf Meme-Coins nach +20 % in 7 Tagen, raus wenn der kurze Trend bricht."),
+        DaytraderAgent("daytrader", "Daytrader", "all",
+                       "Stunden-Ausbrüche mit doppeltem Volumen, Stopp und Nachzieh-Stopp, nach 24 h raus."),
+        CandleAgent("candles", "Kerzen-Agent", "all",
+                    "Engulfing- und Hammer-Kerzen (4 h) im Aufwärtstrend, Stopp unter der Kerze, Ziel 2:1."),
+        IchimokuAgent("ichimoku", "Ichimoku (alter Bot)", "majors",
+                      "Regel deines alten Bitpanda-Bots: Kurs über der Ichimoku-Wolke."),
+        HoldAgent("hold_btc", "Nur Bitcoin halten", "majors", "Vergleich: 100 % Bitcoin, nie verkaufen.",
+                  only={"BTC"}),
+        HoldAgent("hold_majors", "Große Coins halten", "majors",
+                  "Vergleich: 8 große Coins gleich verteilt, monatlich ausgeglichen."),
+        HoldAgent("hold_memes", "Meme-Coins halten", "memes",
+                  "Vergleich: alle Meme-Coins gleich verteilt, monatlich ausgeglichen."),
+    ]

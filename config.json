@@ -1,0 +1,10 @@
+{
+  "_info": "Spielgeld-Liga. Es gibt hier absichtlich keinen Schalter fuer echtes Geld.",
+  "start_capital": 1000,
+  "fee_rate": 0.0015,
+  "slippage": 0.001,
+  "majors": ["BTC", "ETH", "SOL", "XRP", "BNB", "ADA", "AVAX", "LINK"],
+  "memes": ["DOGE", "SHIB", "PEPE", "FLOKI", "BONK", "WIF", "BOME", "PEOPLE", "NEIRO", "PNUT",
+            "TURBO", "MEME", "1000SATS", "DOGS", "TRUMP", "ACT", "PENGU"],
+  "history_start": {"1d": "2017-08-01", "4h": "2022-01-01", "1h": "2023-01-01"}
+}

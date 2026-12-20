@@ -1,0 +1,220 @@
+"""Ein Lauf der Spielgeld-Liga. In der Cloud jede Stunde, lokal zum Testen:  python run_live.py
+
+Ablauf: Kurse holen -> jeder Agent entscheidet auf der zuletzt abgeschlossenen Kerze ->
+Spielgeld-Orders zum aktuellen Kurs (Schluss der letzten Stundenkerze) -> state/ und README.md schreiben.
+
+Echtes Geld gibt es hier nicht: kein Boersenkonto, keine Schluessel, keine Orders an eine Boerse.
+"""
+import csv
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from bot import agents, charts, data, engine
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+STATE_DIR = os.path.join(ROOT, "state")
+STATE = os.path.join(STATE_DIR, "league.json")
+EQUITY = os.path.join(STATE_DIR, "equity.csv")
+TRADES = os.path.join(STATE_DIR, "trades.csv")
+LAST_N = {"1d": 400, "4h": 300, "1h": 400}
+BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_memes", "meme_hunter": "hold_memes",
+         "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors"}
+
+
+def iso(t_ms):
+    return time.strftime("%Y-%m-%d %H:%M", time.gmtime(t_ms / 1000))
+
+
+def save_json(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=1, sort_keys=True)
+    os.replace(tmp, path)
+
+
+def append_csv(path, header, rows):
+    new = not os.path.exists(path)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(header)
+        w.writerows(rows)
+
+
+def fetch_all(coins, timeframes):
+    bars, sources, errors = {tf: {} for tf in timeframes}, {}, []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = {pool.submit(data.recent_bars, c, tf, LAST_N[tf]): (c, tf) for tf in timeframes for c in coins}
+        for f in as_completed(futs):
+            c, tf = futs[f]
+            try:
+                b, src = f.result()
+                if len(b) >= 2:
+                    bars[tf][c] = b
+                    sources[src] = sources.get(src, 0) + 1
+            except Exception as e:  # ein fehlender Coin darf den Lauf nicht stoppen
+                errors.append(f"{c} {tf}: {e}")
+    return bars, sources, errors
+
+
+def run(now=None):
+    now = now or int(time.time() * 1000)
+    cfg = json.load(open(os.path.join(ROOT, "config.json")))
+    os.makedirs(STATE_DIR, exist_ok=True)
+    state = json.load(open(STATE)) if os.path.exists(STATE) else {"started": now, "agents": {}, "last_prices": {}}
+    league = agents.league()
+    coins = sorted({c for a in league for c in a.coins(cfg)})
+    timeframes = sorted({a.timeframe for a in league} | {"1h"})
+    bars, sources, errors = fetch_all(coins, timeframes)
+    if not bars["1h"]:
+        state["status"] = {"t": now, "ok": False, "msg": "Keine Kursdaten erreichbar, dieser Lauf hat nichts getan.",
+                           "errors": errors[:10]}
+        save_json(STATE, state)
+        write_readme(state, cfg, league)
+        return state
+
+    # aktueller Kurs = Schluss der letzten abgeschlossenen Stundenkerze (Minuten alt)
+    prices = dict(state.get("last_prices", {}))
+    prices.update({c: b[-1][4] for c, b in bars["1h"].items()})
+    state["last_prices"] = prices
+    fills_out, equity_rows = [], []
+
+    for agent in league:
+        st = state["agents"].setdefault(agent.key, {"pf": engine.Portfolio(cfg["start_capital"]).to_dict(),
+                                                    "started": now, "last_t": 0, "peak": cfg["start_capital"],
+                                                    "max_dd": 0.0, "n_trades": 0, "wins": 0, "recent": []})
+        pf = engine.Portfolio.from_dict(st["pf"])
+        series = {c: engine.Series(b) for c, b in bars[agent.timeframe].items() if c in agent.coins(cfg)}
+        if series:
+            agent.prepare(series)
+            t_dec = max(s.t[-1] for s in series.values())
+            if t_dec > st["last_t"]:
+                closes = dict(prices)
+                closes.update({c: s.c[-1] for c, s in series.items() if s.t[-1] == t_dec})
+                orders = agent.decide(t_dec, pf, pf.value(closes), closes) or {}
+                n_before = len(pf.trades)
+                engine.execute(pf, orders, prices, cfg["fee_rate"], cfg["slippage"], now)
+                st["last_t"] = t_dec
+                for tr in pf.trades[n_before:]:
+                    st["n_trades"] += 1
+                    st["wins"] += tr["pnl"] > 0
+                    st["recent"] = (st["recent"] + [dict(tr, agent=agent.key)])[-20:]
+                for fl in pf.fills:
+                    fills_out.append([iso(now), agent.key, fl["coin"], fl["side"], f"{fl['qty']:.8g}",
+                                      f"{fl['price']:.8g}", f"{fl['value']:.2f}", f"{fl['fee']:.4f}", fl["reason"]])
+        eq = pf.value(prices)
+        st["peak"] = max(st["peak"], eq)
+        st["max_dd"] = min(st["max_dd"], eq / st["peak"] - 1.0)
+        st["equity"] = eq
+        st["pf"] = pf.to_dict()
+        equity_rows.append([now, iso(now), agent.key, f"{eq:.2f}"])
+
+    append_csv(EQUITY, ["t", "zeit_utc", "agent", "wert"], equity_rows)
+    if fills_out:
+        append_csv(TRADES, ["zeit_utc", "agent", "coin", "seite", "menge", "kurs", "wert_usdt", "gebuehr", "grund"],
+                   fills_out)
+    state["status"] = {"t": now, "ok": True, "sources": sources, "errors": errors[:10],
+                       "msg": f"{len(fills_out)} Spielgeld-Orders in diesem Lauf"}
+    save_json(STATE, state)
+    write_chart(league)
+    write_readme(state, cfg, league)
+    return state
+
+
+# ------------------------------------------------------------------------------------- Anzeige
+def read_equity():
+    out = {}
+    if not os.path.exists(EQUITY):
+        return out
+    with open(EQUITY, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            out.setdefault(r["agent"], []).append((int(r["t"]), float(r["wert"])))
+    return out
+
+
+def write_chart(league):
+    eq = read_equity()
+    panels = []
+    for a in league:
+        if a.key.startswith("hold_") or len(eq.get(a.key, [])) < 2:
+            continue
+        b = BENCH.get(a.key)
+        panels.append({"name": a.name, "curve": eq[a.key], "bench": eq.get(b), "bench_name": _name(league, b)})
+    if panels:
+        svg = charts.small_multiples(panels, "Spielgeld-Liga seit dem Start",
+                                     "Wert jedes Agenten (Start 1.000 USDT) gegen einfaches Halten, log. Skala")
+        with open(os.path.join(STATE_DIR, "chart.svg"), "w", encoding="utf-8") as f:
+            f.write(svg)
+
+
+def _name(league, key):
+    return next((a.name for a in league if a.key == key), key)
+
+
+def _pct(x):
+    x = 0.0 if abs(x) < 0.0005 else x
+    return f"{x * 100:+.1f} %".replace(".", ",").replace("+0,0", "0,0")
+
+
+def _num(v):
+    return f"{v:,.0f}".replace(",", ".")
+
+
+def write_readme(state, cfg, league):
+    cap = cfg["start_capital"]
+    st = state.get("status", {})
+    rows = []
+    for a in league:
+        s = state["agents"].get(a.key)
+        if not s:
+            continue
+        pos = ", ".join(sorted(s["pf"]["pos"])) or "nur Bargeld"
+        hit = f"{s['wins'] / s['n_trades'] * 100:.0f} %" if s["n_trades"] else "-"
+        rows.append((s.get("equity", cap), a, s, pos, hit))
+    rows.sort(key=lambda r: -r[0])
+    days = max((st.get("t", 0) - state.get("started", 0)) / 86_400_000, 0)
+    src = ", ".join(f"{k} ({v})" for k, v in (st.get("sources") or {}).items()) or "-"
+    L = ["# Agenten-Liga mit Spielgeld", "",
+         "> **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. "
+         "Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. "
+         "Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.", "",
+         f"**Stand:** {iso(st.get('t', 0))} UTC · **läuft seit:** {str(round(days, 1)).replace('.', ',')} Tagen · "
+         f"**Lauf:** {'ok' if st.get('ok') else 'FEHLER'} · {st.get('msg', '')} · **Daten:** {src}", ""]
+    if st.get("errors"):
+        L += [f"<details><summary>Hinweise zu Daten ({len(st['errors'])})</summary>\n",
+              *[f"- {e}" for e in st["errors"]], "</details>", ""]
+    L += ["| Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |",
+          "|---:|---|---:|---:|---:|---:|---:|---|"]
+    for k, (eqv, a, s, pos, hit) in enumerate(rows, 1):
+        L.append(f"| {k} | **{a.name}** | {_num(eqv)} | {_pct(eqv / cap - 1)} | {_pct(s['max_dd'])} | "
+                 f"{s['n_trades']} | {hit} | {pos} |")
+    L += ["", "![Verlauf](state/chart.svg)" if os.path.exists(os.path.join(STATE_DIR, "chart.svg")) else
+          "_Das Diagramm erscheint nach dem zweiten Lauf._", "",
+          "## Was die Agenten tun", ""]
+    L += [f"- **{a.name}** ({a.timeframe}): {a.about}" for a in league]
+    recent = sorted((tr for s in state["agents"].values() for tr in s.get("recent", [])),
+                    key=lambda tr: tr["t_out"], reverse=True)[:12]
+    if recent:
+        L += ["", "## Letzte abgeschlossene Trades", "", "| Ende (UTC) | Agent | Coin | Ergebnis | Grund |",
+              "|---|---|---|---:|---|"]
+        L += [f"| {iso(tr['t_out'])} | {_name(league, tr['agent'])} | {tr['coin']} | {_pct(tr['pnl_pct'])} | {tr['reason']} |"
+              for tr in recent]
+    L += ["", "## Wichtig", "",
+          "- Vergangene und Spielgeld-Ergebnisse sagen nichts Sicheres über die Zukunft voraus.",
+          "- Die Vergangenheits-Tests aller Agenten stehen in [RESULTS.md](RESULTS.md).",
+          "- Alle Orders: [state/trades.csv](state/trades.csv), Werte je Stunde: [state/equity.csv](state/equity.csv).", ""]
+    with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(L))
+
+
+if __name__ == "__main__":
+    try:
+        s = run()
+        print(s["status"]["msg"], "| Daten:", s["status"].get("sources"), "| Hinweise:", len(s["status"].get("errors", [])))
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        sys.exit(1)
