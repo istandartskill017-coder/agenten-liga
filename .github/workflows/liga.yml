@@ -2,7 +2,7 @@ name: Spielgeld-Liga
 
 on:
   schedule:
-    - cron: "7 * * * *"   # jede Stunde zur Minute 7 (UTC), auch wenn dein PC aus ist
+    - cron: "41 * * * *"  # jede Stunde zur Minute 41 (UTC), auch wenn dein PC aus ist; weg von der vollen Stunde, weil GitHub dort oft verzoegert
   workflow_dispatch: {}   # Knopf "Run workflow" fuer einen Lauf von Hand
 
 permissions:
