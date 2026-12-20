@@ -7,7 +7,10 @@ from bot import charts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_memes", "meme_hunter": "hold_memes",
-         "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors"}
+         "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors",
+         "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
+         "dip_buyer": "hold_majors",
+         "day_breakout": "hold_majors", "fear_greed": "hold_btc"}
 
 
 def pct(x, d=0):
@@ -102,6 +105,44 @@ def main():
         L += ["", f"{pos} von {len(rob)} Varianten liegen in beiden Zeiträumen im Plus. "
               "Bei Ichimoku war „ohne festes Ziel“ in diesem Test am besten. Die Liga bleibt trotzdem bei der alten "
               "Regel, weil eine Auswahl nach dem Test die Vergangenheit schönrechnet."]
+    r2path = os.path.join(ROOT, ".cache", "robust2.json")
+    if os.path.exists(r2path):
+        rob2 = json.load(open(r2path))
+        L += ["", "## Runde 2: neue Agenten (20.12.2026)", "",
+              "Sechs neue Agenten. Die Regeln wurden wieder vor dem Test festgelegt, die Ergebnisse stehen oben in "
+              "den Tabellen.",
+              "",
+              "- **Momentum mit Bremse:** wie der Momentum-Agent, investiert aber nur, solange Bitcoin über seinem "
+              "100-Tage-Schnitt liegt.",
+              "- **Drei Agenten, die viel öfter handeln:** Trend-Agent schnell, Dip-Käufer und Tagesausbruch.",
+              "- **Angst-und-Gier-Agent:** liest den Crypto Fear & Greed Index von alternative.me.",
+              "",
+              "**Was dabei herauskam:**",
+              "",
+              "- **Öfter handeln hat nichts gebracht.** Alle drei schnellen Agenten liegen mit normalen Kosten "
+              "im Minus. Auch mit sehr günstigen Kosten (0,1 % pro Order) bleiben sie hinter dem langsamen "
+              "Trend-Agenten.",
+              "- **Die Stimmung half nicht.** Der Agent kaufte bei „extremer Angst“ oft zu früh, der Kurs fiel danach "
+              "weiter. Bei „extremer Gier“ verkaufte er oft zu früh.",
+              "- **Die Bremse macht Momentum deutlich besser.** Ob das Zufall ist, zeigt diese Tabelle mit anderen "
+              "Einstellungen:",
+              "",
+              "| Variante | 2023 bis heute | größter Rückgang | letzte 12 Monate | seit 2018 | größter Rückgang |",
+              "|---|---:|---:|---:|---:|---:|"]
+        for r in rob2:
+            c, lg = r["common"], r["long"]
+            L.append(f"| {r['label']} | {pct(c['total'])} | {pct(c['max_dd'])} | {pct(c.get('last12m'))} | "
+                     f"{pct(lg['total'])} | {pct(lg['max_dd'])} |")
+        pos = sum(1 for r in rob2 if r["common"]["total"] > 0 and r["long"]["total"] > 0)
+        L += ["", f"{pos} von {len(rob2)} Varianten liegen in beiden Zeiträumen im Plus.", "",
+              "**Aber Vorsicht:**", "",
+              "- **Der Gewinn hängt an wenigen Raketen.** Seit 2023 brachte ein einziger Trade (FLOKI, Februar "
+              "bis April 2024, +559 %) mehr als den ganzen Netto-Gewinn. Dazu kamen PEPE, DOGE, PEOPLE und PENGU.",
+              "- **Die Coin-Liste ist von heute.** Coins, die damals stiegen und dann verschwanden, fehlen im Test. "
+              "Die riesigen Zahlen seit 2018 sind dadurch geschönt.",
+              "- **Die Rückgänge sind dagegen echt:** zwischendurch 50 bis 75 % im Minus.",
+              "- „Nur große Coins“ wurde erst nach dem Test als eigener Agent in die Liga aufgenommen. Bei ihm "
+              "zählt deshalb vor allem, wie er sich ab jetzt live schlägt."]
     L += ["", "## Grenzen dieses Tests", "",
           "- **Überlebende:** Getestet wurden nur Coins, die es heute noch auf Binance gibt. Tausende Meme-Coins, "
           "die auf null gefallen und verschwunden sind, fehlen. Meme-Ergebnisse sind dadurch eher zu gut.",

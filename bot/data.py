@@ -124,6 +124,42 @@ def recent_bars(coin, interval, last_n=400):
             raise DataError(f"{coin} {interval}: {e_binance} | {e_kraken}")
 
 
+# ----------------------------------------------------------------- Stimmung: Crypto Fear & Greed Index
+FNG_URL = "https://api.alternative.me/fng/?limit={limit}&format=json"
+
+
+def fear_greed(limit=30):
+    """Crypto Fear & Greed Index von alternative.me (kostenlos, ohne Konto).
+
+    Liefert {tag_start_ms (00:00 UTC): wert 0..100}. limit=0 = ganze Historie (ab Februar 2018).
+    """
+    d = _get_json(FNG_URL.format(limit=int(limit)))
+    out = {}
+    for r in d.get("data") or []:
+        try:
+            out[int(r["timestamp"]) * 1000] = int(r["value"])
+        except (KeyError, TypeError, ValueError):
+            continue
+    if not out:
+        raise DataError("Fear-&-Greed-Index: keine Daten")
+    return out
+
+
+def fear_greed_cached(root, max_age_h=12):
+    """Fuer Backtests: ganze Historie, hoechstens max_age_h Stunden alt, in root/fng.json."""
+    path = os.path.join(root, "fng.json")
+    if os.path.exists(path) and time.time() - os.path.getmtime(path) < max_age_h * 3600:
+        with open(path) as f:
+            return {int(k): v for k, v in json.load(f).items()}
+    d = fear_greed(0)
+    os.makedirs(root, exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(d, f)
+    os.replace(tmp, path)
+    return d
+
+
 # ----------------------------------------------------------------- lokaler Cache (nur fuer Backtests)
 def cache_file(root, interval, coin):
     return os.path.join(root, interval, f"{coin}.csv")

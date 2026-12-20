@@ -37,6 +37,8 @@ def find(key):
 
 def run(key, cfg, start, fee=None, slip=None):
     agent = find(key)
+    if getattr(agent, "needs", None) == "fng":
+        agent.set_fng(data.fear_greed_cached(CACHE))
     fee = cfg["fee_rate"] if fee is None else fee
     slip = cfg["slippage"] if slip is None else slip
     pf, curve, expo = engine.backtest(agent, bars_for(agent, cfg), cfg["start_capital"], fee, slip, start_t=ms(start))
@@ -54,6 +56,13 @@ def main():
     keys = sys.argv[2].split(",") if len(sys.argv) > 2 else [a.key for a in agents.league()]
     results = {"generated": int(time.time()), "common_start": common, "long_start": long_start,
                "fee_rate": cfg["fee_rate"], "slippage": cfg["slippage"], "agents": {}}
+    old_path = os.path.join(CACHE, "results.json")
+    if len(sys.argv) > 2 and os.path.exists(old_path):
+        # nur einzelne Agenten neu gerechnet: die anderen aus dem letzten Lauf behalten (gleicher Zeitraum)
+        old = json.load(open(old_path))
+        if old.get("common_start") == common and old.get("fee_rate") == cfg["fee_rate"]:
+            results["agents"] = {k: v for k, v in old.get("agents", {}).items()
+                                 if k in {a.key for a in agents.league()}}
 
     last_t = None
     for key in keys:
@@ -85,7 +94,7 @@ def main():
               + f"  ({time.time() - t0:.0f}s)", flush=True)
 
     results["data_end"] = last_t
-    with open(os.path.join(CACHE, "results.json"), "w") as f:
+    with open(old_path, "w") as f:
         json.dump(results, f)
     print("gespeichert: .cache/results.json")
 

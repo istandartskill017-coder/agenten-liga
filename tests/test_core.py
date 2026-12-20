@@ -31,6 +31,22 @@ def dataset(agent, n):
     return {c: synthetic(i * 7 + 1, n - 30 * (i % 2), step) for i, c in enumerate(agent.coins(CFG))}
 
 
+def synthetic_fng(data, seed=5):
+    """Erfundener Fear-&-Greed-Verlauf (ein Wert pro Tag) fuer die Testdaten."""
+    days = sorted({b[0] - b[0] % STEP["1d"] for bars in data.values() for b in bars})
+    rnd, v, out = random.Random(seed), 50, {}
+    for d in days:
+        v = min(100, max(0, v + rnd.randint(-15, 15)))
+        out[d] = v
+    return out
+
+
+def ready(agent, data):
+    if getattr(agent, "needs", None) == "fng":
+        agent.set_fng(synthetic_fng(data))
+    return agent
+
+
 class Indicators(unittest.TestCase):
     def test_sma_max_min(self):
         x = [1, 2, 3, 4, 5]
@@ -84,8 +100,8 @@ class NoLookahead(unittest.TestCase):
             full = dataset(agent, n)
             cut_t = sorted({b[0] for bars in full.values() for b in bars})[-120]
             cut = {c: [b for b in bars if b[0] <= cut_t] for c, bars in full.items()}
-            a1 = next(a for a in agents.league() if a.key == agent.key)
-            a2 = next(a for a in agents.league() if a.key == agent.key)
+            a1 = ready(next(a for a in agents.league() if a.key == agent.key), full)
+            a2 = ready(next(a for a in agents.league() if a.key == agent.key), full)
             _, c_full, _ = engine.backtest(a1, full)
             pf_cut, c_cut, _ = engine.backtest(a2, cut)
             full_upto = [v for t, v in c_full if t <= cut_t]
@@ -96,10 +112,45 @@ class NoLookahead(unittest.TestCase):
     def test_agents_trade_and_stay_solvent(self):
         for agent in agents.league():
             n = {"1d": 420, "4h": 500, "1h": 600}[agent.timeframe]
-            pf, curve, _ = engine.backtest(agent, dataset(agent, n))
+            d = dataset(agent, n)
+            pf, curve, _ = engine.backtest(ready(agent, d), d)
             self.assertGreater(len(pf.fills), 0, agent.key)
             self.assertGreaterEqual(pf.cash, -1e-6, agent.key)
             self.assertTrue(all(v > 0 for _, v in curve), agent.key)
+
+
+class Round2(unittest.TestCase):
+    DAY, H = 86_400_000, 3_600_000
+
+    def test_day_breakout_level_uses_yesterday_only(self):
+        a = agents.DayBreakoutAgent("x", "x", "majors", "", k=0.5, ma_days=1)
+        t0, bars = 10 * self.DAY, []
+        for d, (o, hi, lo) in enumerate([(100, 110, 90), (100, 120, 80), (100, 101, 99)]):
+            for h in range(24):
+                bars.append((t0 + d * self.DAY + h * self.H, o, hi, lo, o, 1e6))
+        a.prepare({"BTC": engine.Series(bars)})
+        lv = a.x["BTC"]["level"]
+        self.assertIsNone(lv[0])                                 # erster Tag: kein Gestern
+        self.assertAlmostEqual(lv[24], 100 + 0.5 * (110 - 90))   # Tag 2 nutzt Spanne von Tag 1
+        self.assertAlmostEqual(lv[48], 100 + 0.5 * (120 - 80))   # Tag 3 nutzt Spanne von Tag 2
+
+    def test_day_breakout_sells_at_day_end(self):
+        a = agents.DayBreakoutAgent("x", "x", "majors", "")
+        t22, t23 = 5 * self.DAY + 22 * self.H, 5 * self.DAY + 23 * self.H
+        a.s = {"BTC": engine.Series([(t22, 1, 1, 1, 1, 1), (t23, 1, 1, 1, 1, 1)])}
+        a.x = {"BTC": {}}
+        pf = engine.Portfolio(1000)
+        pf.pos["BTC"] = {"qty": 1, "cost": 1, "proceeds": 0, "t": 5 * self.DAY + 10 * self.H, "entry": 1, "meta": {}}
+        self.assertNotIn("BTC", a.decide(t22, pf, 1000, {"BTC": 1}))      # noch derselbe Tag: halten
+        self.assertEqual(a.decide(t23, pf, 1000, {"BTC": 1})["BTC"][0], 0.0)  # letzte Stunde: zum Tagesende raus
+
+    def test_fear_greed_reads_no_future_value(self):
+        a = agents.FearGreedAgent("x", "x", "majors", "")
+        a.set_fng({0: 10, self.DAY: 90})
+        self.assertEqual(a.value_at(self.DAY - 1), 10)   # Wert von morgen ist noch unbekannt
+        self.assertEqual(a.value_at(self.DAY), 90)
+        self.assertIsNone(a.value_at(5 * self.DAY))       # veraltet
+        self.assertIsNone(a.value_at(-1))
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ Schnittstelle:
   prepare(series)                 -> Indikatoren einmal vorberechnen
   decide(t, pf, equity, prices)   -> {coin: (ziel_gewicht, meta, grund)}; fehlende Coins bleiben wie sie sind
 """
+import bisect
 import time
 
 from . import indicators as ind
@@ -373,6 +374,191 @@ class IchimokuAgent(Agent):
         return orders
 
 
+# =================================================================================== Runde 2 (20.12.2026)
+# Neue Ideen, Parameter ebenfalls VOR dem Test festgelegt (Standardwerte, nicht optimiert).
+
+class SafeMomentumAgent(MomentumAgent):
+    """Momentum mit Bremse: wie der Momentum-Agent, aber nur investiert, solange Bitcoin ueber seinem
+    100-Tage-Schnitt liegt. Faellt Bitcoin darunter, geht sofort alles in Bargeld (jeden Tag geprueft)."""
+
+    def __init__(self, key, name, universe, about, filter_coin="BTC", filter_n=100, **kw):
+        super().__init__(key, name, universe, about, **kw)
+        self.filter_coin, self.filter_n = filter_coin, filter_n
+
+    def indicators(self, s):
+        d = super().indicators(s)
+        d["fsma"] = ind.sma(s.c, self.filter_n)
+        return d
+
+    def market_ok(self, t):
+        i = self.at(self.filter_coin, t)
+        if i is None:
+            return None
+        f = self.x[self.filter_coin]["fsma"][i]
+        return None if f is None else self.s[self.filter_coin].c[i] > f
+
+    def decide(self, t, pf, equity, prices):
+        ok = self.market_ok(t)
+        if ok is False:
+            return {c: (0.0, None, f"Bremse: Bitcoin unter {self.filter_n}-Tage-Schnitt")
+                    for c in pf.pos if self.at(c, t) is not None}
+        if ok is None:
+            return {}
+        return super().decide(t, pf, equity, prices)
+
+
+class FastTrendAgent(TrendAgent):
+    """Trend-Regel auf 4-Stunden-Kerzen: dieselbe Logik wie der Trend-Agent, schnellere Durchschnitte."""
+
+    timeframe = "4h"
+
+
+class DipBuyerAgent(Agent):
+    """Kauft kurze Ruecksetzer im Aufwaertstrend (4h-Kerzen): RSI(2) unter 10 und Kurs ueber dem
+    200-Kerzen-Schnitt (etwa 33 Tage). Raus, sobald der Kurs wieder ueber dem 5-Kerzen-Schnitt schliesst,
+    spaetestens nach 12 Kerzen (2 Tage). Hoechstens 3 Positionen zu je einem Drittel."""
+
+    timeframe = "4h"
+
+    def __init__(self, key, name, universe, about, rsi_max=10.0, trend_n=200, exit_n=5, max_bars=12,
+                 max_positions=3, min_liq=2e6):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.rsi_max, self.trend_n, self.exit_n, self.max_bars = rsi_max, trend_n, exit_n, max_bars
+        self.max_positions, self.min_liq = max_positions, min_liq
+        self.min_history = trend_n + 1
+
+    def indicators(self, s):
+        return {"rsi": ind.rsi(s.c, 2), "trend": ind.sma(s.c, self.trend_n), "exit": ind.sma(s.c, self.exit_n),
+                "liq": [None if v is None else v * 6 for v in ind.sma(s.qv, 6)]}
+
+    def decide(self, t, pf, equity, prices):
+        step = STEP_MS[self.timeframe]
+        orders = {}
+        for c, p in pf.pos.items():
+            i = self.at(c, t)
+            if i is None:
+                continue
+            close, x = self.s[c].c[i], self.x[c]
+            if x["exit"][i] is not None and close > x["exit"][i]:
+                orders[c] = (0.0, None, "Erholt (über dem 5er-Schnitt)")
+            elif t + step - p["t"] >= self.max_bars * step - step // 2:
+                orders[c] = (0.0, None, "2 Tage vorbei")
+        free = self.max_positions - (len(pf.pos) - len(orders))
+        if free <= 0:
+            return orders
+        cands = []
+        for c in self.s:
+            i = self.at(c, t)
+            if c in pf.pos or i is None or i < self.min_history or not self.liquid(c, i, self.min_liq):
+                continue
+            x, close = self.x[c], self.s[c].c[i]
+            r = x["rsi"][i]
+            if r is not None and r < self.rsi_max and x["trend"][i] is not None and close > x["trend"][i]:
+                cands.append((r, c))
+        for r, c in sorted(cands)[:free]:
+            orders[c] = (0.995 / self.max_positions, None, f"Rücksetzer, RSI(2) {r:.0f}")
+        return orders
+
+
+class DayBreakoutAgent(Agent):
+    """Tagesausbruch (verbreitete Daytrading-Regel 'Volatility Breakout'): Kauf, sobald eine Stundenkerze
+    ueber 'Tageseroeffnung + k x Spanne von gestern' schliesst und die Tageseroeffnung ueber dem Schnitt der
+    letzten 5 Tagesschluesse liegt. Verkauf immer zum naechsten Tagesbeginn (00:00 UTC).
+    Hoechstens 4 Positionen zu je einem Viertel, hoechstens ein Trade pro Coin und Tag."""
+
+    timeframe = "1h"
+    DAY = 86_400_000
+
+    def __init__(self, key, name, universe, about, k=0.5, ma_days=5, max_positions=4, min_liq=2e6):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.k, self.ma_days, self.max_positions, self.min_liq = k, ma_days, max_positions, min_liq
+        self.min_history = 24 * (ma_days + 2)
+
+    def indicators(self, s):
+        D, n = self.DAY, len(s.t)
+        level, ma_ok = [None] * n, [None] * n
+        days, cur = [], None          # abgeschlossene Tage: [tag_start, open, high, low, close]
+        for i in range(n):
+            d = s.t[i] - s.t[i] % D
+            if cur is None or d != cur[0]:
+                if cur is not None:
+                    days.append(cur)
+                cur = [d, s.o[i], s.h[i], s.l[i], s.c[i]]
+            else:
+                cur[2], cur[3], cur[4] = max(cur[2], s.h[i]), min(cur[3], s.l[i]), s.c[i]
+            if days and days[-1][0] == d - D:
+                y = days[-1]
+                level[i] = cur[1] + self.k * (y[2] - y[3])
+                last = days[-self.ma_days:]
+                if len(last) == self.ma_days and last[0][0] == d - self.ma_days * D:
+                    ma_ok[i] = cur[1] > sum(dd[4] for dd in last) / self.ma_days
+        return {"level": level, "ma_ok": ma_ok,
+                "liq": [None if v is None else v * 24 for v in ind.sma(s.qv, 24)]}
+
+    def decide(self, t, pf, equity, prices):
+        D, step = self.DAY, STEP_MS[self.timeframe]
+        orders = {}
+        for c, p in pf.pos.items():
+            if self.at(c, t) is not None and (t + step) // D > p["t"] // D:
+                orders[c] = (0.0, None, "Tagesende")
+        if (t + step) % D == 0:   # letzte Kerze des Tages: keine neuen Kaeufe
+            return orders
+        free = self.max_positions - (len(pf.pos) - len(orders))
+        if free <= 0:
+            return orders
+        cands = []
+        for c in self.s:
+            i = self.at(c, t)
+            if c in pf.pos or i is None or i < self.min_history or not self.liquid(c, i, self.min_liq):
+                continue
+            x, close = self.x[c], self.s[c].c[i]
+            lv = x["level"][i]
+            if lv is not None and x["ma_ok"][i] and close > lv:
+                cands.append((close / lv - 1.0, c))
+        for over, c in sorted(cands)[:free]:
+            orders[c] = (0.995 / self.max_positions, None, "Tagesausbruch")
+        return orders
+
+
+class FearGreedAgent(Agent):
+    """Stimmungs-Agent: kauft Bitcoin bei 'extremer Angst' (Crypto Fear & Greed Index unter 25) und
+    verkauft bei 'extremer Gier' (ueber 75). Die Grenzen sind die offiziellen Stufen des Index.
+    Benutzt fuer die Kerze ab t den Indexwert vom Tag t (um 00:00 UTC veroeffentlicht, also bekannt)."""
+
+    needs = "fng"
+
+    def __init__(self, key, name, universe, about, coin="BTC", buy_below=25, sell_above=75):
+        self.key, self.name, self.universe, self.about = key, name, universe, about
+        self.coin, self.buy_below, self.sell_above = coin, buy_below, sell_above
+        self.set_fng({})
+
+    def coins(self, cfg):
+        return [self.coin]
+
+    def set_fng(self, fng):
+        self._ts = sorted(fng)
+        self._val = [fng[t] for t in self._ts]
+
+    def value_at(self, t):
+        k = bisect.bisect_right(self._ts, t) - 1
+        if k < 0 or t - self._ts[k] > 3 * 86_400_000:   # aelter als 3 Tage = veraltet
+            return None
+        return self._val[k]
+
+    def decide(self, t, pf, equity, prices):
+        if self.at(self.coin, t) is None:
+            return {}
+        v = self.value_at(t)
+        if v is None:
+            return None   # Stimmungsdaten fehlen: live beim naechsten Lauf nochmal entscheiden
+        held = self.coin in pf.pos
+        if not held and v < self.buy_below:
+            return {self.coin: (0.995, None, f"Extreme Angst (Index {v})")}
+        if held and v > self.sell_above:
+            return {self.coin: (0.0, None, f"Extreme Gier (Index {v})")}
+        return {}
+
+
 # ----------------------------------------------------------------------------------- Die Liga
 def league():
     """Alle Agenten in fester Reihenfolge. Neue Instanzen bei jedem Aufruf (Agenten haben Zustand)."""
@@ -392,6 +578,23 @@ def league():
                     "Engulfing- und Hammer-Kerzen (4 h) im Aufwärtstrend, Stopp unter der Kerze, Ziel 2:1."),
         IchimokuAgent("ichimoku", "Ichimoku (alter Bot)", "majors",
                       "Regel deines alten Bitpanda-Bots: Kurs über der Ichimoku-Wolke."),
+        SafeMomentumAgent("momentum_safe", "Momentum mit Bremse", "all",
+                          "Wie der Momentum-Agent, aber nur solange Bitcoin über seinem 100-Tage-Schnitt liegt, "
+                          "sonst sofort alles in Bargeld."),
+        SafeMomentumAgent("momentum_safe_majors", "Momentum mit Bremse, nur große Coins", "majors",
+                          "Wie „Momentum mit Bremse“, aber ohne Meme-Coins (nach dem Test hinzugefügt, "
+                          "deshalb zählt hier vor allem der Live-Verlauf)."),
+        FastTrendAgent("trend_4h", "Trend-Agent schnell", "majors",
+                       "Trend-Regel auf 4-Stunden-Kerzen (Durchschnitte über 5 bis 40 Tage), reagiert schneller und "
+                       "handelt öfter.", lookbacks=(30, 60, 120, 240)),
+        DipBuyerAgent("dip_buyer", "Dip-Käufer", "majors",
+                      "Kauft kurze Rücksetzer im Aufwärtstrend (4 h, RSI(2) unter 10), verkauft nach der Erholung, "
+                      "spätestens nach 2 Tagen."),
+        DayBreakoutAgent("day_breakout", "Tagesausbruch", "majors",
+                         "Daytrading: Kauf über Tageseröffnung + halbe Spanne von gestern, Verkauf immer zum Tagesende."),
+        FearGreedAgent("fear_greed", "Angst-und-Gier-Agent", "majors",
+                       "Kauft Bitcoin bei extremer Angst im Markt (Fear-&-Greed-Index unter 25), verkauft bei extremer "
+                       "Gier (über 75)."),
         HoldAgent("hold_btc", "Nur Bitcoin halten", "majors", "Vergleich: 100 % Bitcoin, nie verkaufen.",
                   only={"BTC"}),
         HoldAgent("hold_majors", "Große Coins halten", "majors",

@@ -21,7 +21,10 @@ EQUITY = os.path.join(STATE_DIR, "equity.csv")
 TRADES = os.path.join(STATE_DIR, "trades.csv")
 LAST_N = {"1d": 400, "4h": 300, "1h": 400}
 BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_memes", "meme_hunter": "hold_memes",
-         "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors"}
+         "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors",
+         "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
+         "dip_buyer": "hold_majors",
+         "day_breakout": "hold_majors", "fear_greed": "hold_btc"}
 
 
 def iso(t_ms):
@@ -76,6 +79,13 @@ def run(now=None):
         write_readme(state, cfg, league)
         return state
 
+    fng = {}
+    if any(getattr(a, "needs", None) == "fng" for a in league):
+        try:
+            fng = data.fear_greed(30)
+        except Exception as e:  # Stimmungsdaten fehlen: dieser Agent wartet auf den naechsten Lauf
+            errors.append(f"Fear-&-Greed-Index: {e}")
+
     # aktueller Kurs = Schluss der letzten abgeschlossenen Stundenkerze (Minuten alt)
     prices = dict(state.get("last_prices", {}))
     prices.update({c: b[-1][4] for c, b in bars["1h"].items()})
@@ -88,13 +98,16 @@ def run(now=None):
                                                     "max_dd": 0.0, "n_trades": 0, "wins": 0, "recent": []})
         pf = engine.Portfolio.from_dict(st["pf"])
         series = {c: engine.Series(b) for c, b in bars[agent.timeframe].items() if c in agent.coins(cfg)}
+        if getattr(agent, "needs", None) == "fng":
+            agent.set_fng(fng)
         if series:
             agent.prepare(series)
             t_dec = max(s.t[-1] for s in series.values())
-            if t_dec > st["last_t"]:
-                closes = dict(prices)
-                closes.update({c: s.c[-1] for c, s in series.items() if s.t[-1] == t_dec})
-                orders = agent.decide(t_dec, pf, pf.value(closes), closes) or {}
+            closes = dict(prices)
+            closes.update({c: s.c[-1] for c, s in series.items() if s.t[-1] == t_dec})
+            # None = Agent kann noch nicht entscheiden (z. B. Stimmungsdaten fehlen) -> naechster Lauf
+            orders = agent.decide(t_dec, pf, pf.value(closes), closes) if t_dec > st["last_t"] else None
+            if orders is not None:
                 n_before = len(pf.trades)
                 engine.execute(pf, orders, prices, cfg["fee_rate"], cfg["slippage"], now)
                 st["last_t"] = t_dec

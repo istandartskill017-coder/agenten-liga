@@ -71,5 +71,37 @@ def main():
         json.dump(out, f)
 
 
+def round2():
+    """Runde 2: Ist 'Momentum mit Bremse' nur mit genau dieser Einstellung gut? Und nur wegen der Meme-Coins?"""
+    cfg = json.load(open(os.path.join(ROOT, "config.json")))
+    bars = {c: data.load_cache(CACHE, "1d", c) for c in cfg["majors"] + cfg["memes"]}
+    out = []
+
+    def run(label, **kw):
+        universe = kw.pop("universe", "all")
+        row = {"label": label}
+        for name, start in (("common", "2023-01-01"), ("long", "2018-01-01")):
+            agent = agents.SafeMomentumAgent("m", "m", universe, "", **kw)
+            pf, curve, expo = engine.backtest(agent, {c: bars[c] for c in agent.coins(cfg) if bars[c]},
+                                              cfg["start_capital"], cfg["fee_rate"], cfg["slippage"], start_t=ms(start))
+            s = metrics.stats(curve, pf.trades, pf.fees, expo)
+            row[name] = {k: s[k] for k in ("total", "max_dd", "sharpe", "exposure")}
+            row[name]["last12m"] = metrics.stats(metrics.window(curve, curve[-1][0] - 365 * metrics.DAY_MS))["total"]
+        out.append(row)
+        print(label, row["common"]["total"], row["long"]["total"], flush=True)
+
+    run("Bremse 100 Tage, Top 3, 21 Tage (Liga)")
+    for fn in (50, 200):
+        run(f"Bremse {fn} Tage, Top 3, 21 Tage", filter_n=fn)
+    for k in (2, 5):
+        run(f"Bremse 100 Tage, Top {k}, 21 Tage", top_k=k)
+    for lb in (14, 28):
+        run(f"Bremse 100 Tage, Top 3, {lb} Tage", lookback=lb)
+    run("Nur große Coins, ohne Meme-Coins", universe="majors")
+    with open(os.path.join(CACHE, "robust2.json"), "w") as f:
+        json.dump(out, f)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    round2() if sys.argv[1:] == ["runde2"] else main()
