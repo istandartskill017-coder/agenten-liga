@@ -2,7 +2,7 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-20 17:22 UTC · **läuft seit:** 0,0 Tagen · **Lauf:** ok · 37 Spielgeld-Orders in diesem Lauf · **Daten:** binance (75)
+**Stand:** 2026-12-20 17:51 UTC · **läuft seit:** 0,0 Tagen · **Lauf:** ok · 9 Spielgeld-Orders in diesem Lauf · **Daten:** binance (75)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
@@ -11,13 +11,19 @@
 | 3 | **Daytrader** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 4 | **Kerzen-Agent** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 5 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 6 | **Trend-Agent** | 1.000 | 0,0 % | 0,0 % | 0 | - | ADA, AVAX, ETH, LINK |
-| 7 | **Meme-Trend-Agent** | 999 | -0,1 % | -0,1 % | 0 | - | BONK, DOGE, FLOKI, PENGU, PEPE, SHIB, TRUMP, WIF |
-| 8 | **Nur Bitcoin halten** | 998 | -0,2 % | -0,2 % | 0 | - | BTC |
-| 9 | **Große Coins halten** | 998 | -0,2 % | -0,2 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
-| 10 | **Meme-Coins halten** | 998 | -0,2 % | -0,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 6 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 7 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 8 | **Dip-Käufer** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 9 | **Tagesausbruch** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 10 | **Trend-Agent** | 1.000 | 0,0 % | 0,0 % | 0 | - | ADA, AVAX, ETH, LINK |
+| 11 | **Meme-Trend-Agent** | 999 | -0,1 % | -0,1 % | 0 | - | BONK, DOGE, FLOKI, PENGU, PEPE, SHIB, TRUMP, WIF |
+| 12 | **Trend-Agent schnell** | 999 | -0,1 % | -0,1 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 13 | **Angst-und-Gier-Agent** | 998 | -0,2 % | -0,2 % | 0 | - | BTC |
+| 14 | **Nur Bitcoin halten** | 998 | -0,2 % | -0,2 % | 0 | - | BTC |
+| 15 | **Große Coins halten** | 998 | -0,2 % | -0,2 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 16 | **Meme-Coins halten** | 998 | -0,2 % | -0,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
 
-_Das Diagramm erscheint nach dem zweiten Lauf._
+![Verlauf](state/chart.svg)
 
 ## Was die Agenten tun
 
@@ -28,6 +34,12 @@ _Das Diagramm erscheint nach dem zweiten Lauf._
 - **Daytrader** (1h): Stunden-Ausbrüche mit doppeltem Volumen, Stopp und Nachzieh-Stopp, nach 24 h raus.
 - **Kerzen-Agent** (4h): Engulfing- und Hammer-Kerzen (4 h) im Aufwärtstrend, Stopp unter der Kerze, Ziel 2:1.
 - **Ichimoku (alter Bot)** (1d): Regel deines alten Bitpanda-Bots: Kurs über der Ichimoku-Wolke.
+- **Momentum mit Bremse** (1d): Wie der Momentum-Agent, aber nur solange Bitcoin über seinem 100-Tage-Schnitt liegt, sonst sofort alles in Bargeld.
+- **Momentum mit Bremse, nur große Coins** (1d): Wie „Momentum mit Bremse“, aber ohne Meme-Coins (nach dem Test hinzugefügt, deshalb zählt hier vor allem der Live-Verlauf).
+- **Trend-Agent schnell** (4h): Trend-Regel auf 4-Stunden-Kerzen (Durchschnitte über 5 bis 40 Tage), reagiert schneller und handelt öfter.
+- **Dip-Käufer** (4h): Kauft kurze Rücksetzer im Aufwärtstrend (4 h, RSI(2) unter 10), verkauft nach der Erholung, spätestens nach 2 Tagen.
+- **Tagesausbruch** (1h): Daytrading: Kauf über Tageseröffnung + halbe Spanne von gestern, Verkauf immer zum Tagesende.
+- **Angst-und-Gier-Agent** (1d): Kauft Bitcoin bei extremer Angst im Markt (Fear-&-Greed-Index unter 25), verkauft bei extremer Gier (über 75).
 - **Nur Bitcoin halten** (1d): Vergleich: 100 % Bitcoin, nie verkaufen.
 - **Große Coins halten** (1d): Vergleich: 8 große Coins gleich verteilt, monatlich ausgeglichen.
 - **Meme-Coins halten** (1d): Vergleich: alle Meme-Coins gleich verteilt, monatlich ausgeglichen.

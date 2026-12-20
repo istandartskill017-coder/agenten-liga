@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 904" width="800" height="904" role="img" aria-label="Spielgeld-Liga seit dem Start">
+<style>
+.surface{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#666666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}
+.agent{stroke:#257de0}.bench{stroke:#9c9c9c}.zero{stroke:#c2c2c2}.dot{fill:#257de0}
+@media (prefers-color-scheme: dark){.surface{fill:#191919}.ink{fill:#efefef}.ink2{fill:#9c9c9c}
+.grid{stroke:#303030}.axis{stroke:#474747}.agent{stroke:#338ced}.bench{stroke:#7a7a7a}.zero{stroke:#474747}.dot{fill:#338ced}}
+text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+</style>
+<rect class="surface" x="0" y="0" width="800" height="904" rx="8"/>
+<text class="ink" x="4" y="22" font-size="16" font-weight="600">Spielgeld-Liga seit dem Start</text>
+<text class="ink2" x="4" y="42" font-size="12">Wert jedes Agenten (Start 1.000 USDT) gegen einfaches Halten, log. Skala</text>
+<line class="agent" x1="550" y1="38" x2="572" y2="38" stroke-width="2"/>
+<text class="ink2" x="578" y="42" font-size="12">Agent</text>
+<line class="bench" x1="630" y1="38" x2="652" y2="38" stroke-width="1.5"/>
+<text class="ink2" x="658" y="42" font-size="12">Vergleich: Halten</text>
+<text class="ink" x="4" y="80" font-size="13" font-weight="600">Trend-Agent</text>
+<text class="ink2" x="4" y="97" font-size="12">-0 %  ·  Große Coins halten: -0 %</text>
+<line class="grid" x1="46" y1="165.2" x2="376" y2="165.2" stroke-width="1"/>
+<text class="ink2" x="40" y="169.2" font-size="10" text-anchor="end">1k</text>
+<line class="axis" x1="46" y1="230" x2="376" y2="230" stroke-width="1"/>
+<line class="zero" x1="46" y1="165.2" x2="376" y2="165.2" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,166.7 L376.0,166.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,165.4 L376.0,165.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="165.4" r="3"/>
+<text class="ink" x="414" y="80" font-size="13" font-weight="600">Momentum-Agent</text>
+<text class="ink2" x="414" y="97" font-size="12">+0 %  ·  Große Coins halten: -0 %</text>
+<line class="grid" x1="456" y1="165.2" x2="786" y2="165.2" stroke-width="1"/>
+<text class="ink2" x="450" y="169.2" font-size="10" text-anchor="end">1k</text>
+<line class="axis" x1="456" y1="230" x2="786" y2="230" stroke-width="1"/>
+<line class="zero" x1="456" y1="165.2" x2="786" y2="165.2" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,166.7 L786.0,166.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,165.2 L786.0,165.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="165.2" r="3"/>
+<text class="ink" x="4" y="290" font-size="13" font-weight="600">Meme-Trend-Agent</text>
+<text class="ink2" x="4" y="307" font-size="12">-0 %  ·  Meme-Coins halten: -0 %</text>
+<line class="grid" x1="46" y1="375.2" x2="376" y2="375.2" stroke-width="1"/>
+<text class="ink2" x="40" y="379.2" font-size="10" text-anchor="end">1k</text>
+<line class="axis" x1="46" y1="440" x2="376" y2="440" stroke-width="1"/>
+<line class="zero" x1="46" y1="375.2" x2="376" y2="375.2" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,376.7 L376.0,376.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,375.8 L376.0,375.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="375.8" r="3"/>
+<text class="ink" x="414" y="290" font-size="13" font-weight="600">Meme-Jäger</text>
+<text class="ink2" x="414" y="307" font-size="12">+0 %  ·  Meme-Coins halten: -0 %</text>
+<line class="grid" x1="456" y1="375.2" x2="786" y2="375.2" stroke-width="1"/>
+<text class="ink2" x="450" y="379.2" font-size="10" text-anchor="end">1k</text>
+<line class="axis" x1="456" y1="440" x2="786" y2="440" stroke-width="1"/>
+<line class="zero" x1="456" y1="375.2" x2="786" y2="375.2" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,376.7 L786.0,376.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,375.2 L786.0,375.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="375.2" r="3"/>
+<text class="ink" x="4" y="500" font-size="13" font-weight="600">Daytrader</text>
+<text class="ink2" x="4" y="517" font-size="12">+0 %  ·  Große Coins halten: -0 %</text>
+<line class="grid" x1="46" y1="585.2" x2="376" y2="585.2" stroke-width="1"/>
+<text class="ink2" x="40" y="589.2" font-size="10" text-anchor="end">1k</text>
+<line class="axis" x1="46" y1="650" x2="376" y2="650" stroke-width="1"/>
+<line class="zero" x1="46" y1="585.2" x2="376" y2="585.2" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,586.7 L376.0,586.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,585.2 L376.0,585.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="585.2" r="3"/>
+<text class="ink" x="414" y="500" font-size="13" font-weight="600">Kerzen-Agent</text>
+<text class="ink2" x="414" y="517" font-size="12">+0 %  ·  Große Coins halten: -0 %</text>
+<line class="grid" x1="456" y1="585.2" x2="786" y2="585.2" stroke-width="1"/>
+<text class="ink2" x="450" y="589.2" font-size="10" text-anchor="end">1k</text>
+<line class="axis" x1="456" y1="650" x2="786" y2="650" stroke-width="1"/>
+<line class="zero" x1="456" y1="585.2" x2="786" y2="585.2" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,586.7 L786.0,586.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,585.2 L786.0,585.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="585.2" r="3"/>
+<text class="ink" x="4" y="710" font-size="13" font-weight="600">Ichimoku (alter Bot)</text>
+<text class="ink2" x="4" y="727" font-size="12">+0 %  ·  Große Coins halten: -0 %</text>
+<line class="grid" x1="46" y1="795.2" x2="376" y2="795.2" stroke-width="1"/>
+<text class="ink2" x="40" y="799.2" font-size="10" text-anchor="end">1k</text>
+<line class="axis" x1="46" y1="860" x2="376" y2="860" stroke-width="1"/>
+<line class="zero" x1="46" y1="795.2" x2="376" y2="795.2" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,796.7 L376.0,796.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,795.2 L376.0,795.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="795.2" r="3"/>
+</svg>
