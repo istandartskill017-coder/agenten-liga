@@ -70,3 +70,6 @@ zeit_utc,agent,coin,seite,menge,kurs,wert_usdt,gebuehr,grund
 2026-12-22 07:56,trend_4h,BNB,BUY,0.13856156,438.0376,60.70,0.0910,Trend 2/4
 2026-12-22 16:08,trend_4h,ADA,SELL,228.26895,0.1239759,28.30,0.0424,Trend 0/4
 2026-12-22 16:08,trend_4h,BNB,SELL,0.070013394,443.556,31.05,0.0466,Trend 1/4
+2026-12-22 21:41,daytrader,PEPE,BUY,81400081,4.05405e-06,330.00,0.4950,"Ausbruch, Volumen x12.3"
+2026-12-22 21:41,daytrader,DOGE,BUY,6548.8742,0.05039034,330.00,0.4950,"Ausbruch, Volumen x4.2"
+2026-12-22 21:41,daytrader,BTC,BUY,0.0070061233,47101.655,330.00,0.4950,"Ausbruch, Volumen x4.2"

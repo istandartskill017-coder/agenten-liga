@@ -2,26 +2,26 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-22 16:08 UTC · **läuft seit:** 1,9 Tagen · **Lauf:** ok · 2 Spielgeld-Orders in diesem Lauf · **Daten:** binance (75)
+**Stand:** 2026-12-22 21:41 UTC · **läuft seit:** 2,2 Tagen · **Lauf:** ok · 3 Spielgeld-Orders in diesem Lauf · **Daten:** binance (75)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | **Kerzen-Agent** | 1.002 | +0,2 % | -1,6 % | 0 | - | BNB, DOGE, SOL |
-| 2 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 3 | **Daytrader** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 4 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 5 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 6 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 7 | **Dip-Käufer** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 8 | **Tagesausbruch** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 9 | **Momentum-Agent** | 997 | -0,3 % | -0,5 % | 0 | - | PEPE |
-| 10 | **Trend-Agent** | 995 | -0,5 % | -0,6 % | 2 | 0 % | ETH, LINK |
-| 11 | **Meme-Trend-Agent** | 984 | -1,6 % | -1,8 % | 4 | 0 % | BONK, DOGE, FLOKI, PEPE |
-| 12 | **Trend-Agent schnell** | 979 | -2,1 % | -2,6 % | 6 | 17 % | BNB, ETH, LINK, SOL |
-| 13 | **Angst-und-Gier-Agent** | 972 | -2,8 % | -4,3 % | 0 | - | BTC |
-| 14 | **Nur Bitcoin halten** | 972 | -2,8 % | -4,3 % | 0 | - | BTC |
-| 15 | **Große Coins halten** | 955 | -4,5 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
-| 16 | **Meme-Coins halten** | 953 | -4,7 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 1 | **Kerzen-Agent** | 1.042 | +4,2 % | -1,6 % | 0 | - | BNB, DOGE, SOL |
+| 2 | **Momentum-Agent** | 1.010 | +1,0 % | -0,5 % | 0 | - | PEPE |
+| 3 | **Angst-und-Gier-Agent** | 1.004 | +0,4 % | -4,3 % | 0 | - | BTC |
+| 4 | **Nur Bitcoin halten** | 1.004 | +0,4 % | -4,3 % | 0 | - | BTC |
+| 5 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 6 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 7 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 8 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 9 | **Dip-Käufer** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 10 | **Tagesausbruch** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 11 | **Daytrader** | 998 | -0,2 % | -0,2 % | 0 | - | BTC, DOGE, PEPE |
+| 12 | **Trend-Agent** | 997 | -0,3 % | -0,6 % | 2 | 0 % | ETH, LINK |
+| 13 | **Meme-Trend-Agent** | 991 | -0,9 % | -1,8 % | 4 | 0 % | BONK, DOGE, FLOKI, PEPE |
+| 14 | **Trend-Agent schnell** | 985 | -1,5 % | -2,6 % | 6 | 17 % | BNB, ETH, LINK, SOL |
+| 15 | **Große Coins halten** | 984 | -1,6 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 16 | **Meme-Coins halten** | 983 | -1,7 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
 
 ![Verlauf](state/chart.svg)
 
