@@ -19,35 +19,35 @@ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 <text class="ink2" x="40" y="160.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="230" x2="376" y2="230" stroke-width="1"/>
 <line class="zero" x1="46" y1="156.4" x2="376" y2="156.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,157.6 L52.4,157.6 L93.4,154.8 L154.6,164.7 L238.6,164.5 L376.0,178.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M46.0,156.5 L52.4,156.5 L93.4,156.1 L154.6,157.2 L238.6,157.1 L376.0,158.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="158.6" r="3"/>
+<path class="bench" d="M46.0,157.6 L51.0,157.6 L83.2,154.8 L131.3,164.7 L197.3,164.5 L305.1,178.2 L376.0,175.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,156.5 L51.0,156.5 L83.2,156.1 L131.3,157.2 L197.3,157.1 L305.1,158.6 L376.0,158.5" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="158.5" r="3"/>
 <text class="ink" x="414" y="80" font-size="13" font-weight="600">Momentum-Agent</text>
-<text class="ink2" x="414" y="97" font-size="12">+0 %  ·  Große Coins halten: -4 %</text>
+<text class="ink2" x="414" y="97" font-size="12">-0 %  ·  Große Coins halten: -4 %</text>
 <line class="grid" x1="456" y1="156.4" x2="786" y2="156.4" stroke-width="1"/>
 <text class="ink2" x="450" y="160.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="230" x2="786" y2="230" stroke-width="1"/>
 <line class="zero" x1="456" y1="156.4" x2="786" y2="156.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,157.6 L462.4,157.6 L503.4,154.8 L564.6,164.7 L648.6,164.5 L786.0,178.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M456.0,156.4 L462.4,156.4 L503.4,156.4 L564.6,156.4 L648.6,156.4 L786.0,156.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="156.4" r="3"/>
+<path class="bench" d="M456.0,157.6 L461.0,157.6 L493.2,154.8 L541.3,164.7 L607.3,164.5 L715.1,178.2 L786.0,175.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,156.4 L461.0,156.4 L493.2,156.4 L541.3,156.4 L607.3,156.4 L715.1,156.4 L786.0,156.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="156.8" r="3"/>
 <text class="ink" x="4" y="290" font-size="13" font-weight="600">Meme-Trend-Agent</text>
-<text class="ink2" x="4" y="307" font-size="12">-2 %  ·  Meme-Coins halten: -4 %</text>
+<text class="ink2" x="4" y="307" font-size="12">-1 %  ·  Meme-Coins halten: -4 %</text>
 <line class="grid" x1="46" y1="366.4" x2="376" y2="366.4" stroke-width="1"/>
 <text class="ink2" x="40" y="370.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="440" x2="376" y2="440" stroke-width="1"/>
 <line class="zero" x1="46" y1="366.4" x2="376" y2="366.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,367.6 L52.4,367.6 L93.4,364.4 L154.6,374.5 L238.6,374.4 L376.0,388.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M46.0,366.9 L52.4,366.9 L93.4,366.0 L154.6,369.7 L238.6,369.4 L376.0,374.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="374.0" r="3"/>
+<path class="bench" d="M46.0,367.6 L51.0,367.6 L83.2,364.4 L131.3,374.5 L197.3,374.4 L305.1,388.7 L376.0,386.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,366.9 L51.0,366.9 L83.2,366.0 L131.3,369.7 L197.3,369.4 L305.1,374.0 L376.0,373.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="373.4" r="3"/>
 <text class="ink" x="414" y="290" font-size="13" font-weight="600">Meme-Jäger</text>
 <text class="ink2" x="414" y="307" font-size="12">+0 %  ·  Meme-Coins halten: -4 %</text>
 <line class="grid" x1="456" y1="366.4" x2="786" y2="366.4" stroke-width="1"/>
 <text class="ink2" x="450" y="370.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="440" x2="786" y2="440" stroke-width="1"/>
 <line class="zero" x1="456" y1="366.4" x2="786" y2="366.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,367.6 L462.4,367.6 L503.4,364.4 L564.6,374.5 L648.6,374.4 L786.0,388.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M456.0,366.4 L462.4,366.4 L503.4,366.4 L564.6,366.4 L648.6,366.4 L786.0,366.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="bench" d="M456.0,367.6 L461.0,367.6 L493.2,364.4 L541.3,374.5 L607.3,374.4 L715.1,388.7 L786.0,386.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,366.4 L461.0,366.4 L493.2,366.4 L541.3,366.4 L607.3,366.4 L715.1,366.4 L786.0,366.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="dot" cx="786.0" cy="366.4" r="3"/>
 <text class="ink" x="4" y="500" font-size="13" font-weight="600">Daytrader</text>
 <text class="ink2" x="4" y="517" font-size="12">+0 %  ·  Große Coins halten: -4 %</text>
@@ -55,26 +55,26 @@ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 <text class="ink2" x="40" y="580.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="650" x2="376" y2="650" stroke-width="1"/>
 <line class="zero" x1="46" y1="576.4" x2="376" y2="576.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,577.6 L52.4,577.6 L93.4,574.8 L154.6,584.7 L238.6,584.5 L376.0,598.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M46.0,576.4 L52.4,576.4 L93.4,576.4 L154.6,576.4 L238.6,576.4 L376.0,576.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="bench" d="M46.0,577.6 L51.0,577.6 L83.2,574.8 L131.3,584.7 L197.3,584.5 L305.1,598.2 L376.0,595.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,576.4 L51.0,576.4 L83.2,576.4 L131.3,576.4 L197.3,576.4 L305.1,576.4 L376.0,576.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="dot" cx="376.0" cy="576.4" r="3"/>
 <text class="ink" x="414" y="500" font-size="13" font-weight="600">Kerzen-Agent</text>
-<text class="ink2" x="414" y="517" font-size="12">-0 %  ·  Große Coins halten: -4 %</text>
+<text class="ink2" x="414" y="517" font-size="12">+0 %  ·  Große Coins halten: -4 %</text>
 <line class="grid" x1="456" y1="576.4" x2="786" y2="576.4" stroke-width="1"/>
 <text class="ink2" x="450" y="580.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="650" x2="786" y2="650" stroke-width="1"/>
 <line class="zero" x1="456" y1="576.4" x2="786" y2="576.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,577.6 L462.4,577.6 L503.4,574.8 L564.6,584.7 L648.6,584.5 L786.0,598.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M456.0,576.4 L462.4,576.4 L503.4,576.4 L564.6,576.4 L648.6,576.4 L786.0,577.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="577.2" r="3"/>
+<path class="bench" d="M456.0,577.6 L461.0,577.6 L493.2,574.8 L541.3,584.7 L607.3,584.5 L715.1,598.2 L786.0,595.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,576.4 L461.0,576.4 L493.2,576.4 L541.3,576.4 L607.3,576.4 L715.1,577.2 L786.0,575.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="575.2" r="3"/>
 <text class="ink" x="4" y="710" font-size="13" font-weight="600">Ichimoku (alter Bot)</text>
 <text class="ink2" x="4" y="727" font-size="12">+0 %  ·  Große Coins halten: -4 %</text>
 <line class="grid" x1="46" y1="786.4" x2="376" y2="786.4" stroke-width="1"/>
 <text class="ink2" x="40" y="790.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="860" x2="376" y2="860" stroke-width="1"/>
 <line class="zero" x1="46" y1="786.4" x2="376" y2="786.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,787.6 L52.4,787.6 L93.4,784.8 L154.6,794.7 L238.6,794.5 L376.0,808.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M46.0,786.4 L52.4,786.4 L93.4,786.4 L154.6,786.4 L238.6,786.4 L376.0,786.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="bench" d="M46.0,787.6 L51.0,787.6 L83.2,784.8 L131.3,794.7 L197.3,794.5 L305.1,808.2 L376.0,805.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,786.4 L51.0,786.4 L83.2,786.4 L131.3,786.4 L197.3,786.4 L305.1,786.4 L376.0,786.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="dot" cx="376.0" cy="786.4" r="3"/>
 <text class="ink" x="414" y="710" font-size="13" font-weight="600">Momentum mit Bremse</text>
 <text class="ink2" x="414" y="727" font-size="12">+0 %  ·  Große Coins halten: -4 %</text>
@@ -82,8 +82,8 @@ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 <text class="ink2" x="450" y="790.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="860" x2="786" y2="860" stroke-width="1"/>
 <line class="zero" x1="456" y1="786.4" x2="786" y2="786.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,787.6 L462.4,787.6 L503.4,784.8 L564.6,794.7 L648.6,794.5 L786.0,808.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M462.4,786.4 L503.4,786.4 L564.6,786.4 L648.6,786.4 L786.0,786.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="bench" d="M456.0,787.6 L461.0,787.6 L493.2,784.8 L541.3,794.7 L607.3,794.5 L715.1,808.2 L786.0,805.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M461.0,786.4 L493.2,786.4 L541.3,786.4 L607.3,786.4 L715.1,786.4 L786.0,786.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="dot" cx="786.0" cy="786.4" r="3"/>
 <text class="ink" x="4" y="920" font-size="13" font-weight="600">Momentum mit Bremse, nur große Coins</text>
 <text class="ink2" x="4" y="937" font-size="12">+0 %  ·  Große Coins halten: -4 %</text>
@@ -91,8 +91,8 @@ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 <text class="ink2" x="40" y="1000.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="1070" x2="376" y2="1070" stroke-width="1"/>
 <line class="zero" x1="46" y1="996.4" x2="376" y2="996.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,997.6 L52.4,997.6 L93.4,994.8 L154.6,1004.7 L238.6,1004.5 L376.0,1018.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M52.4,996.4 L93.4,996.4 L154.6,996.4 L238.6,996.4 L376.0,996.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="bench" d="M46.0,997.6 L51.0,997.6 L83.2,994.8 L131.3,1004.7 L197.3,1004.5 L305.1,1018.2 L376.0,1015.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M51.0,996.4 L83.2,996.4 L131.3,996.4 L197.3,996.4 L305.1,996.4 L376.0,996.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="dot" cx="376.0" cy="996.4" r="3"/>
 <text class="ink" x="414" y="920" font-size="13" font-weight="600">Trend-Agent schnell</text>
 <text class="ink2" x="414" y="937" font-size="12">-2 %  ·  Große Coins halten: -4 %</text>
@@ -100,17 +100,17 @@ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 <text class="ink2" x="450" y="1000.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="1070" x2="786" y2="1070" stroke-width="1"/>
 <line class="zero" x1="456" y1="996.4" x2="786" y2="996.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,997.6 L462.4,997.6 L503.4,994.8 L564.6,1004.7 L648.6,1004.5 L786.0,1018.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M462.4,997.1 L503.4,995.4 L564.6,1001.0 L648.6,1001.0 L786.0,1007.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="1007.0" r="3"/>
+<path class="bench" d="M456.0,997.6 L461.0,997.6 L493.2,994.8 L541.3,1004.7 L607.3,1004.5 L715.1,1018.2 L786.0,1015.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M461.0,997.1 L493.2,995.4 L541.3,1001.0 L607.3,1001.0 L715.1,1007.0 L786.0,1006.3" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="1006.3" r="3"/>
 <text class="ink" x="4" y="1130" font-size="13" font-weight="600">Dip-Käufer</text>
 <text class="ink2" x="4" y="1147" font-size="12">+0 %  ·  Große Coins halten: -4 %</text>
 <line class="grid" x1="46" y1="1206.4" x2="376" y2="1206.4" stroke-width="1"/>
 <text class="ink2" x="40" y="1210.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="1280" x2="376" y2="1280" stroke-width="1"/>
 <line class="zero" x1="46" y1="1206.4" x2="376" y2="1206.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,1207.6 L52.4,1207.6 L93.4,1204.8 L154.6,1214.7 L238.6,1214.5 L376.0,1228.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M52.4,1206.4 L93.4,1206.4 L154.6,1206.4 L238.6,1206.4 L376.0,1206.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="bench" d="M46.0,1207.6 L51.0,1207.6 L83.2,1204.8 L131.3,1214.7 L197.3,1214.5 L305.1,1228.2 L376.0,1225.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M51.0,1206.4 L83.2,1206.4 L131.3,1206.4 L197.3,1206.4 L305.1,1206.4 L376.0,1206.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="dot" cx="376.0" cy="1206.4" r="3"/>
 <text class="ink" x="414" y="1130" font-size="13" font-weight="600">Tagesausbruch</text>
 <text class="ink2" x="414" y="1147" font-size="12">+0 %  ·  Große Coins halten: -4 %</text>
@@ -118,8 +118,8 @@ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 <text class="ink2" x="450" y="1210.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="1280" x2="786" y2="1280" stroke-width="1"/>
 <line class="zero" x1="456" y1="1206.4" x2="786" y2="1206.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,1207.6 L462.4,1207.6 L503.4,1204.8 L564.6,1214.7 L648.6,1214.5 L786.0,1228.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M462.4,1206.4 L503.4,1206.4 L564.6,1206.4 L648.6,1206.4 L786.0,1206.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="bench" d="M456.0,1207.6 L461.0,1207.6 L493.2,1204.8 L541.3,1214.7 L607.3,1214.5 L715.1,1228.2 L786.0,1225.3" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M461.0,1206.4 L493.2,1206.4 L541.3,1206.4 L607.3,1206.4 L715.1,1206.4 L786.0,1206.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="dot" cx="786.0" cy="1206.4" r="3"/>
 <text class="ink" x="4" y="1340" font-size="13" font-weight="600">Angst-und-Gier-Agent</text>
 <text class="ink2" x="4" y="1357" font-size="12">-4 %  ·  Nur Bitcoin halten: -4 %</text>
@@ -127,7 +127,7 @@ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 <text class="ink2" x="40" y="1420.4" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="1490" x2="376" y2="1490" stroke-width="1"/>
 <line class="zero" x1="46" y1="1416.4" x2="376" y2="1416.4" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,1417.6 L52.4,1417.6 L93.4,1416.4 L154.6,1425.6 L238.6,1427.0 L376.0,1437.6" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M52.4,1417.6 L93.4,1416.4 L154.6,1425.6 L238.6,1427.0 L376.0,1437.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="1437.6" r="3"/>
+<path class="bench" d="M46.0,1417.6 L51.0,1417.6 L83.2,1416.4 L131.3,1425.6 L197.3,1427.0 L305.1,1437.6 L376.0,1435.7" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M51.0,1417.6 L83.2,1416.4 L131.3,1425.6 L197.3,1427.0 L305.1,1437.6 L376.0,1435.7" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="1435.7" r="3"/>
 </svg>
