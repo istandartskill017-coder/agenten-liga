@@ -117,3 +117,5 @@ zeit_utc,agent,coin,seite,menge,kurs,wert_usdt,gebuehr,grund
 2026-12-24 11:55,trend_4h,ADA,BUY,211.11277,0.1305304,27.56,0.0413,Trend 3/4
 2026-12-24 11:55,trend_4h,AVAX,BUY,4.896581,5.948943,29.13,0.0437,Trend 3/4
 2026-12-24 11:55,day_breakout,BTC,BUY,0.0051531556,48271.393,248.75,0.3731,Tagesausbruch
+2026-12-24 19:14,candles,LINK,SELL,44.167809,7.837155,346.15,0.5192,Ziel erreicht
+2026-12-24 19:14,candles,XRP,SELL,439.05042,0.8028963,352.51,0.5288,Ziel erreicht
