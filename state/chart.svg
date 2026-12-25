@@ -14,120 +14,120 @@ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 <line class="bench" x1="630" y1="38" x2="652" y2="38" stroke-width="1.5"/>
 <text class="ink2" x="658" y="42" font-size="12">Vergleich: Halten</text>
 <text class="ink" x="4" y="80" font-size="13" font-weight="600">Trend-Agent</text>
-<text class="ink2" x="4" y="97" font-size="12">+0 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="46" y1="164.8" x2="376" y2="164.8" stroke-width="1"/>
-<text class="ink2" x="40" y="168.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="4" y="97" font-size="12">+0 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="46" y1="166.8" x2="376" y2="166.8" stroke-width="1"/>
+<text class="ink2" x="40" y="170.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="230" x2="376" y2="230" stroke-width="1"/>
-<line class="zero" x1="46" y1="164.8" x2="376" y2="164.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,165.8 L47.5,165.8 L57.5,163.6 L72.3,171.6 L92.7,171.4 L126.0,182.5 L147.9,180.2 L170.3,187.0 L196.7,183.2 L214.6,171.4 L231.4,173.2 L257.1,173.4 L280.7,174.4 L297.8,172.5 L311.3,170.6 L337.9,163.7 L361.4,163.3 L376.0,160.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M46.0,164.9 L47.5,164.9 L57.5,164.6 L72.3,165.5 L92.7,165.4 L126.0,166.7 L147.9,166.6 L170.3,167.0 L196.7,166.8 L214.6,166.2 L231.4,166.5 L257.1,166.5 L280.7,166.7 L297.8,166.3 L311.3,165.9 L337.9,164.6 L361.4,164.5 L376.0,164.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="164.0" r="3"/>
+<line class="zero" x1="46" y1="166.8" x2="376" y2="166.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,167.7 L47.4,167.7 L56.7,165.5 L70.6,173.3 L89.6,173.1 L120.8,183.9 L141.2,181.6 L162.2,188.3 L186.9,184.6 L203.6,173.1 L219.3,174.8 L243.3,175.1 L265.4,176.0 L281.3,174.2 L293.9,172.3 L318.8,165.6 L340.8,165.3 L354.4,162.9 L376.0,158.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,166.9 L47.4,166.9 L56.7,166.6 L70.6,167.4 L89.6,167.3 L120.8,168.5 L141.2,168.4 L162.2,168.8 L186.9,168.6 L203.6,168.1 L219.3,168.3 L243.3,168.4 L265.4,168.5 L281.3,168.2 L293.9,167.8 L318.8,166.5 L340.8,166.4 L354.4,166.0 L376.0,165.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="165.2" r="3"/>
 <text class="ink" x="414" y="80" font-size="13" font-weight="600">Momentum-Agent</text>
-<text class="ink2" x="414" y="97" font-size="12">-0 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="456" y1="164.8" x2="786" y2="164.8" stroke-width="1"/>
-<text class="ink2" x="450" y="168.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="414" y="97" font-size="12">-0 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="456" y1="166.8" x2="786" y2="166.8" stroke-width="1"/>
+<text class="ink2" x="450" y="170.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="230" x2="786" y2="230" stroke-width="1"/>
-<line class="zero" x1="456" y1="164.8" x2="786" y2="164.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,165.8 L457.5,165.8 L467.5,163.6 L482.3,171.6 L502.7,171.4 L536.0,182.5 L557.9,180.2 L580.3,187.0 L606.7,183.2 L624.6,171.4 L641.4,173.2 L667.1,173.4 L690.7,174.4 L707.8,172.5 L721.3,170.6 L747.9,163.7 L771.4,163.3 L786.0,160.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M456.0,164.8 L457.5,164.8 L467.5,164.8 L482.3,164.8 L502.7,164.8 L536.0,164.8 L557.9,165.2 L580.3,166.8 L606.7,165.8 L624.6,160.9 L641.4,165.2 L667.1,167.5 L690.7,167.2 L707.8,166.5 L721.3,165.2 L747.9,164.8 L771.4,165.5 L786.0,165.5" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="165.5" r="3"/>
+<line class="zero" x1="456" y1="166.8" x2="786" y2="166.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,167.7 L457.4,167.7 L466.7,165.5 L480.6,173.3 L499.6,173.1 L530.8,183.9 L551.2,181.6 L572.2,188.3 L596.9,184.6 L613.6,173.1 L629.3,174.8 L653.3,175.1 L675.4,176.0 L691.3,174.2 L703.9,172.3 L728.8,165.6 L750.8,165.3 L764.4,162.9 L786.0,158.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,166.8 L457.4,166.8 L466.7,166.8 L480.6,166.8 L499.6,166.8 L530.8,166.8 L551.2,167.1 L572.2,168.7 L596.9,167.7 L613.6,162.9 L629.3,167.1 L653.3,169.3 L675.4,169.0 L691.3,168.4 L703.9,167.1 L728.8,166.7 L750.8,167.4 L764.4,167.4 L786.0,167.1" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="167.1" r="3"/>
 <text class="ink" x="4" y="290" font-size="13" font-weight="600">Meme-Trend-Agent</text>
-<text class="ink2" x="4" y="307" font-size="12">-1 %  ·  Meme-Coins halten: +1 %</text>
-<line class="grid" x1="46" y1="374.8" x2="376" y2="374.8" stroke-width="1"/>
-<text class="ink2" x="40" y="378.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="4" y="307" font-size="12">-0 %  ·  Meme-Coins halten: +1 %</text>
+<line class="grid" x1="46" y1="376.8" x2="376" y2="376.8" stroke-width="1"/>
+<text class="ink2" x="40" y="380.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="440" x2="376" y2="440" stroke-width="1"/>
-<line class="zero" x1="46" y1="374.8" x2="376" y2="374.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,375.8 L47.5,375.8 L57.5,373.2 L72.3,381.4 L92.7,381.3 L126.0,392.9 L147.9,391.5 L170.3,398.5 L196.7,393.7 L214.6,381.6 L231.4,385.6 L257.1,383.6 L280.7,381.4 L297.8,379.2 L311.3,377.8 L337.9,373.8 L361.4,374.4 L376.0,372.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M46.0,375.2 L47.5,375.2 L57.5,374.5 L72.3,377.6 L92.7,377.3 L126.0,381.0 L147.9,380.5 L170.3,381.8 L196.7,381.1 L214.6,378.5 L231.4,380.0 L257.1,380.1 L280.7,380.2 L297.8,379.3 L311.3,378.7 L337.9,377.5 L361.4,378.0 L376.0,377.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="377.4" r="3"/>
+<line class="zero" x1="46" y1="376.8" x2="376" y2="376.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,377.7 L47.4,377.7 L56.7,375.2 L70.6,383.2 L89.6,383.0 L120.8,394.3 L141.2,392.9 L162.2,399.7 L186.9,395.0 L203.6,383.4 L219.3,387.2 L243.3,385.2 L265.4,383.2 L281.3,381.0 L293.9,379.6 L318.8,375.7 L340.8,376.4 L354.4,374.2 L376.0,372.6" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,377.1 L47.4,377.1 L56.7,376.4 L70.6,379.4 L89.6,379.1 L120.8,382.8 L141.2,382.2 L162.2,383.5 L186.9,382.8 L203.6,380.3 L219.3,381.8 L243.3,381.9 L265.4,381.9 L281.3,381.1 L293.9,380.5 L318.8,379.3 L340.8,379.8 L354.4,379.3 L376.0,378.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="378.6" r="3"/>
 <text class="ink" x="414" y="290" font-size="13" font-weight="600">Meme-Jäger</text>
 <text class="ink2" x="414" y="307" font-size="12">+0 %  ·  Meme-Coins halten: +1 %</text>
-<line class="grid" x1="456" y1="374.8" x2="786" y2="374.8" stroke-width="1"/>
-<text class="ink2" x="450" y="378.8" font-size="10" text-anchor="end">1k</text>
+<line class="grid" x1="456" y1="376.8" x2="786" y2="376.8" stroke-width="1"/>
+<text class="ink2" x="450" y="380.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="440" x2="786" y2="440" stroke-width="1"/>
-<line class="zero" x1="456" y1="374.8" x2="786" y2="374.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,375.8 L457.5,375.8 L467.5,373.2 L482.3,381.4 L502.7,381.3 L536.0,392.9 L557.9,391.5 L580.3,398.5 L606.7,393.7 L624.6,381.6 L641.4,385.6 L667.1,383.6 L690.7,381.4 L707.8,379.2 L721.3,377.8 L747.9,373.8 L771.4,374.4 L786.0,372.2" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M456.0,374.8 L457.5,374.8 L467.5,374.8 L482.3,374.8 L502.7,374.8 L536.0,374.8 L557.9,374.8 L580.3,374.8 L606.7,374.8 L624.6,374.8 L641.4,374.8 L667.1,374.8 L690.7,374.8 L707.8,374.8 L721.3,374.8 L747.9,374.8 L771.4,374.8 L786.0,374.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="374.8" r="3"/>
+<line class="zero" x1="456" y1="376.8" x2="786" y2="376.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,377.7 L457.4,377.7 L466.7,375.2 L480.6,383.2 L499.6,383.0 L530.8,394.3 L551.2,392.9 L572.2,399.7 L596.9,395.0 L613.6,383.4 L629.3,387.2 L653.3,385.2 L675.4,383.2 L691.3,381.0 L703.9,379.6 L728.8,375.7 L750.8,376.4 L764.4,374.2 L786.0,372.6" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,376.8 L457.4,376.8 L466.7,376.8 L480.6,376.8 L499.6,376.8 L530.8,376.8 L551.2,376.8 L572.2,376.8 L596.9,376.8 L613.6,376.8 L629.3,376.8 L653.3,376.8 L675.4,376.8 L691.3,376.8 L703.9,376.8 L728.8,376.8 L750.8,376.8 L764.4,376.8 L786.0,376.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="376.8" r="3"/>
 <text class="ink" x="4" y="500" font-size="13" font-weight="600">Daytrader</text>
-<text class="ink2" x="4" y="517" font-size="12">-2 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="46" y1="584.8" x2="376" y2="584.8" stroke-width="1"/>
-<text class="ink2" x="40" y="588.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="4" y="517" font-size="12">-2 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="46" y1="586.8" x2="376" y2="586.8" stroke-width="1"/>
+<text class="ink2" x="40" y="590.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="650" x2="376" y2="650" stroke-width="1"/>
-<line class="zero" x1="46" y1="584.8" x2="376" y2="584.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,585.8 L47.5,585.8 L57.5,583.6 L72.3,591.6 L92.7,591.4 L126.0,602.5 L147.9,600.2 L170.3,607.0 L196.7,603.2 L214.6,591.4 L231.4,593.2 L257.1,593.4 L280.7,594.4 L297.8,592.5 L311.3,590.6 L337.9,583.7 L361.4,583.3 L376.0,580.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M46.0,584.8 L47.5,584.8 L57.5,584.8 L72.3,584.8 L92.7,584.8 L126.0,584.8 L147.9,584.8 L170.3,584.8 L196.7,584.8 L214.6,585.8 L231.4,590.9 L257.1,591.5 L280.7,594.5 L297.8,594.5 L311.3,594.5 L337.9,594.5 L361.4,594.5 L376.0,594.5" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="594.5" r="3"/>
+<line class="zero" x1="46" y1="586.8" x2="376" y2="586.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,587.7 L47.4,587.7 L56.7,585.5 L70.6,593.3 L89.6,593.1 L120.8,603.9 L141.2,601.6 L162.2,608.3 L186.9,604.6 L203.6,593.1 L219.3,594.8 L243.3,595.1 L265.4,596.0 L281.3,594.2 L293.9,592.3 L318.8,585.6 L340.8,585.3 L354.4,582.9 L376.0,578.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,586.8 L47.4,586.8 L56.7,586.8 L70.6,586.8 L89.6,586.8 L120.8,586.8 L141.2,586.8 L162.2,586.8 L186.9,586.8 L203.6,587.7 L219.3,592.6 L243.3,593.2 L265.4,596.1 L281.3,596.1 L293.9,596.1 L318.8,596.1 L340.8,596.1 L354.4,596.1 L376.0,596.1" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="596.1" r="3"/>
 <text class="ink" x="414" y="500" font-size="13" font-weight="600">Kerzen-Agent</text>
-<text class="ink2" x="414" y="517" font-size="12">+5 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="456" y1="584.8" x2="786" y2="584.8" stroke-width="1"/>
-<text class="ink2" x="450" y="588.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="414" y="517" font-size="12">+5 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="456" y1="586.8" x2="786" y2="586.8" stroke-width="1"/>
+<text class="ink2" x="450" y="590.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="650" x2="786" y2="650" stroke-width="1"/>
-<line class="zero" x1="456" y1="584.8" x2="786" y2="584.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,585.8 L457.5,585.8 L467.5,583.6 L482.3,591.6 L502.7,591.4 L536.0,602.5 L557.9,600.2 L580.3,607.0 L606.7,603.2 L624.6,591.4 L641.4,593.2 L667.1,593.4 L690.7,594.4 L707.8,592.5 L721.3,590.6 L747.9,583.7 L771.4,583.3 L786.0,580.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M456.0,584.8 L457.5,584.8 L467.5,584.8 L482.3,584.8 L502.7,584.8 L536.0,585.5 L557.9,583.9 L580.3,590.3 L606.7,584.2 L624.6,568.7 L641.4,573.6 L667.1,573.2 L690.7,573.7 L707.8,573.9 L721.3,571.7 L747.9,567.3 L771.4,565.7 L786.0,565.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="565.6" r="3"/>
+<line class="zero" x1="456" y1="586.8" x2="786" y2="586.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,587.7 L457.4,587.7 L466.7,585.5 L480.6,593.3 L499.6,593.1 L530.8,603.9 L551.2,601.6 L572.2,608.3 L596.9,604.6 L613.6,593.1 L629.3,594.8 L653.3,595.1 L675.4,596.0 L691.3,594.2 L703.9,592.3 L728.8,585.6 L750.8,585.3 L764.4,582.9 L786.0,578.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M456.0,586.8 L457.4,586.8 L466.7,586.8 L480.6,586.8 L499.6,586.8 L530.8,587.4 L551.2,585.8 L572.2,592.1 L596.9,586.1 L613.6,571.1 L629.3,575.8 L653.3,575.4 L675.4,576.0 L691.3,576.2 L703.9,574.0 L728.8,569.7 L750.8,568.2 L764.4,568.0 L786.0,567.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="567.2" r="3"/>
 <text class="ink" x="4" y="710" font-size="13" font-weight="600">Ichimoku (alter Bot)</text>
-<text class="ink2" x="4" y="727" font-size="12">+0 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="46" y1="794.8" x2="376" y2="794.8" stroke-width="1"/>
-<text class="ink2" x="40" y="798.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="4" y="727" font-size="12">+0 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="46" y1="796.8" x2="376" y2="796.8" stroke-width="1"/>
+<text class="ink2" x="40" y="800.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="860" x2="376" y2="860" stroke-width="1"/>
-<line class="zero" x1="46" y1="794.8" x2="376" y2="794.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,795.8 L47.5,795.8 L57.5,793.6 L72.3,801.6 L92.7,801.4 L126.0,812.5 L147.9,810.2 L170.3,817.0 L196.7,813.2 L214.6,801.4 L231.4,803.2 L257.1,803.4 L280.7,804.4 L297.8,802.5 L311.3,800.6 L337.9,793.7 L361.4,793.3 L376.0,790.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M46.0,794.8 L47.5,794.8 L57.5,794.8 L72.3,794.8 L92.7,794.8 L126.0,794.8 L147.9,794.8 L170.3,794.8 L196.7,794.8 L214.6,794.8 L231.4,794.8 L257.1,794.8 L280.7,794.8 L297.8,794.8 L311.3,794.8 L337.9,794.8 L361.4,794.8 L376.0,794.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="794.8" r="3"/>
+<line class="zero" x1="46" y1="796.8" x2="376" y2="796.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,797.7 L47.4,797.7 L56.7,795.5 L70.6,803.3 L89.6,803.1 L120.8,813.9 L141.2,811.6 L162.2,818.3 L186.9,814.6 L203.6,803.1 L219.3,804.8 L243.3,805.1 L265.4,806.0 L281.3,804.2 L293.9,802.3 L318.8,795.6 L340.8,795.3 L354.4,792.9 L376.0,788.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M46.0,796.8 L47.4,796.8 L56.7,796.8 L70.6,796.8 L89.6,796.8 L120.8,796.8 L141.2,796.8 L162.2,796.8 L186.9,796.8 L203.6,796.8 L219.3,796.8 L243.3,796.8 L265.4,796.8 L281.3,796.8 L293.9,796.8 L318.8,796.8 L340.8,796.8 L354.4,796.8 L376.0,796.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="796.8" r="3"/>
 <text class="ink" x="414" y="710" font-size="13" font-weight="600">Momentum mit Bremse</text>
-<text class="ink2" x="414" y="727" font-size="12">+0 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="456" y1="794.8" x2="786" y2="794.8" stroke-width="1"/>
-<text class="ink2" x="450" y="798.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="414" y="727" font-size="12">+0 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="456" y1="796.8" x2="786" y2="796.8" stroke-width="1"/>
+<text class="ink2" x="450" y="800.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="860" x2="786" y2="860" stroke-width="1"/>
-<line class="zero" x1="456" y1="794.8" x2="786" y2="794.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,795.8 L457.5,795.8 L467.5,793.6 L482.3,801.6 L502.7,801.4 L536.0,812.5 L557.9,810.2 L580.3,817.0 L606.7,813.2 L624.6,801.4 L641.4,803.2 L667.1,803.4 L690.7,804.4 L707.8,802.5 L721.3,800.6 L747.9,793.7 L771.4,793.3 L786.0,790.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M457.5,794.8 L467.5,794.8 L482.3,794.8 L502.7,794.8 L536.0,794.8 L557.9,794.8 L580.3,794.8 L606.7,794.8 L624.6,794.8 L641.4,794.8 L667.1,794.8 L690.7,794.8 L707.8,794.8 L721.3,794.8 L747.9,794.8 L771.4,794.8 L786.0,794.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="794.8" r="3"/>
+<line class="zero" x1="456" y1="796.8" x2="786" y2="796.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,797.7 L457.4,797.7 L466.7,795.5 L480.6,803.3 L499.6,803.1 L530.8,813.9 L551.2,811.6 L572.2,818.3 L596.9,814.6 L613.6,803.1 L629.3,804.8 L653.3,805.1 L675.4,806.0 L691.3,804.2 L703.9,802.3 L728.8,795.6 L750.8,795.3 L764.4,792.9 L786.0,788.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M457.4,796.8 L466.7,796.8 L480.6,796.8 L499.6,796.8 L530.8,796.8 L551.2,796.8 L572.2,796.8 L596.9,796.8 L613.6,796.8 L629.3,796.8 L653.3,796.8 L675.4,796.8 L691.3,796.8 L703.9,796.8 L728.8,796.8 L750.8,796.8 L764.4,796.8 L786.0,796.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="796.8" r="3"/>
 <text class="ink" x="4" y="920" font-size="13" font-weight="600">Momentum mit Bremse, nur große Coins</text>
-<text class="ink2" x="4" y="937" font-size="12">+0 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="46" y1="1004.8" x2="376" y2="1004.8" stroke-width="1"/>
-<text class="ink2" x="40" y="1008.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="4" y="937" font-size="12">+0 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="46" y1="1006.8" x2="376" y2="1006.8" stroke-width="1"/>
+<text class="ink2" x="40" y="1010.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="1070" x2="376" y2="1070" stroke-width="1"/>
-<line class="zero" x1="46" y1="1004.8" x2="376" y2="1004.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,1005.8 L47.5,1005.8 L57.5,1003.6 L72.3,1011.6 L92.7,1011.4 L126.0,1022.5 L147.9,1020.2 L170.3,1027.0 L196.7,1023.2 L214.6,1011.4 L231.4,1013.2 L257.1,1013.4 L280.7,1014.4 L297.8,1012.5 L311.3,1010.6 L337.9,1003.7 L361.4,1003.3 L376.0,1000.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M47.5,1004.8 L57.5,1004.8 L72.3,1004.8 L92.7,1004.8 L126.0,1004.8 L147.9,1004.8 L170.3,1004.8 L196.7,1004.8 L214.6,1004.8 L231.4,1004.8 L257.1,1004.8 L280.7,1004.8 L297.8,1004.8 L311.3,1004.8 L337.9,1004.8 L361.4,1004.8 L376.0,1004.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="1004.8" r="3"/>
+<line class="zero" x1="46" y1="1006.8" x2="376" y2="1006.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,1007.7 L47.4,1007.7 L56.7,1005.5 L70.6,1013.3 L89.6,1013.1 L120.8,1023.9 L141.2,1021.6 L162.2,1028.3 L186.9,1024.6 L203.6,1013.1 L219.3,1014.8 L243.3,1015.1 L265.4,1016.0 L281.3,1014.2 L293.9,1012.3 L318.8,1005.6 L340.8,1005.3 L354.4,1002.9 L376.0,998.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M47.4,1006.8 L56.7,1006.8 L70.6,1006.8 L89.6,1006.8 L120.8,1006.8 L141.2,1006.8 L162.2,1006.8 L186.9,1006.8 L203.6,1006.8 L219.3,1006.8 L243.3,1006.8 L265.4,1006.8 L281.3,1006.8 L293.9,1006.8 L318.8,1006.8 L340.8,1006.8 L354.4,1006.8 L376.0,1006.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="1006.8" r="3"/>
 <text class="ink" x="414" y="920" font-size="13" font-weight="600">Trend-Agent schnell</text>
-<text class="ink2" x="414" y="937" font-size="12">-0 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="456" y1="1004.8" x2="786" y2="1004.8" stroke-width="1"/>
-<text class="ink2" x="450" y="1008.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="414" y="937" font-size="12">+0 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="456" y1="1006.8" x2="786" y2="1006.8" stroke-width="1"/>
+<text class="ink2" x="450" y="1010.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="1070" x2="786" y2="1070" stroke-width="1"/>
-<line class="zero" x1="456" y1="1004.8" x2="786" y2="1004.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,1005.8 L457.5,1005.8 L467.5,1003.6 L482.3,1011.6 L502.7,1011.4 L536.0,1022.5 L557.9,1020.2 L580.3,1027.0 L606.7,1023.2 L624.6,1011.4 L641.4,1013.2 L667.1,1013.4 L690.7,1014.4 L707.8,1012.5 L721.3,1010.6 L747.9,1003.7 L771.4,1003.3 L786.0,1000.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M457.5,1005.4 L467.5,1004.1 L482.3,1008.6 L502.7,1008.6 L536.0,1013.4 L557.9,1012.9 L580.3,1014.5 L606.7,1013.3 L624.6,1010.8 L641.4,1011.9 L667.1,1012.2 L690.7,1012.9 L707.8,1012.7 L721.3,1011.8 L747.9,1007.8 L771.4,1007.5 L786.0,1006.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="1006.0" r="3"/>
+<line class="zero" x1="456" y1="1006.8" x2="786" y2="1006.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,1007.7 L457.4,1007.7 L466.7,1005.5 L480.6,1013.3 L499.6,1013.1 L530.8,1023.9 L551.2,1021.6 L572.2,1028.3 L596.9,1024.6 L613.6,1013.1 L629.3,1014.8 L653.3,1015.1 L675.4,1016.0 L691.3,1014.2 L703.9,1012.3 L728.8,1005.6 L750.8,1005.3 L764.4,1002.9 L786.0,998.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M457.4,1007.3 L466.7,1006.0 L480.6,1010.4 L499.6,1010.4 L530.8,1015.1 L551.2,1014.6 L572.2,1016.1 L596.9,1015.0 L613.6,1012.6 L629.3,1013.6 L653.3,1013.9 L675.4,1014.6 L691.3,1014.4 L703.9,1013.5 L728.8,1009.7 L750.8,1009.3 L764.4,1007.8 L786.0,1005.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="1005.4" r="3"/>
 <text class="ink" x="4" y="1130" font-size="13" font-weight="600">Dip-Käufer</text>
-<text class="ink2" x="4" y="1147" font-size="12">+0 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="46" y1="1214.8" x2="376" y2="1214.8" stroke-width="1"/>
-<text class="ink2" x="40" y="1218.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="4" y="1147" font-size="12">+0 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="46" y1="1216.8" x2="376" y2="1216.8" stroke-width="1"/>
+<text class="ink2" x="40" y="1220.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="1280" x2="376" y2="1280" stroke-width="1"/>
-<line class="zero" x1="46" y1="1214.8" x2="376" y2="1214.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,1215.8 L47.5,1215.8 L57.5,1213.6 L72.3,1221.6 L92.7,1221.4 L126.0,1232.5 L147.9,1230.2 L170.3,1237.0 L196.7,1233.2 L214.6,1221.4 L231.4,1223.2 L257.1,1223.4 L280.7,1224.4 L297.8,1222.5 L311.3,1220.6 L337.9,1213.7 L361.4,1213.3 L376.0,1210.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M47.5,1214.8 L57.5,1214.8 L72.3,1214.8 L92.7,1214.8 L126.0,1214.8 L147.9,1214.8 L170.3,1214.8 L196.7,1214.8 L214.6,1214.8 L231.4,1214.8 L257.1,1214.8 L280.7,1214.8 L297.8,1214.8 L311.3,1214.8 L337.9,1214.8 L361.4,1214.8 L376.0,1214.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="1214.8" r="3"/>
+<line class="zero" x1="46" y1="1216.8" x2="376" y2="1216.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,1217.7 L47.4,1217.7 L56.7,1215.5 L70.6,1223.3 L89.6,1223.1 L120.8,1233.9 L141.2,1231.6 L162.2,1238.3 L186.9,1234.6 L203.6,1223.1 L219.3,1224.8 L243.3,1225.1 L265.4,1226.0 L281.3,1224.2 L293.9,1222.3 L318.8,1215.6 L340.8,1215.3 L354.4,1212.9 L376.0,1208.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M47.4,1216.8 L56.7,1216.8 L70.6,1216.8 L89.6,1216.8 L120.8,1216.8 L141.2,1216.8 L162.2,1216.8 L186.9,1216.8 L203.6,1216.8 L219.3,1216.8 L243.3,1216.8 L265.4,1216.8 L281.3,1216.8 L293.9,1216.8 L318.8,1216.8 L340.8,1216.8 L354.4,1216.8 L376.0,1216.8" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="1216.8" r="3"/>
 <text class="ink" x="414" y="1130" font-size="13" font-weight="600">Tagesausbruch</text>
-<text class="ink2" x="414" y="1147" font-size="12">+0 %  ·  Große Coins halten: +1 %</text>
-<line class="grid" x1="456" y1="1214.8" x2="786" y2="1214.8" stroke-width="1"/>
-<text class="ink2" x="450" y="1218.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="414" y="1147" font-size="12">+1 %  ·  Große Coins halten: +2 %</text>
+<line class="grid" x1="456" y1="1216.8" x2="786" y2="1216.8" stroke-width="1"/>
+<text class="ink2" x="450" y="1220.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="456" y1="1280" x2="786" y2="1280" stroke-width="1"/>
-<line class="zero" x1="456" y1="1214.8" x2="786" y2="1214.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M456.0,1215.8 L457.5,1215.8 L467.5,1213.6 L482.3,1221.6 L502.7,1221.4 L536.0,1232.5 L557.9,1230.2 L580.3,1237.0 L606.7,1233.2 L624.6,1221.4 L641.4,1223.2 L667.1,1223.4 L690.7,1224.4 L707.8,1222.5 L721.3,1220.6 L747.9,1213.7 L771.4,1213.3 L786.0,1210.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M457.5,1214.8 L467.5,1214.8 L482.3,1214.8 L502.7,1214.8 L536.0,1214.8 L557.9,1214.8 L580.3,1214.8 L606.7,1214.8 L624.6,1214.8 L641.4,1214.8 L667.1,1214.8 L690.7,1214.8 L707.8,1214.8 L721.3,1214.8 L747.9,1215.1 L771.4,1214.1 L786.0,1213.4" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="786.0" cy="1213.4" r="3"/>
+<line class="zero" x1="456" y1="1216.8" x2="786" y2="1216.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M456.0,1217.7 L457.4,1217.7 L466.7,1215.5 L480.6,1223.3 L499.6,1223.1 L530.8,1233.9 L551.2,1231.6 L572.2,1238.3 L596.9,1234.6 L613.6,1223.1 L629.3,1224.8 L653.3,1225.1 L675.4,1226.0 L691.3,1224.2 L703.9,1222.3 L728.8,1215.6 L750.8,1215.3 L764.4,1212.9 L786.0,1208.9" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M457.4,1216.8 L466.7,1216.8 L480.6,1216.8 L499.6,1216.8 L530.8,1216.8 L551.2,1216.8 L572.2,1216.8 L596.9,1216.8 L613.6,1216.8 L629.3,1216.8 L653.3,1216.8 L675.4,1216.8 L691.3,1216.8 L703.9,1216.8 L728.8,1217.0 L750.8,1216.1 L764.4,1215.4 L786.0,1214.3" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="786.0" cy="1214.3" r="3"/>
 <text class="ink" x="4" y="1340" font-size="13" font-weight="600">Angst-und-Gier-Agent</text>
-<text class="ink2" x="4" y="1357" font-size="12">+5 %  ·  Nur Bitcoin halten: +5 %</text>
-<line class="grid" x1="46" y1="1424.8" x2="376" y2="1424.8" stroke-width="1"/>
-<text class="ink2" x="40" y="1428.8" font-size="10" text-anchor="end">1k</text>
+<text class="ink2" x="4" y="1357" font-size="12">+6 %  ·  Nur Bitcoin halten: +6 %</text>
+<line class="grid" x1="46" y1="1426.8" x2="376" y2="1426.8" stroke-width="1"/>
+<text class="ink2" x="40" y="1430.8" font-size="10" text-anchor="end">1k</text>
 <line class="axis" x1="46" y1="1490" x2="376" y2="1490" stroke-width="1"/>
-<line class="zero" x1="46" y1="1424.8" x2="376" y2="1424.8" stroke-width="1" stroke-dasharray="4 3"/>
-<path class="bench" d="M46.0,1425.8 L47.5,1425.8 L57.5,1424.8 L72.3,1432.3 L92.7,1433.4 L126.0,1442.0 L147.9,1440.4 L170.3,1442.1 L196.7,1436.0 L214.6,1423.3 L231.4,1421.8 L257.1,1422.4 L280.7,1424.2 L297.8,1423.2 L311.3,1422.4 L337.9,1413.7 L361.4,1409.9 L376.0,1407.0" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="agent" d="M47.5,1425.8 L57.5,1424.8 L72.3,1432.3 L92.7,1433.4 L126.0,1442.0 L147.9,1440.4 L170.3,1442.1 L196.7,1436.0 L214.6,1423.3 L231.4,1421.8 L257.1,1422.4 L280.7,1424.2 L297.8,1423.2 L311.3,1422.4 L337.9,1413.7 L361.4,1409.9 L376.0,1407.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="dot" cx="376.0" cy="1407.0" r="3"/>
+<line class="zero" x1="46" y1="1426.8" x2="376" y2="1426.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="bench" d="M46.0,1427.7 L47.4,1427.7 L56.7,1426.8 L70.6,1434.0 L89.6,1435.1 L120.8,1443.4 L141.2,1441.9 L162.2,1443.5 L186.9,1437.6 L203.6,1425.3 L219.3,1423.8 L243.3,1424.4 L265.4,1426.1 L281.3,1425.2 L293.9,1424.3 L318.8,1415.9 L340.8,1412.2 L354.4,1409.4 L376.0,1404.5" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="agent" d="M47.4,1427.7 L56.7,1426.8 L70.6,1434.0 L89.6,1435.1 L120.8,1443.4 L141.2,1441.9 L162.2,1443.5 L186.9,1437.6 L203.6,1425.3 L219.3,1423.8 L243.3,1424.4 L265.4,1426.1 L281.3,1425.2 L293.9,1424.3 L318.8,1415.9 L340.8,1412.2 L354.4,1409.4 L376.0,1404.5" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="376.0" cy="1404.5" r="3"/>
 </svg>
