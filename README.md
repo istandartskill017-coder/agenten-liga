@@ -2,26 +2,26 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-27 19:08 UTC · **läuft seit:** 7,1 Tagen · **Lauf:** ok · 5 Spielgeld-Orders in diesem Lauf · **Daten:** binance (75)
+**Stand:** 2026-12-27 23:14 UTC · **läuft seit:** 7,2 Tagen · **Lauf:** ok · 2 Spielgeld-Orders in diesem Lauf · **Daten:** binance (75)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | **Angst-und-Gier-Agent** | 1.071 | +7,1 % | -4,3 % | 0 | - | BTC |
-| 2 | **Nur Bitcoin halten** | 1.071 | +7,1 % | -4,3 % | 0 | - | BTC |
+| 1 | **Angst-und-Gier-Agent** | 1.057 | +5,7 % | -4,3 % | 0 | - | BTC |
+| 2 | **Nur Bitcoin halten** | 1.057 | +5,7 % | -4,3 % | 0 | - | BTC |
 | 3 | **Kerzen-Agent** | 1.040 | +4,0 % | -1,7 % | 9 | 78 % | nur Bargeld |
-| 4 | **Große Coins halten** | 1.014 | +1,4 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
-| 5 | **Tagesausbruch** | 1.005 | +0,5 % | -0,1 % | 1 | 100 % | BTC, ETH |
-| 6 | **Trend-Agent** | 1.002 | +0,2 % | -0,6 % | 3 | 0 % | ADA, BNB, BTC, ETH, LINK, SOL, XRP |
-| 7 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 8 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 9 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 10 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 11 | **Dip-Käufer** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 12 | **Trend-Agent schnell** | 998 | -0,2 % | -2,6 % | 13 | 8 % | BNB, BTC, ETH, LINK, SOL, XRP |
-| 13 | **Meme-Coins halten** | 993 | -0,7 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
-| 14 | **Momentum-Agent** | 992 | -0,8 % | -2,3 % | 0 | - | PEPE |
-| 15 | **Meme-Trend-Agent** | 984 | -1,6 % | -1,8 % | 8 | 12 % | BONK, DOGE, FLOKI, MEME, PENGU, PEPE |
-| 16 | **Daytrader** | 975 | -2,5 % | -2,5 % | 3 | 0 % | LINK |
+| 4 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 5 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 6 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 7 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 8 | **Dip-Käufer** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 9 | **Trend-Agent** | 1.000 | 0,0 % | -0,6 % | 3 | 0 % | ADA, BNB, BTC, ETH, LINK, SOL, XRP |
+| 10 | **Große Coins halten** | 1.000 | 0,0 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 11 | **Tagesausbruch** | 999 | -0,1 % | -0,8 % | 1 | 100 % | BTC, ETH |
+| 12 | **Trend-Agent schnell** | 990 | -1,0 % | -2,6 % | 13 | 8 % | AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 13 | **Momentum-Agent** | 986 | -1,4 % | -2,3 % | 0 | - | PEPE |
+| 14 | **Meme-Trend-Agent** | 982 | -1,8 % | -1,9 % | 8 | 12 % | BONK, DOGE, FLOKI, MEME, PENGU, PEPE |
+| 15 | **Meme-Coins halten** | 977 | -2,3 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 16 | **Daytrader** | 967 | -3,3 % | -3,3 % | 4 | 0 % | nur Bargeld |
 
 ![Verlauf](state/chart.svg)
 
@@ -48,6 +48,7 @@
 
 | Ende (UTC) | Agent | Coin | Ergebnis | Grund |
 |---|---|---|---:|---|
+| 2026-12-27 23:14 | Daytrader | LINK | -2,7 % | Stopp |
 | 2026-12-27 19:08 | Kerzen-Agent | SOL | +1,3 % | Ziel erreicht |
 | 2026-12-27 19:08 | Trend-Agent schnell | ADA | -0,9 % | Trend 0/4 |
 | 2026-12-27 06:32 | Kerzen-Agent | DOGE | -2,2 % | Stopp |
@@ -59,7 +60,6 @@
 | 2026-12-26 15:53 | Trend-Agent schnell | ADA | -1,3 % | Trend 0/4 |
 | 2026-12-26 09:02 | Kerzen-Agent | ADA | -2,6 % | Stopp |
 | 2026-12-26 09:02 | Trend-Agent schnell | AVAX | -2,4 % | Trend 0/4 |
-| 2026-12-25 06:56 | Kerzen-Agent | ADA | +3,9 % | Zeit vorbei |
 
 ## Wichtig
 
