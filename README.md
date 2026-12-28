@@ -2,26 +2,26 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-28 03:17 UTC · **läuft seit:** 7,4 Tagen · **Lauf:** ok · 11 Spielgeld-Orders in diesem Lauf · **Daten:** binance (75)
+**Stand:** 2026-12-28 12:25 UTC · **läuft seit:** 7,8 Tagen · **Lauf:** ok · 6 Spielgeld-Orders in diesem Lauf · **Daten:** binance (75)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
 | 1 | **Kerzen-Agent** | 1.040 | +4,0 % | -1,7 % | 9 | 78 % | nur Bargeld |
-| 2 | **Angst-und-Gier-Agent** | 1.035 | +3,5 % | -4,3 % | 0 | - | BTC |
-| 3 | **Nur Bitcoin halten** | 1.035 | +3,5 % | -4,3 % | 0 | - | BTC |
+| 2 | **Angst-und-Gier-Agent** | 1.027 | +2,7 % | -4,3 % | 0 | - | BTC |
+| 3 | **Nur Bitcoin halten** | 1.027 | +2,7 % | -4,3 % | 0 | - | BTC |
 | 4 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 5 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 6 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 7 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 8 | **Dip-Käufer** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 9 | **Trend-Agent** | 997 | -0,3 % | -0,7 % | 4 | 0 % | BNB, BTC, ETH, LINK, SOL, XRP |
+| 9 | **Trend-Agent** | 995 | -0,5 % | -1,0 % | 4 | 0 % | BNB, BTC, ETH, LINK, SOL, XRP |
 | 10 | **Tagesausbruch** | 988 | -1,2 % | -1,8 % | 3 | 33 % | nur Bargeld |
-| 11 | **Momentum-Agent** | 983 | -1,7 % | -2,7 % | 0 | - | PEPE |
-| 12 | **Große Coins halten** | 983 | -1,7 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
-| 13 | **Trend-Agent schnell** | 980 | -2,0 % | -2,6 % | 14 | 7 % | BNB, BTC, ETH, LINK, SOL, XRP |
-| 14 | **Meme-Trend-Agent** | 979 | -2,1 % | -2,2 % | 11 | 9 % | DOGE, FLOKI, MEME |
+| 11 | **Momentum-Agent** | 981 | -1,9 % | -2,8 % | 0 | - | PEPE |
+| 12 | **Meme-Trend-Agent** | 979 | -2,1 % | -2,2 % | 11 | 9 % | DOGE, FLOKI, MEME |
+| 13 | **Trend-Agent schnell** | 973 | -2,7 % | -3,0 % | 16 | 6 % | BNB, BTC, ETH, SOL |
+| 14 | **Große Coins halten** | 970 | -3,0 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
 | 15 | **Daytrader** | 967 | -3,3 % | -3,3 % | 4 | 0 % | nur Bargeld |
-| 16 | **Meme-Coins halten** | 960 | -4,0 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 16 | **Meme-Coins halten** | 953 | -4,7 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
 
 ![Verlauf](state/chart.svg)
 
@@ -48,6 +48,8 @@
 
 | Ende (UTC) | Agent | Coin | Ergebnis | Grund |
 |---|---|---|---:|---|
+| 2026-12-28 12:25 | Trend-Agent schnell | LINK | -4,7 % | Trend 0/4 |
+| 2026-12-28 12:25 | Trend-Agent schnell | XRP | -1,1 % | Trend 0/4 |
 | 2026-12-28 03:17 | Tagesausbruch | BTC | -3,8 % | Tagesende |
 | 2026-12-28 03:17 | Tagesausbruch | ETH | -3,5 % | Tagesende |
 | 2026-12-28 03:17 | Meme-Trend-Agent | BONK | -5,5 % | Trend 0/4 |
@@ -58,8 +60,6 @@
 | 2026-12-27 23:14 | Daytrader | LINK | -2,7 % | Stopp |
 | 2026-12-27 19:08 | Kerzen-Agent | SOL | +1,3 % | Ziel erreicht |
 | 2026-12-27 19:08 | Trend-Agent schnell | ADA | -0,9 % | Trend 0/4 |
-| 2026-12-27 06:32 | Kerzen-Agent | DOGE | -2,2 % | Stopp |
-| 2026-12-27 00:00 | Meme-Trend-Agent | SHIB | -2,3 % | Trend 0/4 |
 
 ## Wichtig
 
