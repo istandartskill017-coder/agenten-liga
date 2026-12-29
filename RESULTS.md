@@ -1,6 +1,6 @@
 # Backtest der Agenten-Liga (Vergangenheit)
 
-Daten: Binance, öffentliche Kurse, 01.01.2023 bis 29.12.2026. Jeder Agent startet mit 1.000 USDT Spielgeld. Pro Order kosten Gebühr 0,15 % und Schlupf 0,10 %. Die Regeln wurden vorher festgelegt und nicht auf diese Daten optimiert.
+Daten: Binance, öffentliche Kurse, 01.01.2023 bis 28.12.2026. Jeder Agent startet mit 1.000 USDT Spielgeld. Pro Order kosten Gebühr 0,15 % und Schlupf 0,10 %. Die Regeln wurden vorher festgelegt und nicht auf diese Daten optimiert.
 
 Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut, unter 0,5 ist schwach).
 
@@ -10,6 +10,8 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Zinsen-Agent** | +19 % | +4 % | 0 % | 13,79 | +2 % | - | - | 1 USDT |
 | **Kopier-Topf (HLP)** | +240 % | +40 % | -6 % | 7,14 | +10 % | - | - | 1 USDT |
+| **Maximum-Bot** | +17.000 % | +263 % | -50 % | 2,48 | +305 % | - | - | schon abgezogen |
+| **Maximum-Bot ohne Hebel** | +347 % | +46 % | -21 % | 2,03 | +71 % | - | - | schon abgezogen |
 | **Drei-Märkte-Agent** | +180 % | +29 % | -16 % | 1,39 | -4 % | 142 | 41 % | 95 USDT |
 | **Drei Märkte halten** | +175 % | +29 % | -29 % | 1,28 | -19 % | - | - | 9 USDT |
 | **Mix-Agent (Krypto + Gold)** | +105 % | +20 % | -16 % | 1,16 | -4 % | 385 | 14 % | 179 USDT |
@@ -32,6 +34,8 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 | **Daytrader** | -94 % | -50 % | -94 % | -1,25 | -62 % | 2394 | 35 % | 751 USDT |
 | **Dip-Käufer** | -78 % | -31 % | -80 % | -1,73 | -33 % | 1018 | 50 % | 595 USDT |
 
+Der Maximum-Bot rechnet anders als die übrigen: 0,05 % Gebühr und 0,10 % Schlupf je Order auf den vollen Einsatz, und seine Einstellungen wurden mit den Jahren bis 2024 gewählt. Nur 2025 und 2026 sind bei ihm echte Prüfungsjahre (siehe Runde 5). Die riesige Summe seit 2023 ist nur Rechnung: Mit viel Geld bewegt man bei kleinen Coins selbst den Kurs, dann wird das Ergebnis schlechter.
+
 ![Backtest](results/chart_common.svg)
 
 ## Jahr für Jahr
@@ -40,6 +44,8 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 |---|---:|---:|---:|---:|
 | Zinsen-Agent | +5 % | +8 % | +3 % | +2 % |
 | Kopier-Topf (HLP) | +68 % | +57 % | +17 % | +10 % |
+| Maximum-Bot | +108 % | +309 % | +398 % | +303 % |
+| Maximum-Bot ohne Hebel | +9 % | +50 % | +62 % | +69 % |
 | Drei-Märkte-Agent | +62 % | +32 % | +34 % | -2 % |
 | Drei Märkte halten | +67 % | +58 % | +25 % | -17 % |
 | Mix-Agent (Krypto + Gold) | +31 % | +33 % | +19 % | -1 % |
@@ -70,6 +76,8 @@ Gleicher Zeitraum, nur die Kosten pro Order (Gebühr + Schlupf) verändert.
 |---|---:|---:|---:|
 | Zinsen-Agent | +19 % | +19 % | +19 % |
 | Kopier-Topf (HLP) | +240 % | +240 % | +239 % |
+| Maximum-Bot | +30.486 % | +5.283 % | +196 % |
+| Maximum-Bot ohne Hebel | +445 % | +205 % | +16 % |
 | Drei-Märkte-Agent | +195 % | +180 % | +158 % |
 | Drei Märkte halten | +176 % | +175 % | +173 % |
 | Mix-Agent (Krypto + Gold) | +129 % | +105 % | +71 % |
@@ -380,6 +388,103 @@ Ist der Drei-Märkte-Agent nur Glück? Dieselbe Rechnung mit anderen Einstellung
 - Alle Varianten mit Regel für Krypto waren im Plus, es hängt also nicht an einer einzelnen Zahl. Mit 200 Tagen wäre es besser gelaufen. Der Agent bleibt trotzdem bei 100, weil eine Auswahl nach dem Test die Vergangenheit schönrechnet.
 - **Der Vorsprung ist klein:** Nur Gold und Nasdaq halten brachte seit 2022 auch +14 % im Jahr, ganz ohne Bot.
 - **Vorsicht:** Dass Gold und Nasdaq nur gehalten werden, habe ich nach dem Test entschieden, und die Coin-Liste ist von heute. Beides macht die Vergangenheit schöner. In den letzten 12 Monaten war der Agent leicht im Minus. Es zählt, wie er sich ab jetzt schlägt.
+
+## Runde 5: Der Maximum-Bot (29.12.2026)
+
+Die Aufgabe war: alles zusammenknüpfen, bis es wirklich nicht mehr weitergeht, egal mit welchem Markt. **Kurz: In den zwei Jahren, die der Bot vorher nicht kannte (2025 und 2026), hätte er +366 % im Jahr gemacht, im Schnitt +0,49 % am Tag. Zwischendurch waren 50 % weg. Das ist mit alten Kursen gerechnet, echtes Geld hat damit noch niemand verdient.**
+
+### Was nicht funktioniert: die beste Strategie von gestern nehmen
+
+- Ausprobiert wurden **360.000 Strategien** auf allen Krypto-Futures von Binance, auch auf Coins, die es nicht mehr gibt (Juli 2020 bis Ende 2024). Nach Kosten waren nur 26 % davon im Plus.
+- Die beste sieht im Nachhinein traumhaft aus: +514 % im Jahr. Wer aber jeden Monat die Strategie mit dem höchsten Gewinn der letzten zwölf Monate nimmt, macht in 3,5 Jahren aus 1.000 $ nur mehr **44 $**.
+- Von 18 solchen Auswahl-Regeln brachte die beste +65 % im Jahr, die mittlere +2 %, alle mit mindestens 52 % Rückgang zwischendurch.
+
+### Was funktioniert: alle gemeinsam abstimmen lassen
+
+- Für jeden Coin gibt es jeden Tag 100 Kennzahlen, zum Beispiel Trend, Schwankung, Umsatz, Zinsen und wie viele gerade kaufen. Daraus entstehen 12.000 zufällig gemischte Mini-Strategien.
+- Jede hat eine Stimme. Wie viel sie zählt, lernt der Bot jeden Monat neu, und zwar nur aus der Vergangenheit.
+- Jeden Tag kauft er die 15 Coins mit der besten Note und wettet bei den 15 schlechtesten auf fallende Kurse, mit gleich viel Geld. Ob der ganze Markt steigt oder fällt, ist damit fast egal.
+
+Die Einstellungen wurden nur mit den Jahren bis 2024 gewählt. 2025 und 2026 wurden erst geöffnet, als sie feststanden:
+
+| Fassung | 2021 bis 2024, pro Jahr | größter Rückgang | **2025 und 2026, pro Jahr** | größter Rückgang |
+|---|---:|---:|---:|---:|
+| ohne Hebel | +48 % | -14 % | +68 % | -21 % |
+| 3-facher Einsatz | +195 % | -39 % | +302 % | -53 % |
+| **Maximum-Bot** (3-facher Einsatz + Drei-Märkte-Agent) | +302 % | -30 % | +366 % | -50 % |
+
+Zwei Dinge kamen erst danach dazu. Gehandelt wird einen Tag später, weil die Cloud die Kurse erst am nächsten Vormittag bekommt. Das macht das Ergebnis schlechter. Und der Drei-Märkte-Agent stammt aus Runde 4, bei ihm kannte ich 2025 und 2026 schon. **Die sauberste Zahl ist deshalb die mittlere Zeile: +302 % im Jahr.**
+
+| Jahr für Jahr | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---:|---:|---:|---:|---:|---:|
+| ohne Hebel | +97 % | +46 % | +10 % | +50 % | +62 % | +69 % |
+| 3-facher Einsatz | +560 % | +195 % | +27 % | +206 % | +265 % | +308 % |
+| **Maximum-Bot** (3-facher Einsatz + Drei-Märkte-Agent) | +1.176 % | +136 % | +110 % | +310 % | +398 % | +303 % |
+
+![Maximum-Bot](results/chart_maxbot.svg)
+
+Und so fühlt sich das an, Maximum-Bot in den Jahren 2025 und 2026:
+
+| | am Tag | im Monat |
+|---|---:|---:|
+| im Schnitt | +0,49 % | +14 % |
+| in der Mitte | +0,39 % | +13 % |
+| im Plus | 55 % der Tage | 71 % der Monate |
+| schlechtester | -17 % | -19 % |
+
+### Noch mehr Einsatz?
+
+| Einsatz | 2021 bis 2024, pro Jahr | größter Rückgang | 2025 und 2026, pro Jahr | größter Rückgang |
+|---|---:|---:|---:|---:|
+| 1-fach | +99 % | -15 % | +93 % | -20 % |
+| 2-fach | +187 % | -20 % | +208 % | -36 % |
+| 3-fach | +302 % | -30 % | +366 % | -50 % |
+| 4-fach | +447 % | -38 % | +571 % | -62 % |
+| 5-fach | **pleite** | alles weg | +818 % | -72 % |
+| 6-fach | **pleite** | alles weg | **pleite** | alles weg |
+| 10-fach | **pleite** | alles weg | **pleite** | alles weg |
+
+**Hier ist das Ende:** 4-fach hätte gerade noch überlebt, mit -62 % zwischendurch. Ab 5-fach war das Konto in mindestens einem der beiden Zeiträume leer. Der Bot nimmt deshalb 3-fach.
+
+### Woran könnte es liegen, dass es zu gut aussieht?
+
+Dieselbe Rechnung ohne Hebel, jedes Mal mit einer anderen Erschwernis:
+
+| Prüfung | 2021 bis 2024, pro Jahr | 2025 und 2026, pro Jahr | größter Rückgang |
+|---|---:|---:|---:|
+| so wie in der Liga (ohne Hebel) | +48 % | +68 % | -21 % |
+| sofort gehandelt statt einen Tag später | +58 % | +72 % | -18 % |
+| drei Tage zu spät gehandelt | +30 % | +58 % | -19 % |
+| Kosten 0,25 % je Order | +34 % | +52 % | -23 % |
+| Kosten 0,40 % je Order | +16 % | +32 % | -26 % |
+| nur 5 Coins je Seite | +73 % | +70 % | -29 % |
+| nur 30 Coins je Seite | +37 % | +41 % | -16 % |
+| nur Coins ab 20 Mio. $ Umsatz am Tag | +43 % | +60 % | -19 % |
+| ohne seine 10 besten Coins | +27 % | +27 % | -24 % |
+| ab 2025 nie mehr dazugelernt | +48 % | +28 % | -18 % |
+| nur kaufen, keine Wetten auf fallende Kurse, Kosten 0,25 % | +54 % | -23 % | -59 % |
+| nur kaufen, solange Bitcoin über seinem 100-Tage-Schnitt liegt, Kosten 0,25 % | +76 % | +7 % | -33 % |
+| Coins zufällig ausgewählt | -19 % | -23 % | -43 % |
+
+- **Zufall ist es nicht:** Mit zufällig gewählten Coins bleibt nur Verlust übrig (-23 % im Jahr).
+- **Kein Blick in die Zukunft:** Schneidet man die Daten an einem Tag ab und rechnet alles neu, kommt dieselbe Entscheidung heraus.
+- **Es liegt nicht an der Börse:** Bybit führt nur rund die Hälfte dieser Coins. Für sie kommt mit den Kursen von dort dasselbe heraus wie mit denen von Binance.
+- **Der Gewinn kommt aus den Wetten auf fallende Kurse.** Wer nur kaufen darf, hätte 2025 und 2026 -23 % im Jahr gemacht, mit einer Bitcoin-Bremse +7 %.
+- **Er muss ständig weiterlernen:** Hätte er nach 2024 nicht mehr dazugelernt, wären es 2025 noch +57 % gewesen und 2026 nur mehr +4 %.
+- **Mehr war nicht drin:** Mit 15 statt 4 Modellen, anderen Haltedauern oder schnellerem Vergessen kam fast dasselbe heraus.
+
+### Was dagegen spricht
+
+- **Es ist ein Rückblick.** Echte Ergebnisse sind fast immer schlechter als gerechnete. Der Beweis fängt erst jetzt an, in der Liga.
+- **Der Weg ist brutal.** Wer am falschen Tag einsteigt, sieht zuerst -50 %.
+- **In der EU geht das so derzeit kaum.** Die Aufsicht ESMA stuft solche Futures seit Februar 2026 [wahrscheinlich als CFDs ein](https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). Für Private ist dann bei Krypto [höchstens 2-facher Einsatz erlaubt, und die einzige dort genannte Börse mit EU-Zulassung hatte im März 2026 zwei Krypto-Verträge](https://datalab.financemagnates.com/compliance-insights/esma-says-crypto-perpetual-futures-are-cfds-targeting-a-60-trillion-market). Der Bot braucht Hunderte.
+- **Es funktioniert nur mit kleinen Beträgen.** Er hält rund 63 Coins gleichzeitig, viele davon werden wenig gehandelt.
+
+### So läuft er in der Liga (Spielgeld)
+
+Jeden Vormittag veröffentlicht Binance die Kurse vom Vortag. Damit rechnet er ab und legt fest, was zum nächsten Tagesschluss gekauft und verkauft wird. Der Plan steht dann schon öffentlich im Repo, bevor der Kurs feststeht. So lässt sich nichts schönrechnen. Je Order sind 0,05 % Gebühr und 0,10 % Schlupf eingerechnet, dazu die Zinsen der Futures (im laufenden Monat geschätzt, weil Binance sie erst danach veröffentlicht).
+
+Gerechnet bis 28.12.2026. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py` und `python forschung/strategien.py`.
 
 ## Grenzen dieses Tests
 

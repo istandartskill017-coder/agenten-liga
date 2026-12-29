@@ -1,9 +1,10 @@
 """Schreibt RESULTS.md und die Diagramme in results/ aus .cache/results.json (vorher: python backtest.py)."""
+import calendar
 import json
 import os
 import time
 
-from bot import charts
+from bot import charts, data
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_memes", "meme_hunter": "hold_memes",
@@ -265,6 +266,90 @@ def round4():
     return L
 
 
+def round5():
+    """Der Maximum-Bot: Zahlen aus forschung/maxbot_test.py, die Suche davor ist im Text beschrieben."""
+    m, s = cached("maxbot", "rueckblick.json"), cached("maxbot", "strategien.json")
+    if not m or not s:
+        return []
+    chase = next(r for r in s["regeln"] if (r["nach"], r["monate"], r["anzahl"]) == ("Ertrag", 12, 1))
+    F, stamp = m["fassungen"], time.strftime("%d.%m.%Y", time.gmtime(m["end_ms"] / 1000))
+    top, solo, one = F["Maximum-Bot"], F["3-fach"], F["ohne Hebel"]
+    new, old = top["unbekannt"], top["bekannt"]
+    names = {"ohne Hebel": "ohne Hebel", "3-fach": "3-facher Einsatz", "Maximum-Bot": "**Maximum-Bot** (3-facher Einsatz + Drei-Märkte-Agent)"}
+    L = ["", "## Runde 5: Der Maximum-Bot (29.12.2026)", "",
+         "Die Aufgabe war: alles zusammenknüpfen, bis es wirklich nicht mehr weitergeht, egal mit welchem Markt. "
+         f"**Kurz: In den zwei Jahren, die der Bot vorher nicht kannte (2025 und 2026), hätte er {pct(new['year'])} im Jahr gemacht, im Schnitt "
+         f"{pct(new['day'], 2)} am Tag. Zwischendurch waren {share(-new['low'])} weg. Das ist mit alten Kursen gerechnet, echtes Geld hat damit noch niemand verdient.**", "",
+         "### Was nicht funktioniert: die beste Strategie von gestern nehmen", "",
+         f"- Ausprobiert wurden **{money(s['alle'])} Strategien** auf allen Krypto-Futures von Binance, auch auf Coins, die es nicht mehr gibt (Juli 2020 bis Ende 2024). "
+         f"Nach Kosten waren nur {share(s['plus'])} davon im Plus.",
+         f"- Die beste sieht im Nachhinein traumhaft aus: {pct(s['beste'])} im Jahr. Wer aber jeden Monat die Strategie mit dem höchsten Gewinn der letzten zwölf Monate nimmt, "
+         f"macht in {num(s['jahre'], 1)} Jahren aus 1.000 $ nur mehr **{money(chase['end'])} $**.",
+         f"- Von {len(s['regeln'])} solchen Auswahl-Regeln brachte die beste {pct(max(r['year'] for r in s['regeln']))} im Jahr, die mittlere {pct(sorted(r['year'] for r in s['regeln'])[len(s['regeln']) // 2])}, "
+         f"alle mit mindestens {share(-max(r['low'] for r in s['regeln']))} Rückgang zwischendurch.", "",
+         "### Was funktioniert: alle gemeinsam abstimmen lassen", "",
+         f"- Für jeden Coin gibt es jeden Tag 100 Kennzahlen, zum Beispiel Trend, Schwankung, Umsatz, Zinsen und wie viele gerade kaufen. Daraus entstehen "
+         f"{money(m['mini'] * m['modelle'])} zufällig gemischte Mini-Strategien.",
+         "- Jede hat eine Stimme. Wie viel sie zählt, lernt der Bot jeden Monat neu, und zwar nur aus der Vergangenheit.",
+         "- Jeden Tag kauft er die 15 Coins mit der besten Note und wettet bei den 15 schlechtesten auf fallende Kurse, mit gleich viel Geld. Ob der ganze Markt steigt oder fällt, ist damit fast egal.", "",
+         "Die Einstellungen wurden nur mit den Jahren bis 2024 gewählt. 2025 und 2026 wurden erst geöffnet, als sie feststanden:", "",
+         "| Fassung | 2021 bis 2024, pro Jahr | größter Rückgang | **2025 und 2026, pro Jahr** | größter Rückgang |", "|---|---:|---:|---:|---:|"]
+    for k, f in F.items():
+        a, b = f["bekannt"], f["unbekannt"]
+        L.append(f"| {names[k]} | {pct(a['year'])} | {pct(a['low'])} | {pct(b['year'])} | {pct(b['low'])} |")
+    L += ["", "Zwei Dinge kamen erst danach dazu. Gehandelt wird einen Tag später, weil die Cloud die Kurse erst am nächsten Vormittag bekommt. Das macht das Ergebnis schlechter. "
+          "Und der Drei-Märkte-Agent stammt aus Runde 4, bei ihm kannte ich 2025 und 2026 schon. **Die sauberste Zahl ist deshalb die mittlere Zeile: "
+          f"{pct(solo['unbekannt']['year'])} im Jahr.**"]
+    years = sorted(top["alles"]["years"])
+    L += ["", "| Jahr für Jahr | " + " | ".join(years) + " |", "|---|" + "---:|" * len(years)]
+    for k, f in F.items():
+        L.append(f"| {names[k]} | " + " | ".join(pct(f["alles"]["years"][y]) for y in years) + " |")
+    L += ["", "![Maximum-Bot](results/chart_maxbot.svg)", "",
+          "Und so fühlt sich das an, Maximum-Bot in den Jahren 2025 und 2026:", "",
+          "| | am Tag | im Monat |", "|---|---:|---:|",
+          f"| im Schnitt | {pct(new['day'], 2)} | {pct((1 + new['year']) ** (1 / 12) - 1)} |",
+          f"| in der Mitte | {pct(new['mid_day'], 2)} | {pct(new['mid_month'])} |",
+          f"| im Plus | {share(new['plus_days'])} der Tage | {share(new['plus_months'])} der Monate |",
+          f"| schlechtester | {pct(new['worst_day'])} | {pct(new['worst_month'])} |", "",
+          "### Noch mehr Einsatz?", "",
+          "| Einsatz | 2021 bis 2024, pro Jahr | größter Rückgang | 2025 und 2026, pro Jahr | größter Rückgang |", "|---|---:|---:|---:|---:|"]
+    cell = lambda r: "**pleite** | alles weg" if r["pleite"] else f"{pct(r['year'])} | {pct(r['low'])}"
+    for h, a, b in m["hebel"]:
+        L.append(f"| {h}-fach | {cell(a)} | {cell(b)} |")
+    last = max(h for h, a, b in m["hebel"] if not a["pleite"] and not b["pleite"])
+    L += ["", f"**Hier ist das Ende:** {last}-fach hätte gerade noch überlebt, mit {pct(next(b for h, a, b in m['hebel'] if h == last)['low'])} zwischendurch. "
+          f"Ab {last + 1}-fach war das Konto in mindestens einem der beiden Zeiträume leer. Der Bot nimmt deshalb 3-fach.", "",
+          "### Woran könnte es liegen, dass es zu gut aussieht?", "",
+          "Dieselbe Rechnung ohne Hebel, jedes Mal mit einer anderen Erschwernis:", "",
+          "| Prüfung | 2021 bis 2024, pro Jahr | 2025 und 2026, pro Jahr | größter Rückgang |", "|---|---:|---:|---:|"]
+    for n, a, b in m["proben"]:
+        L.append(f"| {n} | {pct(a['year'])} | {pct(b['year'])} | {pct(b['low'])} |")
+    P = {n: (a, b) for n, a, b in m["proben"]}
+    kauf, brems = (next(b for n, (a, b) in P.items() if n.startswith(x)) for x in ("nur kaufen, keine", "nur kaufen, solange"))
+    fest, zufall = P["ab 2025 nie mehr dazugelernt"][1], P["Coins zufällig ausgewählt"][1]
+    L += ["",
+          f"- **Zufall ist es nicht:** Mit zufällig gewählten Coins bleibt nur Verlust übrig ({pct(zufall['year'])} im Jahr).",
+          "- **Kein Blick in die Zukunft:** Schneidet man die Daten an einem Tag ab und rechnet alles neu, kommt dieselbe Entscheidung heraus.",
+          "- **Es liegt nicht an der Börse:** Bybit führt nur rund die Hälfte dieser Coins. Für sie kommt mit den Kursen von dort dasselbe heraus wie mit denen von Binance.",
+          f"- **Der Gewinn kommt aus den Wetten auf fallende Kurse.** Wer nur kaufen darf, hätte 2025 und 2026 {pct(kauf['year'])} im Jahr gemacht, mit einer Bitcoin-Bremse {pct(brems['year'])}.",
+          f"- **Er muss ständig weiterlernen:** Hätte er nach 2024 nicht mehr dazugelernt, wären es 2025 noch {pct(fest['years']['2025'])} gewesen und 2026 nur mehr {pct(fest['years']['2026'])}.",
+          "- **Mehr war nicht drin:** Mit 15 statt 4 Modellen, anderen Haltedauern oder schnellerem Vergessen kam fast dasselbe heraus.", "",
+          "### Was dagegen spricht", "",
+          "- **Es ist ein Rückblick.** Echte Ergebnisse sind fast immer schlechter als gerechnete. Der Beweis fängt erst jetzt an, in der Liga.",
+          f"- **Der Weg ist brutal.** Wer am falschen Tag einsteigt, sieht zuerst {pct(new['low'])}.",
+          "- **In der EU geht das so derzeit kaum.** Die Aufsicht ESMA stuft solche Futures seit Februar 2026 [wahrscheinlich als CFDs ein]"
+          "(https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). "
+          "Für Private ist dann bei Krypto [höchstens 2-facher Einsatz erlaubt, und die einzige dort genannte Börse mit EU-Zulassung hatte im März 2026 zwei Krypto-Verträge]"
+          "(https://datalab.financemagnates.com/compliance-insights/esma-says-crypto-perpetual-futures-are-cfds-targeting-a-60-trillion-market). Der Bot braucht Hunderte.",
+          f"- **Es funktioniert nur mit kleinen Beträgen.** Er hält rund {m['depot']['coins']:.0f} Coins gleichzeitig, viele davon werden wenig gehandelt.", "",
+          "### So läuft er in der Liga (Spielgeld)", "",
+          "Jeden Vormittag veröffentlicht Binance die Kurse vom Vortag. Damit rechnet er ab und legt fest, was zum nächsten Tagesschluss gekauft und verkauft wird. "
+          "Der Plan steht dann schon öffentlich im Repo, bevor der Kurs feststeht. So lässt sich nichts schönrechnen. Je Order sind 0,05 % Gebühr und 0,10 % Schlupf eingerechnet, "
+          "dazu die Zinsen der Futures (im laufenden Monat geschätzt, weil Binance sie erst danach veröffentlicht).", "",
+          f"Gerechnet bis {stamp}. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py` und `python forschung/strategien.py`."]
+    return L
+
+
 def main():
     R = json.load(open(os.path.join(ROOT, ".cache", "results.json")))
     A = R["agents"]
@@ -293,6 +378,19 @@ def main():
                                      "Wert gegen einfaches Halten, logarithmische Skala")
         open(os.path.join(ROOT, "results", "chart_long.svg"), "w", encoding="utf-8").write(svg)
 
+    m = cached("maxbot", "rueckblick.json")
+    if m:
+        start = calendar.timegm((2025, 1, 1, 0, 0, 0)) * 1000       # nur die Jahre, die der Bot vorher nicht kannte
+
+        def rebased(curve):
+            part = [(t, v) for t, v in curve if start <= t <= m["end_ms"]]
+            return [(t, 1000 * v / part[0][1]) for t, v in part]
+        btc = rebased([(x[0], x[4]) for x in data.load_cache(os.path.join(ROOT, ".cache"), "1d", "BTC")])
+        svg = charts.small_multiples([{"name": n, "curve": rebased(m["kurven"][k]), "bench": btc, "bench_name": "Bitcoin"}
+                                      for k, n in (("ohne Hebel", "Maximum-Bot ohne Hebel"), ("Maximum-Bot", "Maximum-Bot (3-fach + Drei-Märkte-Agent)"))],
+                                     f"Die zwei Prüfungsjahre: 2025 bis {day(m['end_ms'])}", "Wert (Start 1.000 USDT) gegen Bitcoin, logarithmische Skala")
+        open(os.path.join(ROOT, "results", "chart_maxbot.svg"), "w", encoding="utf-8").write(svg)
+
     years = sorted({y for k in A for y in A[k]["common"]["by_year"]})
     L = ["# Backtest der Agenten-Liga (Vergangenheit)", "",
          f"Daten: Binance, öffentliche Kurse, {day(first)} bis {day(R['data_end'])}. "
@@ -307,7 +405,12 @@ def main():
         s, s12 = A[k]["common"], A[k]["last12m"]
         L.append(f"| **{A[k]['name']}** | {pct(s['total'])} | {pct(s['cagr'])} | {pct(s['max_dd'])} | "
                  f"{num(s['sharpe'])} | {pct(s12.get('total'))} | {s['trades'] or '-'} | "
-                 f"{pct(s['win_rate']).replace('+', '') if s['win_rate'] is not None else '-'} | {s['fees']:.0f} USDT |")
+                 f"{pct(s['win_rate']).replace('+', '') if s['win_rate'] is not None else '-'} | "
+                 + ("schon abgezogen |" if A[k]["universe"] == "maxbot" else f"{s['fees']:.0f} USDT |"))
+    if m:
+        L += ["", f"Der Maximum-Bot rechnet anders als die übrigen: 0,05 % Gebühr und 0,10 % Schlupf je Order auf den vollen Einsatz, und seine Einstellungen wurden mit den Jahren bis 2024 "
+              "gewählt. Nur 2025 und 2026 sind bei ihm echte Prüfungsjahre (siehe Runde 5). Die riesige Summe seit 2023 ist nur Rechnung: Mit viel Geld bewegt man bei "
+              "kleinen Coins selbst den Kurs, dann wird das Ergebnis schlechter."]
     L += ["", "![Backtest](results/chart_common.svg)", "",
           "## Jahr für Jahr", "", "| Agent | " + " | ".join(str(y) for y in years) + " |",
           "|---|" + "---:|" * len(years)]
@@ -382,6 +485,7 @@ def main():
               "zählt deshalb vor allem, wie er sich ab jetzt live schlägt."]
     L += round3()
     L += round4()
+    L += round5()
     L += ["", "## Grenzen dieses Tests", "",
           "- **Überlebende:** Getestet wurden nur Coins, die es heute noch auf Binance gibt. Tausende Meme-Coins, "
           "die auf null gefallen und verschwunden sind, fehlen. Meme-Ergebnisse sind dadurch eher zu gut.",

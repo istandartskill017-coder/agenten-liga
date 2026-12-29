@@ -66,8 +66,10 @@ def one(job):
         _, _, c2, _ = run(key, cfg, common, f, s)
         sens[label] = metrics.stats(c2)["total"]
     sens["0.25"] = st["total"]
+    if agent.universe == "maxbot":                    # handelt in einem eigenen Konto: Kosten-Test aus dem Rueckblick
+        sens = json.load(open(os.path.join(CACHE, "maxbot", "rueckblick.json")))["kosten"][key]
     r["fee_sensitivity"] = sens
-    if agent.timeframe == "1d" and agent.universe not in ("gold", "team", "carry", "pool"):   # Daten erst ab 2019 oder spaeter
+    if agent.timeframe == "1d" and agent.universe not in ("gold", "team", "carry", "pool", "maxbot"):   # Daten erst ab 2019 oder spaeter
         _, pf3, c3, e3 = run(key, cfg, long_start)
         r["long"] = metrics.stats(c3, pf3.trades, pf3.fees, e3)
         r["long_curve"] = metrics.daily(c3)

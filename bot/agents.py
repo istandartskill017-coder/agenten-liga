@@ -645,6 +645,22 @@ class PoolAgent(HoldAgent):
         return [POOL]
 
 
+# =================================================================================== Runde 5 (29.12.2026)
+MAXBOT, MAXBOT_1X = "MAXIMUM", "MAXIMUM-1X"   # auch keine Coins, sondern der Wert eines Anteils am Maximum-Bot
+
+
+class MaximumAgent(HoldAgent):
+    """Haelt einen Anteil am Maximum-Bot. Der fuehrt ein eigenes Spielgeld-Konto mit Kaeufen, Verkaeufen und Hebel und
+    wird in maxbot/gehirn.py einmal am Tag abgerechnet."""
+
+    def __init__(self, key, name, coin, about):
+        super().__init__(key, name, "maxbot", about)
+        self.coin = coin
+
+    def coins(self, cfg):
+        return [self.coin]
+
+
 # ----------------------------------------------------------------------------------- Die Liga
 def league():
     """Alle Agenten in fester Reihenfolge. Neue Instanzen bei jedem Aufruf (Agenten haben Zustand)."""
@@ -697,6 +713,12 @@ def league():
         PoolAgent("pool", "Kopier-Topf (HLP)", "pool",
                   "Legt alles in den größten Kopier-Topf der Börse Hyperliquid und lässt es dort. Ein Programm handelt für alle "
                   "Einzahler zusammen."),
+        MaximumAgent("maximum", "Maximum-Bot", MAXBOT,
+                     "12.000 Mini-Strategien stimmen jeden Tag über die 200 meistgehandelten Coins ab und lernen jeden Monat neu dazu. "
+                     "Die besten Coins werden gekauft, bei den schlechtesten wird auf fallende Kurse gewettet, mit 3-fachem Einsatz. "
+                     "Das Ergebnis des Drei-Märkte-Agenten kommt dazu. Höchster Ertrag im Rückblick, aber auch hohes Risiko."),
+        MaximumAgent("maximum_1x", "Maximum-Bot ohne Hebel", MAXBOT_1X,
+                     "Dieselben Käufe und Wetten auf fallende Kurse, aber mit einfachem Einsatz und ohne den Drei-Märkte-Agenten."),
         HoldAgent("hold_btc", "Nur Bitcoin halten", "majors", "Vergleich: 100 % Bitcoin, nie verkaufen.",
                   only={"BTC"}),
         HoldAgent("hold_majors", "Große Coins halten", "majors",
