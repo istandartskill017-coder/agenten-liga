@@ -236,18 +236,19 @@ Auch die vier ruhigsten Einstellungen halten nicht: Mit dem Goldpreis seit 2001 
 
 ### Copy-Trading: die Besten kopieren
 
-Auf der Börse Hyperliquid kann jeder jedes Konto sehen. Deshalb lässt sich ehrlich nachrechnen, was mit den besten Händlern **danach** passiert. Zufalls-Stichprobe: 1.212 Konten mit mindestens 1 Mio. $ Umsatz, nicht nach Erfolg ausgesucht. Jeden Monat (Juni 2025 bis November 2026) werden die besten 10 % ausgewählt und einen Monat lang kopiert, ohne Kopier-Kosten.
+Auf der Börse Hyperliquid kann jeder jedes Konto sehen. Deshalb lässt sich ehrlich nachrechnen, was mit den besten Händlern **danach** passiert. Zufalls-Stichprobe: 1.600 Konten mit mindestens 1 Mio. $ Umsatz, nicht nach Erfolg ausgesucht. Jeden Monat (Juni 2025 bis November 2026) werden die besten 10 % ausgewählt und einen Monat lang kopiert, ohne Kopier-Kosten.
 
-| Auswahl | Gewinn davor | Monat danach | im Plus | mehr als halbiert | 1.000 $ nach allen Monaten |
-|---|---:|---:|---:|---:|---:|
-| Beste 10 % der letzten 30 Tage | +72 % | -8,1 % | 41 % | 26 % | 152 $ |
-| Beste 10 % der letzten 90 Tage | +135 % | 0,0 % | 49 % | 16 % | 600 $ |
-| Gleichmäßigste 10 % der letzten 180 Tage | +132 % | 0,0 % | 51 % | 6 % | 1.215 $ |
-| Zum Vergleich: alle Konten | - | -0,4 % | 46 % | 14 % | 376 $ |
+| Auswahl | Gewinn davor | Monat danach | im Plus | mehr als halbiert | 1.000 $ nach 18 Monaten | Spanne |
+|---|---:|---:|---:|---:|---:|---:|
+| Beste 10 % der letzten 30 Tage | +74 % | -8,2 % | 41 % | 26 % | 172 $ | 103 bis 280 $ |
+| Beste 10 % der letzten 90 Tage | +144 % | 0,0 % | 48 % | 16 % | 513 $ | 322 bis 959 $ |
+| Gleichmäßigste 10 % der letzten 180 Tage | +136 % | 0,0 % | 50 % | 6 % | 1.316 $ | 869 bis 2.182 $ |
+| Zum Vergleich: alle Konten | - | -0,4 % | 46 % | 14 % | 384 $ | - |
 
-„Gewinn davor“ und „Monat danach“ sind der mittlere Fall (Median). Eine Stichprobe bleibt eine Stichprobe: Die letzte Spalte schwankt stark, je nachdem, welche Konten gezogen werden.
+„Gewinn davor“ und „Monat danach“ sind der mittlere Fall (Median). Die Spanne zeigt, wie viel am Zufall hängt: Zieht man die Konten neu, liegen 8 von 10 Ergebnissen in diesem Bereich.
 
-- **Gute Zahlen in der Vergangenheit sagen fast nichts über den nächsten Monat.**
+- **Gute Zahlen in der Vergangenheit sagen fast nichts über den nächsten Monat.** Im mittleren Fall kam nach dem Kopieren nichts mehr dazu, bei den Besten der letzten 30 Tage ging es sogar bergab.
+- **Die gleichmäßigsten Händler schneiden am besten ab, lassen sich aber schlecht kopieren.** Sie setzen im mittleren Fall das 18-Fache ihres Kontos pro Monat um, jeder Vierte mehr als das 189-Fache. Schon Kosten von 0,05 % je Umsatz würden im Schnitt 9 % im Monat auffressen.
 - **Copy-Pools auf derselben Börse:** Von 7.821 Pools mit Ergebnis sind nur 26 % insgesamt im Plus. Von den Händlern mit mindestens 1 Mio. $ Umsatz sind es 39 %.
 
 ## Grenzen dieses Tests

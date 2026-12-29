@@ -117,17 +117,23 @@ def round3():
           f"Händlern **danach** passiert. Zufalls-Stichprobe: {money(copy['accounts'])} Konten mit mindestens 1 Mio. $ Umsatz, nicht nach Erfolg "
           "ausgesucht. Jeden Monat (Juni 2025 bis November 2026) werden die besten 10 % ausgewählt und einen Monat lang "
           "kopiert, ohne Kopier-Kosten.", "",
-          "| Auswahl | Gewinn davor | Monat danach | im Plus | mehr als halbiert | 1.000 $ nach allen Monaten |", "|---|---:|---:|---:|---:|---:|"]
+          "| Auswahl | Gewinn davor | Monat danach | im Plus | mehr als halbiert | 1.000 $ nach 18 Monaten | Spanne |",
+          "|---|---:|---:|---:|---:|---:|---:|"]
     for label, r in copy["studies"].items():
         name, eq = label.split("|")
         if eq == "1000":
             L.append(f"| {name.replace('Gleichmaessigste', 'Gleichmäßigste')} | {pct(r['before_median'])} | {pct(r['after_median'], 1)} | "
-                     f"{share(r['after_plus'])} | {share(r['after_halved'])} | {money(r['copy_1000'])} $ |")
+                     f"{share(r['after_plus'])} | {share(r['after_halved'])} | {money(r['copy_1000'])} $ | "
+                     f"{money(r['low'])} bis {money(r['high'])} $ |")
     r = next(iter(copy["studies"].values()))
-    L += [f"| Zum Vergleich: alle Konten | - | {pct(r['all_median'], 1)} | {share(r['all_plus'])} | {share(r['all_halved'])} | {money(r['crowd_1000'])} $ |", "",
-          "„Gewinn davor“ und „Monat danach“ sind der mittlere Fall (Median). Eine Stichprobe bleibt eine Stichprobe: Die letzte "
-          "Spalte schwankt stark, je nachdem, welche Konten gezogen werden.", "",
-          "- **Gute Zahlen in der Vergangenheit sagen fast nichts über den nächsten Monat.**",
+    L += [f"| Zum Vergleich: alle Konten | - | {pct(r['all_median'], 1)} | {share(r['all_plus'])} | {share(r['all_halved'])} | {money(r['crowd_1000'])} $ | - |", "",
+          "„Gewinn davor“ und „Monat danach“ sind der mittlere Fall (Median). Die Spanne zeigt, wie viel am Zufall hängt: Zieht "
+          "man die Konten neu, liegen 8 von 10 Ergebnissen in diesem Bereich.", "",
+          "- **Gute Zahlen in der Vergangenheit sagen fast nichts über den nächsten Monat.** Im mittleren Fall kam nach dem Kopieren "
+          "nichts mehr dazu, bei den Besten der letzten 30 Tage ging es sogar bergab.",
+          "- **Die gleichmäßigsten Händler schneiden am besten ab, lassen sich aber schlecht kopieren.** Sie setzen im mittleren Fall das "
+          f"{copy['turnover']['median']:.0f}-Fache ihres Kontos pro Monat um, jeder Vierte mehr als das {copy['turnover']['upper']:.0f}-Fache. "
+          f"Schon Kosten von 0,05 % je Umsatz würden im Schnitt {share(copy['turnover']['mean_cost'])} im Monat auffressen.",
           "- **Copy-Pools auf derselben Börse:** Von 7.821 Pools mit Ergebnis sind nur 26 % insgesamt im Plus. Von den Händlern mit "
           "mindestens 1 Mio. $ Umsatz sind es 39 %."]
     return L
