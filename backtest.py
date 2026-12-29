@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import time
+from multiprocessing import Pool
 
 from bot import agents, data, engine, metrics
 
@@ -49,6 +50,35 @@ def pct(x, digits=0):
     return "-" if x is None else f"{x * 100:+.{digits}f} %"
 
 
+def one(job):
+    """Rechnet einen Agenten komplett durch: gleicher Zeitraum, Gebuehren-Test, lange Sicht."""
+    key, cfg, common, long_start = job
+    t0 = time.time()
+    agent, pf, curve, expo = run(key, cfg, common)
+    st = metrics.stats(curve, pf.trades, pf.fees, expo)
+    st12 = metrics.stats(metrics.window(curve, curve[-1][0] - 365 * metrics.DAY_MS))
+    r = {"name": agent.name, "about": agent.about, "timeframe": agent.timeframe, "universe": agent.universe,
+         "common": st, "last12m": st12, "curve": metrics.daily(curve),
+         "trades_sample": pf.trades[-15:], "open_positions": list(pf.pos)}
+    # Gebuehren-Empfindlichkeit: guenstige Boerse / Standard / teure Boerse (Gebuehr + Schlupf je Seite)
+    sens = {}
+    for label, f, s in (("0.10", 0.0005, 0.0005), ("0.50", 0.003, 0.002)):
+        _, _, c2, _ = run(key, cfg, common, f, s)
+        sens[label] = metrics.stats(c2)["total"]
+    sens["0.25"] = st["total"]
+    r["fee_sensitivity"] = sens
+    if agent.timeframe == "1d" and agent.universe not in ("gold", "mix"):   # Gold (PAXG) gibt es erst seit 2020
+        _, pf3, c3, e3 = run(key, cfg, long_start)
+        r["long"] = metrics.stats(c3, pf3.trades, pf3.fees, e3)
+        r["long_curve"] = metrics.daily(c3)
+    line = (f"{agent.name:24s} {pct(st['total']):>10s}  DD {pct(st['max_dd']):>8s}  Sharpe {st['sharpe']:5.2f}  "
+            f"Trades {st['trades']:5d}  Treffer {pct(st['win_rate']) if st['win_rate'] is not None else '-':>8s}  "
+            f"12M {pct(st12.get('total')):>8s}  Geb. 0.1/0.5: {pct(sens['0.10']):>8s} / {pct(sens['0.50']):>8s}"
+            + (f"  lang: {pct(r['long']['total'])} DD {pct(r['long']['max_dd'])}" if 'long' in r else "")
+            + f"  ({time.time() - t0:.0f}s)")
+    return key, r, curve[-1][0], line
+
+
 def main():
     cfg = json.load(open(os.path.join(ROOT, "config.json")))
     common = sys.argv[1] if len(sys.argv) > 1 else "2023-01-01"
@@ -64,34 +94,12 @@ def main():
             results["agents"] = {k: v for k, v in old.get("agents", {}).items()
                                  if k in {a.key for a in agents.league()}}
 
-    last_t = None
-    for key in keys:
-        t0 = time.time()
-        agent, pf, curve, expo = run(key, cfg, common)
-        last_t = curve[-1][0] if curve else last_t
-        st = metrics.stats(curve, pf.trades, pf.fees, expo)
-        one_year = metrics.window(curve, curve[-1][0] - 365 * metrics.DAY_MS)
-        st12 = metrics.stats(one_year)
-        r = {"name": agent.name, "about": agent.about, "timeframe": agent.timeframe, "universe": agent.universe,
-             "common": st, "last12m": st12, "curve": metrics.daily(curve),
-             "trades_sample": pf.trades[-15:], "open_positions": list(pf.pos)}
-        # Gebuehren-Empfindlichkeit: guenstige Boerse / Standard / teure Boerse (Gebuehr + Schlupf je Seite)
-        sens = {}
-        for label, f, s in (("0.10", 0.0005, 0.0005), ("0.50", 0.003, 0.002)):
-            _, pf2, c2, _ = run(key, cfg, common, f, s)
-            sens[label] = metrics.stats(c2)["total"]
-        sens["0.25"] = st["total"]
-        r["fee_sensitivity"] = sens
-        if agent.timeframe == "1d":
-            _, pf3, c3, e3 = run(key, cfg, long_start)
-            r["long"] = metrics.stats(c3, pf3.trades, pf3.fees, e3)
-            r["long_curve"] = metrics.daily(c3)
-        results["agents"][key] = r
-        print(f"{agent.name:24s} {pct(st['total']):>10s}  DD {pct(st['max_dd']):>8s}  Sharpe {st['sharpe']:5.2f}  "
-              f"Trades {st['trades']:5d}  Treffer {pct(st['win_rate']) if st['win_rate'] is not None else '-':>8s}  "
-              f"12M {pct(st12.get('total')):>8s}  Geb. 0.1/0.5: {pct(sens['0.10']):>8s} / {pct(sens['0.50']):>8s}"
-              + (f"  lang: {pct(r['long']['total'])} DD {pct(r['long']['max_dd'])}" if 'long' in r else "")
-              + f"  ({time.time() - t0:.0f}s)", flush=True)
+    last_t = 0
+    with Pool(min(6, os.cpu_count() or 1)) as pool:   # mehrere Agenten gleichzeitig
+        for key, r, end, line in pool.imap(one, [(k, cfg, common, long_start) for k in keys]):
+            results["agents"][key] = r
+            last_t = max(last_t, end)
+            print(line, flush=True)
 
     results["data_end"] = last_t
     with open(old_path, "w") as f:

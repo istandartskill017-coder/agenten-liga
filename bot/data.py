@@ -22,7 +22,7 @@ KRAKEN_PAIRS = {
     "BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD", "XRP": "XRPUSD", "ADA": "ADAUSD",
     "AVAX": "AVAXUSD", "LINK": "LINKUSD", "DOGE": "XDGUSD", "SHIB": "SHIBUSD", "PEPE": "PEPEUSD",
     "FLOKI": "FLOKIUSD", "BONK": "BONKUSD", "WIF": "WIFUSD", "TRUMP": "TRUMPUSD", "PNUT": "PNUTUSD",
-    "PENGU": "PENGUUSD",
+    "PENGU": "PENGUUSD", "PAXG": "PAXGUSD",
 }
 HEADERS = {"User-Agent": "cloudbot-paper/1.0 (+public market data)"}
 

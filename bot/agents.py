@@ -25,7 +25,7 @@ class Agent:
     key = ""
     name = ""
     timeframe = "1d"
-    universe = "majors"   # majors | memes | all
+    universe = "majors"   # majors | memes | all | gold | mix (majors + gold)
     about = ""
     max_positions = 99
     min_history = 1
@@ -35,6 +35,10 @@ class Agent:
             return list(cfg["majors"])
         if self.universe == "memes":
             return list(cfg["memes"])
+        if self.universe == "gold":
+            return list(cfg["gold"])
+        if self.universe == "mix":
+            return list(cfg["majors"]) + list(cfg["gold"])
         return list(cfg["majors"]) + list(cfg["memes"])
 
     def prepare(self, series):
@@ -559,6 +563,42 @@ class FearGreedAgent(Agent):
         return {}
 
 
+# =================================================================================== Runde 3 (29.12.2026)
+# Gold ist PAXG: ein Coin, der den Preis einer Unze Gold abbildet und an der Boerse rund um die Uhr handelbar ist.
+
+class MixAgent(TrendAgent):
+    """Zwei halbe Trend-Agenten in einem Konto: ein fester Anteil Gold, der Rest grosse Coins. Beide nach
+    genau derselben Trend-Regel. Gold und Krypto bewegen sich meistens unabhaengig voneinander, das macht die
+    Rueckgaenge kleiner. Was gerade keinen Aufwaertstrend hat, bleibt Bargeld (der andere Teil bekommt nicht mehr)."""
+
+    def __init__(self, key, name, about, gold=("PAXG",), gold_share=0.5, **kw):
+        super().__init__(key, name, "mix", about, **kw)
+        self.gold, self.gold_share = set(gold), gold_share
+
+    def decide(self, t, pf, equity, prices):
+        every, orders = self.s, {}
+        for share, part in ((1.0 - self.gold_share, {c: s for c, s in every.items() if c not in self.gold}),
+                            (self.gold_share, {c: s for c, s in every.items() if c in self.gold})):
+            if share <= 0 or not part:
+                continue
+            # der Teil rechnet mit seinem Anteil am Konto, als waere er ein eigener Trend-Agent
+            self.s = part
+            for c, (w, meta, why) in super().decide(t, _Share(pf, share), equity, prices).items():
+                orders[c] = (w * share, meta, why)
+        self.s = every
+        return orders
+
+
+class _Share:
+    """Sicht auf das Konto fuer einen Teil des Mix-Agenten: Gewichte bezogen auf seinen Anteil."""
+
+    def __init__(self, pf, share):
+        self.pf, self.share = pf, share
+
+    def weight(self, coin, prices, equity):
+        return self.pf.weight(coin, prices, equity) / self.share
+
+
 # ----------------------------------------------------------------------------------- Die Liga
 def league():
     """Alle Agenten in fester Reihenfolge. Neue Instanzen bei jedem Aufruf (Agenten haben Zustand)."""
@@ -595,10 +635,16 @@ def league():
         FearGreedAgent("fear_greed", "Angst-und-Gier-Agent", "majors",
                        "Kauft Bitcoin bei extremer Angst im Markt (Fear-&-Greed-Index unter 25), verkauft bei extremer "
                        "Gier (über 75)."),
+        TrendAgent("gold_trend", "Gold-Trend-Agent", "gold",
+                   "Nur Gold (PAXG), dieselbe Regel wie der Trend-Agent: investiert, solange der Goldkurs über seinen "
+                   "Durchschnitten liegt."),
+        MixAgent("mix", "Mix-Agent (Krypto + Gold)",
+                 "Halb Trend-Agent, halb Gold-Trend-Agent in einem Konto. Soll weniger schwanken als Krypto allein."),
         HoldAgent("hold_btc", "Nur Bitcoin halten", "majors", "Vergleich: 100 % Bitcoin, nie verkaufen.",
                   only={"BTC"}),
         HoldAgent("hold_majors", "Große Coins halten", "majors",
                   "Vergleich: 8 große Coins gleich verteilt, monatlich ausgeglichen."),
         HoldAgent("hold_memes", "Meme-Coins halten", "memes",
                   "Vergleich: alle Meme-Coins gleich verteilt, monatlich ausgeglichen."),
+        HoldAgent("hold_gold", "Nur Gold halten", "gold", "Vergleich: 100 % Gold (PAXG), nie verkaufen."),
     ]

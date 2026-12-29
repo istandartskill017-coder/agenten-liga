@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from bot import agents, engine, indicators as ind  # noqa: E402
 
 STEP = {"1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}
-CFG = {"majors": ["BTC", "ETH"], "memes": ["DOGE", "PEPE", "SHIB"]}
+CFG = {"majors": ["BTC", "ETH"], "memes": ["DOGE", "PEPE", "SHIB"], "gold": ["PAXG"]}
 
 
 def synthetic(coin_seed, n, step, start=1_600_000_000_000 // 86_400_000 * 86_400_000):
@@ -151,6 +151,45 @@ class Round2(unittest.TestCase):
         self.assertEqual(a.value_at(self.DAY), 90)
         self.assertIsNone(a.value_at(5 * self.DAY))       # veraltet
         self.assertIsNone(a.value_at(-1))
+
+
+class Round3(unittest.TestCase):
+    """Der Mix-Agent muss sich verhalten wie zwei halbe Trend-Agenten."""
+
+    def setUp(self):
+        step = STEP["1d"]
+        self.data = {c: synthetic(s, 420, step) for c, s in (("BTC", 1), ("ETH", 8), ("PAXG", 15))}
+        self.t = self.data["BTC"][-1][0]
+        self.prices = {c: b[-1][4] for c, b in self.data.items()}
+
+    def orders(self, agent, coins):
+        agent.prepare({c: engine.Series(self.data[c]) for c in coins})
+        return {c: w for c, (w, _, _) in agent.decide(self.t, engine.Portfolio(1000), 1000, self.prices).items()}
+
+    def test_mix_is_half_of_each_trend_agent(self):
+        mix = self.orders(agents.MixAgent("m", "m", ""), ["BTC", "ETH", "PAXG"])
+        crypto = self.orders(agents.TrendAgent("t", "t", "majors", ""), ["BTC", "ETH"])
+        gold = self.orders(agents.TrendAgent("g", "g", "gold", ""), ["PAXG"])
+        self.assertTrue(crypto and gold)
+        self.assertEqual({c: round(w * 2, 9) for c, w in mix.items()}, {c: round(w, 9) for c, w in {**crypto, **gold}.items()})
+
+    def test_mix_never_exceeds_its_shares(self):
+        a = agents.MixAgent("m", "m", "")
+        pf, _, expo = engine.backtest(a, self.data)
+        self.assertLessEqual(max(expo), 1.0)
+        self.assertEqual(set(a.s), {"BTC", "ETH", "PAXG"})   # nach dem Entscheiden wieder alle Coins da
+
+    def test_mix_works_when_gold_prices_are_missing(self):
+        mix = self.orders(agents.MixAgent("m", "m", ""), ["BTC", "ETH"])
+        crypto = self.orders(agents.TrendAgent("t", "t", "majors", ""), ["BTC", "ETH"])
+        self.assertEqual({c: round(w * 2, 9) for c, w in mix.items()}, {c: round(w, 9) for c, w in crypto.items()})
+
+    def test_coin_lists(self):
+        by = {a.key: a.coins(CFG) for a in agents.league()}
+        self.assertEqual(by["gold_trend"], ["PAXG"])
+        self.assertEqual(by["hold_gold"], ["PAXG"])
+        self.assertEqual(by["mix"], ["BTC", "ETH", "PAXG"])
+        self.assertNotIn("PAXG", by["trend"] + by["momentum"])   # Gold mischt sich nicht in die alten Agenten
 
 
 if __name__ == "__main__":

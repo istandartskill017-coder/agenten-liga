@@ -10,7 +10,7 @@ BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_
          "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors",
          "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
          "dip_buyer": "hold_majors",
-         "day_breakout": "hold_majors", "fear_greed": "hold_btc"}
+         "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors"}
 
 
 def pct(x, d=0):
@@ -26,6 +26,93 @@ def num(x, d=2):
 
 def day(t):
     return time.strftime("%d.%m.%Y", time.gmtime(t / 1000))
+
+
+def share(x):
+    return f"{x * 100:.0f} %"
+
+
+def money(x):
+    return f"{x:,.0f}".replace(",", ".")
+
+
+def cached(*name):
+    path = os.path.join(ROOT, ".cache", *name)
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+
+
+def round3():
+    """Runde 3: Gold, Daytrading, Bots mit taeglichem Plus und Copy-Trading (Zahlen aus robustness.py und forschung/)."""
+    mix, intraday, grid, copy = cached("robust3.json"), cached("gold_daytrading.json"), cached("rasterbot.json"), cached("copy", "ergebnis.json")
+    if not (mix and intraday and grid and copy):
+        return []
+    L = ["", "## Runde 3: Gold, Daytrading und Copy-Trading (29.12.2026)", "",
+         "Die Frage war: Gibt es einen Bot, der verlässlich 1 bis 3 % am Tag bringt? **In diesen Tests nicht.** "
+         "Die Rechnungen zu den letzten drei Punkten liegen im Ordner [forschung](forschung).", "",
+         "### Gold dazumischen: ruhiger, aber nicht verlässlich", "",
+         "Neu in der Liga sind der **Mix-Agent** (halb große Coins, halb Gold, beides nach der Trend-Regel), der "
+         "**Gold-Trend-Agent** und „Nur Gold halten“ als Vergleich. Gold heißt hier PAXG, ein Coin, der den Preis einer "
+         "Unze Gold abbildet. Kurse dafür gibt es erst seit Ende August 2020.", "",
+         "| Variante | 2023 bis heute | größter Rückgang | letzte 12 Monate | seit April 2021 | größter Rückgang |",
+         "|---|---:|---:|---:|---:|---:|"]
+    for r in mix:
+        c, lg = r["common"], r["long"]
+        L.append(f"| {r['label']} | {pct(c['total'])} | {pct(c['max_dd'])} | {pct(c['last12m'])} | {pct(lg['total'])} | {pct(lg['max_dd'])} |")
+    L += ["",
+          "- **Der Mix schwankt viel weniger als Krypto allein,** weil sich Gold und Bitcoin meistens unabhängig voneinander "
+          "bewegen. Garantiert ist das nicht: In den letzten 12 Monaten liefen beide öfter in dieselbe Richtung als früher.",
+          "- **Verlässlich ist er trotzdem nicht:** 2022 verlor er 17 %, und auch die letzten 12 Monate waren leicht im Minus.",
+          "- Halb und halb ist die einfachste Aufteilung. Der Agent wurde erst nach diesen Tests aufgenommen. Bei ihm zählt "
+          "deshalb vor allem, wie er sich ab jetzt live schlägt.", "",
+          "### Gold-Daytrading: neun bekannte Regeln", "",
+          f"Gold in 15-Minuten-Kerzen, {day(intraday['start'])} bis {day(intraday['end'])}, Kauf und Leerverkauf, ohne Hebel. "
+          f"Einfach nur halten brachte in dieser Zeit {pct(intraday['hold'])}.", "",
+          "| Regel | Trades pro Jahr | Treffer | Kosten 0,01 % je Order | Kosten 0,05 % je Order |", "|---|---:|---:|---:|---:|"]
+    for r in intraday["rules"]:
+        L.append(f"| {r['name']} | {r['per_year']:.0f} | {share(r['hits'])} | {pct(r['0.0001']['total'])} | {pct(r['0.0005']['total'])} |")
+    lost = sum(r["0.0005"]["total"] < 0 for r in intraday["rules"])
+    top = [r for r in grid["one_year"] if r["plus_days"] >= 0.75]
+    mean = lambda k: sum(r[k] for r in top) / len(top)
+    days = sorted(r["crash_days"] for r in top)[len(top) // 2]
+    quiet = [r for r in grid["since_2001"] if r["interest"] > 0]
+    crashed = [r for r in quiet if r["crash"]]
+    L += ["",
+          f"- **Mit 0,05 % Kosten je Order verlieren {lost} von {len(intraday['rules'])} Regeln.** Je öfter gehandelt wird, desto schlimmer.",
+          "- **Die +753 % der Bollinger-Umkehr sind ein Trugbild.** Sie entstehen, weil der Gold-Coin in kurzen Kerzen hin und her "
+          "zittert. Am echten Gold-Future (Stundenkerzen seit August 2024) blieb +1 % übrig, halten brachte dort +48 %.",
+          "- **„Nur über Nacht halten“** enthält keine Zinsen. Bei Gold auf Hebel (CFD) kosten Positionen über Nacht Geld.", "",
+          "### Bots, die fast jeden Tag im Plus sind", "",
+          "Solche Bots gibt es wirklich. Sie kaufen nach, wenn Gold fällt, und verkaufen erst, wenn alles zusammen im Plus ist. "
+          "Dadurch sieht man fast nur Gewinne, bis ein größerer Rückgang kommt. Nachgebaut mit 36 Einstellungen, je 60 "
+          "zufälligen Startzeitpunkten und einem Jahr Laufzeit:", "",
+          "| | |", "|---|---:|",
+          f"| Einstellungen mit mindestens 75 % Plus-Tagen | {len(top)} von {len(grid['one_year'])} |",
+          f"| davon im ersten Jahr abgestürzt (Broker schließt zwangsweise) | {share(mean('crashed'))} |",
+          f"| typische Zeit bis zum Absturz | {days:.0f} Tage |",
+          f"| danach weniger als das Startgeld übrig | {share(mean('below_start'))} |",
+          f"| danach weniger als die Hälfte übrig | {share(mean('lost_half'))} |", "",
+          f"Auch die vier ruhigsten Einstellungen halten nicht: Mit dem Goldpreis seit 2001 und Start in jedem Jahr von 2001 bis "
+          f"2020 stürzten {len(crashed)} von {len(quiet)} Konten irgendwann ab. {sum(r['end'] < 1 for r in quiet)} von {len(quiet)} "
+          "hatten am Ende weniger als das Startgeld.", "",
+          "### Copy-Trading: die Besten kopieren", "",
+          "Auf der Börse Hyperliquid kann jeder jedes Konto sehen. Deshalb lässt sich ehrlich nachrechnen, was mit den besten "
+          f"Händlern **danach** passiert. Zufalls-Stichprobe: {money(copy['accounts'])} Konten mit mindestens 1 Mio. $ Umsatz, nicht nach Erfolg "
+          "ausgesucht. Jeden Monat (Juni 2025 bis November 2026) werden die besten 10 % ausgewählt und einen Monat lang "
+          "kopiert, ohne Kopier-Kosten.", "",
+          "| Auswahl | Gewinn davor | Monat danach | im Plus | mehr als halbiert | 1.000 $ nach allen Monaten |", "|---|---:|---:|---:|---:|---:|"]
+    for label, r in copy["studies"].items():
+        name, eq = label.split("|")
+        if eq == "1000":
+            L.append(f"| {name.replace('Gleichmaessigste', 'Gleichmäßigste')} | {pct(r['before_median'])} | {pct(r['after_median'], 1)} | "
+                     f"{share(r['after_plus'])} | {share(r['after_halved'])} | {money(r['copy_1000'])} $ |")
+    r = next(iter(copy["studies"].values()))
+    L += [f"| Zum Vergleich: alle Konten | - | {pct(r['all_median'], 1)} | {share(r['all_plus'])} | {share(r['all_halved'])} | {money(r['crowd_1000'])} $ |", "",
+          "„Gewinn davor“ und „Monat danach“ sind der mittlere Fall (Median). Eine Stichprobe bleibt eine Stichprobe: Die letzte "
+          "Spalte schwankt stark, je nachdem, welche Konten gezogen werden.", "",
+          "- **Gute Zahlen in der Vergangenheit sagen fast nichts über den nächsten Monat.**",
+          "- **Copy-Pools auf derselben Börse:** Von 7.821 Pools mit Ergebnis sind nur 26 % insgesamt im Plus. Von den Händlern mit "
+          "mindestens 1 Mio. $ Umsatz sind es 39 %."]
+    return L
 
 
 def main():
@@ -143,6 +230,7 @@ def main():
               "- **Die Rückgänge sind dagegen echt:** zwischendurch 50 bis 75 % im Minus.",
               "- „Nur große Coins“ wurde erst nach dem Test als eigener Agent in die Liga aufgenommen. Bei ihm "
               "zählt deshalb vor allem, wie er sich ab jetzt live schlägt."]
+    L += round3()
     L += ["", "## Grenzen dieses Tests", "",
           "- **Überlebende:** Getestet wurden nur Coins, die es heute noch auf Binance gibt. Tausende Meme-Coins, "
           "die auf null gefallen und verschwunden sind, fehlen. Meme-Ergebnisse sind dadurch eher zu gut.",

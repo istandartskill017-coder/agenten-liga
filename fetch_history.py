@@ -33,7 +33,7 @@ def one(interval, coin, start):
 def main():
     cfg = json.load(open(os.path.join(ROOT, "config.json")))
     intervals = sys.argv[1:] or ["1d", "4h", "1h"]
-    coins = cfg["majors"] + cfg["memes"]
+    coins = cfg["majors"] + cfg["memes"] + cfg["gold"]
     for interval in intervals:
         start = to_ms(cfg["history_start"][interval])
         with ThreadPoolExecutor(max_workers=8) as pool:  # 8 Coins gleichzeitig, weit unter dem Binance-Limit

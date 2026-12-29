@@ -24,7 +24,7 @@ BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_
          "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors",
          "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
          "dip_buyer": "hold_majors",
-         "day_breakout": "hold_majors", "fear_greed": "hold_btc"}
+         "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors"}
 
 
 def iso(t_ms):
@@ -132,7 +132,7 @@ def run(now=None):
     state["status"] = {"t": now, "ok": True, "sources": sources, "errors": errors[:10],
                        "msg": f"{len(fills_out)} Spielgeld-Orders in diesem Lauf"}
     save_json(STATE, state)
-    write_chart(league)
+    write_chart(league, cfg["start_capital"])
     write_readme(state, cfg, league)
     return state
 
@@ -148,14 +148,25 @@ def read_equity():
     return out
 
 
-def write_chart(league):
+def bench_since(bench, t0, start):
+    """Vergleichskurve erst ab dem Einstieg des Agenten, auf dasselbe Startkapital gebracht.
+
+    Agenten, die spaeter dazukommen, werden so nur mit der Zeit verglichen, in der sie mitspielen."""
+    part = [(t, v) for t, v in bench or [] if t >= t0]
+    if not part or part[0][0] == bench[0][0]:
+        return bench
+    return [(t, v / part[0][1] * start) for t, v in part]
+
+
+def write_chart(league, start=1000.0):
     eq = read_equity()
     panels = []
     for a in league:
         if a.key.startswith("hold_") or len(eq.get(a.key, [])) < 2:
             continue
         b = BENCH.get(a.key)
-        panels.append({"name": a.name, "curve": eq[a.key], "bench": eq.get(b), "bench_name": _name(league, b)})
+        panels.append({"name": a.name, "curve": eq[a.key], "bench": bench_since(eq.get(b), eq[a.key][0][0], start),
+                       "bench_name": _name(league, b)})
     if panels:
         svg = charts.small_multiples(panels, "Spielgeld-Liga seit dem Start",
                                      "Wert jedes Agenten (Start 1.000 USDT) gegen einfaches Halten, log. Skala")
@@ -202,7 +213,9 @@ def write_readme(state, cfg, league):
     L += ["| Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |",
           "|---:|---|---:|---:|---:|---:|---:|---|"]
     for k, (eqv, a, s, pos, hit) in enumerate(rows, 1):
-        L.append(f"| {k} | **{a.name}** | {_num(eqv)} | {_pct(eqv / cap - 1)} | {_pct(s['max_dd'])} | "
+        late = s.get("started", 0) - state.get("started", 0) > 86_400_000   # spaeter dazugekommen
+        since = time.strftime(" (seit %d.%m.)", time.gmtime(s["started"] / 1000)) if late else ""
+        L.append(f"| {k} | **{a.name}**{since} | {_num(eqv)} | {_pct(eqv / cap - 1)} | {_pct(s['max_dd'])} | "
                  f"{s['n_trades']} | {hit} | {pos} |")
     L += ["", "![Verlauf](state/chart.svg)" if os.path.exists(os.path.join(STATE_DIR, "chart.svg")) else
           "_Das Diagramm erscheint nach dem zweiten Lauf._", "",

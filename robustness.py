@@ -102,6 +102,40 @@ def round2():
         json.dump(out, f)
 
 
+def round3():
+    """Runde 3: Bleibt der Mix aus Krypto und Gold auch mit anderen Anteilen und Durchschnitten ruhiger?
+
+    Gold (PAXG) gibt es seit Ende August 2020, der laengste Durchschnitt braucht 200 Tage: Start April 2021."""
+    cfg = json.load(open(os.path.join(ROOT, "config.json")))
+    bars = {c: data.load_cache(CACHE, "1d", c) for c in cfg["majors"] + cfg["gold"]}
+    out = []
+
+    def run(label, agent_of):
+        row = {"label": label}
+        for name, start in (("common", "2023-01-01"), ("long", "2021-04-01")):
+            agent = agent_of()
+            pf, curve, expo = engine.backtest(agent, {c: bars[c] for c in agent.coins(cfg)}, cfg["start_capital"],
+                                              cfg["fee_rate"], cfg["slippage"], start_t=ms(start))
+            s = metrics.stats(curve, pf.trades, pf.fees, expo)
+            row[name] = {k: s[k] for k in ("total", "max_dd", "sharpe", "exposure", "by_year")}
+            row[name]["last12m"] = metrics.stats(metrics.window(curve, curve[-1][0] - 365 * metrics.DAY_MS))["total"]
+        out.append(row)
+        print(f"{label:52s} seit 2023 {row['common']['total']:+.0%} DD {row['common']['max_dd']:.0%} Sharpe {row['common']['sharpe']:.2f} | "
+              f"seit 04/2021 {row['long']['total']:+.0%} DD {row['long']['max_dd']:.0%} Sharpe {row['long']['sharpe']:.2f} | "
+              + " ".join(f"{y}:{v:+.0%}" for y, v in row["long"]["by_year"].items()), flush=True)
+
+    mix = lambda **kw: agents.MixAgent("m", "m", "", **kw)
+    run("Krypto-Trend allein", lambda: agents.TrendAgent("t", "t", "majors", ""))
+    run("Gold-Trend allein", lambda: agents.TrendAgent("g", "g", "gold", ""))
+    run("Mix, halb Gold (Liga)", mix)
+    for share in (0.25, 0.75):
+        run(f"Mix, {share:.0%} Gold".replace("%", " %"), lambda share=share: mix(gold_share=share))
+    for lb in ((10, 20, 50, 100), (50, 100, 150, 200)):
+        run(f"Mix, halb Gold, Durchschnitte {'/'.join(map(str, lb))}", lambda lb=lb: mix(lookbacks=lb))
+    with open(os.path.join(CACHE, "robust3.json"), "w") as f:
+        json.dump(out, f)
+
+
 if __name__ == "__main__":
     import sys
-    round2() if sys.argv[1:] == ["runde2"] else main()
+    {"runde2": round2, "runde3": round3}.get((sys.argv[1:] or [""])[0], main)()

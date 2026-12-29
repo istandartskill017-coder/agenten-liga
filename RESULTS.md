@@ -1,6 +1,6 @@
 # Backtest der Agenten-Liga (Vergangenheit)
 
-Daten: Binance, öffentliche Kurse, 01.01.2023 bis 19.12.2026. Jeder Agent startet mit 1.000 USDT Spielgeld. Pro Order kosten Gebühr 0,15 % und Schlupf 0,10 %. Die Regeln wurden vorher festgelegt und nicht auf diese Daten optimiert.
+Daten: Binance, öffentliche Kurse, 01.01.2023 bis 28.12.2026. Jeder Agent startet mit 1.000 USDT Spielgeld. Pro Order kosten Gebühr 0,15 % und Schlupf 0,10 %. Die Regeln wurden vorher festgelegt und nicht auf diese Daten optimiert.
 
 Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut, unter 0,5 ist schwach).
 
@@ -8,22 +8,25 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 
 | Agent | Ergebnis | pro Jahr | größter Rückgang | Sharpe | letzte 12 Monate | abgeschl. Trades | Treffer | Gebühren |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Mix-Agent (Krypto + Gold)** | +105 % | +20 % | -16 % | 1,16 | -4 % | 385 | 14 % | 179 USDT |
+| **Nur Gold halten** | +96 % | +18 % | -36 % | 0,92 | -21 % | - | - | 1 USDT |
 | **Ichimoku (alter Bot)** | +94 % | +18 % | -25 % | 0,92 | -2 % | 210 | 40 % | 123 USDT |
-| **Trend-Agent** | +127 % | +23 % | -31 % | 0,87 | -2 % | 362 | 14 % | 198 USDT |
-| **Momentum mit Bremse, nur große Coins** | +222 % | +34 % | -51 % | 0,87 | -2 % | 142 | 41 % | 302 USDT |
-| **Momentum mit Bremse** | +275 % | +40 % | -59 % | 0,80 | -46 % | 167 | 36 % | 725 USDT |
-| **Nur Bitcoin halten** | +182 % | +30 % | -65 % | 0,79 | -47 % | - | - | 1 USDT |
-| **Große Coins halten** | +124 % | +23 % | -73 % | 0,64 | -48 % | - | - | 17 USDT |
-| **Momentum-Agent** | +110 % | +21 % | -84 % | 0,62 | -77 % | 202 | 34 % | 1026 USDT |
-| **Meme-Trend-Agent** | +60 % | +13 % | -60 % | 0,48 | -30 % | 704 | 15 % | 307 USDT |
-| **Meme-Jäger** | -60 % | -21 % | -93 % | 0,19 | -48 % | 145 | 31 % | 380 USDT |
-| **Meme-Coins halten** | -72 % | -27 % | -94 % | 0,12 | -58 % | - | - | 19 USDT |
-| **Angst-und-Gier-Agent** | -16 % | -4 % | -55 % | 0,01 | -33 % | 3 | 67 % | 14 USDT |
-| **Trend-Agent schnell** | -17 % | -5 % | -54 % | -0,03 | -34 % | 1973 | 8 % | 763 USDT |
-| **Tagesausbruch** | -64 % | -23 % | -68 % | -0,93 | -23 % | 1575 | 42 % | 785 USDT |
-| **Daytrader** | -94 % | -50 % | -94 % | -1,23 | -64 % | 2381 | 35 % | 750 USDT |
-| **Kerzen-Agent** | -80 % | -33 % | -82 % | -1,26 | -53 % | 1190 | 38 % | 693 USDT |
-| **Dip-Käufer** | -78 % | -31 % | -80 % | -1,73 | -33 % | 1017 | 50 % | 594 USDT |
+| **Trend-Agent** | +126 % | +23 % | -31 % | 0,87 | -3 % | 366 | 14 % | 199 USDT |
+| **Momentum mit Bremse, nur große Coins** | +222 % | +34 % | -51 % | 0,86 | -2 % | 142 | 41 % | 302 USDT |
+| **Gold-Trend-Agent** | +63 % | +13 % | -23 % | 0,84 | -7 % | 19 | 11 % | 145 USDT |
+| **Nur Bitcoin halten** | +194 % | +31 % | -65 % | 0,81 | -44 % | - | - | 1 USDT |
+| **Momentum mit Bremse** | +275 % | +39 % | -59 % | 0,80 | -46 % | 167 | 36 % | 725 USDT |
+| **Große Coins halten** | +120 % | +22 % | -73 % | 0,63 | -49 % | - | - | 17 USDT |
+| **Momentum-Agent** | +107 % | +20 % | -85 % | 0,61 | -79 % | 202 | 34 % | 1027 USDT |
+| **Meme-Trend-Agent** | +55 % | +12 % | -61 % | 0,46 | -33 % | 715 | 15 % | 309 USDT |
+| **Meme-Jäger** | -60 % | -21 % | -93 % | 0,19 | -58 % | 145 | 31 % | 380 USDT |
+| **Meme-Coins halten** | -73 % | -28 % | -94 % | 0,10 | -61 % | - | - | 19 USDT |
+| **Angst-und-Gier-Agent** | -13 % | -3 % | -55 % | 0,04 | -30 % | 3 | 67 % | 14 USDT |
+| **Trend-Agent schnell** | -21 % | -6 % | -55 % | -0,07 | -34 % | 1998 | 8 % | 768 USDT |
+| **Tagesausbruch** | -64 % | -23 % | -68 % | -0,94 | -21 % | 1580 | 42 % | 786 USDT |
+| **Kerzen-Agent** | -79 % | -33 % | -83 % | -1,22 | -49 % | 1203 | 38 % | 695 USDT |
+| **Daytrader** | -94 % | -50 % | -94 % | -1,25 | -62 % | 2394 | 35 % | 751 USDT |
+| **Dip-Käufer** | -78 % | -31 % | -80 % | -1,73 | -33 % | 1018 | 50 % | 595 USDT |
 
 ![Backtest](results/chart_common.svg)
 
@@ -31,21 +34,24 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 
 | Agent | 2023 | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|
+| Mix-Agent (Krypto + Gold) | +31 % | +33 % | +19 % | -1 % |
+| Nur Gold halten | +11 % | +30 % | +65 % | -17 % |
 | Ichimoku (alter Bot) | +51 % | +37 % | -4 % | -2 % |
-| Trend-Agent | +61 % | +53 % | -6 % | -2 % |
+| Trend-Agent | +61 % | +53 % | -6 % | -3 % |
 | Momentum mit Bremse, nur große Coins | +130 % | +25 % | +14 % | -2 % |
+| Gold-Trend-Agent | +3 % | +12 % | +44 % | -2 % |
+| Nur Bitcoin halten | +153 % | +121 % | -6 % | -44 % |
 | Momentum mit Bremse | +107 % | +253 % | -4 % | -46 % |
-| Nur Bitcoin halten | +153 % | +121 % | -6 % | -46 % |
-| Große Coins halten | +196 % | +94 % | -26 % | -47 % |
+| Große Coins halten | +196 % | +94 % | -26 % | -48 % |
 | Momentum-Agent | +145 % | +274 % | -2 % | -77 % |
-| Meme-Trend-Agent | +6 % | +204 % | -29 % | -30 % |
+| Meme-Trend-Agent | +6 % | +204 % | -29 % | -32 % |
 | Meme-Jäger | -40 % | +455 % | -73 % | -56 % |
-| Meme-Coins halten | +8 % | +167 % | -78 % | -56 % |
-| Angst-und-Gier-Agent | +0 % | +28 % | -4 % | -32 % |
-| Trend-Agent schnell | +37 % | +12 % | -22 % | -31 % |
-| Tagesausbruch | -18 % | -8 % | -41 % | -19 % |
-| Daytrader | -56 % | -24 % | -53 % | -60 % |
-| Kerzen-Agent | -9 % | -28 % | -40 % | -49 % |
+| Meme-Coins halten | +8 % | +167 % | -78 % | -58 % |
+| Angst-und-Gier-Agent | +0 % | +28 % | -4 % | -30 % |
+| Trend-Agent schnell | +37 % | +12 % | -22 % | -34 % |
+| Tagesausbruch | -18 % | -8 % | -41 % | -20 % |
+| Kerzen-Agent | -9 % | -28 % | -40 % | -47 % |
+| Daytrader | -56 % | -24 % | -53 % | -61 % |
 | Dip-Käufer | -22 % | -34 % | -35 % | -33 % |
 
 ## Gebühren-Test
@@ -54,21 +60,24 @@ Gleicher Zeitraum, nur die Kosten pro Order (Gebühr + Schlupf) verändert.
 
 | Agent | günstig (0,1 %) | normal (0,25 %) | teuer (0,5 %) |
 |---|---:|---:|---:|
+| Mix-Agent (Krypto + Gold) | +129 % | +105 % | +71 % |
+| Nur Gold halten | +96 % | +96 % | +95 % |
 | Ichimoku (alter Bot) | +109 % | +94 % | +72 % |
-| Trend-Agent | +153 % | +127 % | +90 % |
+| Trend-Agent | +152 % | +126 % | +89 % |
 | Momentum mit Bremse, nur große Coins | +271 % | +222 % | +155 % |
+| Gold-Trend-Agent | +83 % | +63 % | +35 % |
+| Nur Bitcoin halten | +194 % | +194 % | +193 % |
 | Momentum mit Bremse | +343 % | +275 % | +185 % |
-| Nur Bitcoin halten | +182 % | +182 % | +182 % |
-| Große Coins halten | +126 % | +124 % | +124 % |
-| Momentum-Agent | +166 % | +110 % | +50 % |
-| Meme-Trend-Agent | +91 % | +60 % | +21 % |
+| Große Coins halten | +121 % | +120 % | +120 % |
+| Momentum-Agent | +163 % | +107 % | +48 % |
+| Meme-Trend-Agent | +85 % | +55 % | +17 % |
 | Meme-Jäger | -51 % | -60 % | -72 % |
-| Meme-Coins halten | -71 % | -72 % | -72 % |
-| Angst-und-Gier-Agent | -15 % | -16 % | -18 % |
-| Trend-Agent schnell | +58 % | -17 % | -72 % |
-| Tagesausbruch | +17 % | -64 % | -95 % |
-| Daytrader | -51 % | -94 % | -98 % |
-| Kerzen-Agent | -43 % | -80 % | -96 % |
+| Meme-Coins halten | -73 % | -73 % | -74 % |
+| Angst-und-Gier-Agent | -12 % | -13 % | -14 % |
+| Trend-Agent schnell | +52 % | -21 % | -73 % |
+| Tagesausbruch | +16 % | -64 % | -95 % |
+| Kerzen-Agent | -41 % | -79 % | -96 % |
+| Daytrader | -52 % | -94 % | -98 % |
 | Dip-Käufer | -38 % | -78 % | -96 % |
 
 ## Lange Sicht seit 2018 (nur Tages-Agenten)
@@ -76,16 +85,16 @@ Gleicher Zeitraum, nur die Kosten pro Order (Gebühr + Schlupf) verändert.
 | Agent | Ergebnis | pro Jahr | größter Rückgang | Sharpe |
 |---|---:|---:|---:|---:|
 | Ichimoku (alter Bot) | +1.095 % | +32 % | -29 % | 1,46 |
-| Trend-Agent | +1.360 % | +35 % | -42 % | 1,16 |
+| Trend-Agent | +1.351 % | +35 % | -42 % | 1,15 |
 | Momentum mit Bremse, nur große Coins | +85.706 % | +112 % | -54 % | 1,61 |
-| Momentum mit Bremse | +100.255 % | +116 % | -62 % | 1,43 |
-| Nur Bitcoin halten | +250 % | +15 % | -81 % | 0,54 |
-| Große Coins halten | +1.716 % | +38 % | -85 % | 0,81 |
-| Momentum-Agent | +13.050 % | +72 % | -86 % | 1,06 |
-| Meme-Trend-Agent | +1.765 % | +48 % | -60 % | 0,89 |
+| Nur Bitcoin halten | +264 % | +15 % | -81 % | 0,55 |
+| Momentum mit Bremse | +100.255 % | +116 % | -62 % | 1,42 |
+| Große Coins halten | +1.679 % | +38 % | -85 % | 0,81 |
+| Momentum-Agent | +12.862 % | +72 % | -86 % | 1,06 |
+| Meme-Trend-Agent | +1.704 % | +47 % | -61 % | 0,88 |
 | Meme-Jäger | +64 % | +7 % | -93 % | 0,47 |
-| Meme-Coins halten | +1.791 % | +48 % | -96 % | 0,74 |
-| Angst-und-Gier-Agent | -31 % | -4 % | -78 % | 0,19 |
+| Meme-Coins halten | +1.685 % | +47 % | -96 % | 0,74 |
+| Angst-und-Gier-Agent | -28 % | -4 % | -78 % | 0,20 |
 
 ![Lange Sicht](results/chart_long.svg)
 
@@ -148,6 +157,78 @@ Sechs neue Agenten. Die Regeln wurden wieder vor dem Test festgelegt, die Ergebn
 - **Die Coin-Liste ist von heute.** Coins, die damals stiegen und dann verschwanden, fehlen im Test. Die riesigen Zahlen seit 2018 sind dadurch geschönt.
 - **Die Rückgänge sind dagegen echt:** zwischendurch 50 bis 75 % im Minus.
 - „Nur große Coins“ wurde erst nach dem Test als eigener Agent in die Liga aufgenommen. Bei ihm zählt deshalb vor allem, wie er sich ab jetzt live schlägt.
+
+## Runde 3: Gold, Daytrading und Copy-Trading (29.12.2026)
+
+Die Frage war: Gibt es einen Bot, der verlässlich 1 bis 3 % am Tag bringt? **In diesen Tests nicht.** Die Rechnungen zu den letzten drei Punkten liegen im Ordner [forschung](forschung).
+
+### Gold dazumischen: ruhiger, aber nicht verlässlich
+
+Neu in der Liga sind der **Mix-Agent** (halb große Coins, halb Gold, beides nach der Trend-Regel), der **Gold-Trend-Agent** und „Nur Gold halten“ als Vergleich. Gold heißt hier PAXG, ein Coin, der den Preis einer Unze Gold abbildet. Kurse dafür gibt es erst seit Ende August 2020.
+
+| Variante | 2023 bis heute | größter Rückgang | letzte 12 Monate | seit April 2021 | größter Rückgang |
+|---|---:|---:|---:|---:|---:|
+| Krypto-Trend allein | +126 % | -31 % | -3 % | +171 % | -42 % |
+| Gold-Trend allein | +63 % | -23 % | -7 % | +44 % | -23 % |
+| Mix, halb Gold (Liga) | +105 % | -16 % | -4 % | +115 % | -25 % |
+| Mix, 25 % Gold | +118 % | -21 % | -3 % | +146 % | -34 % |
+| Mix, 75 % Gold | +86 % | -19 % | -5 % | +79 % | -19 % |
+| Mix, halb Gold, Durchschnitte 10/20/50/100 | +90 % | -20 % | -7 % | +100 % | -25 % |
+| Mix, halb Gold, Durchschnitte 50/100/150/200 | +115 % | -15 % | -4 % | +115 % | -27 % |
+
+- **Der Mix schwankt viel weniger als Krypto allein,** weil sich Gold und Bitcoin meistens unabhängig voneinander bewegen. Garantiert ist das nicht: In den letzten 12 Monaten liefen beide öfter in dieselbe Richtung als früher.
+- **Verlässlich ist er trotzdem nicht:** 2022 verlor er 17 %, und auch die letzten 12 Monate waren leicht im Minus.
+- Halb und halb ist die einfachste Aufteilung. Der Agent wurde erst nach diesen Tests aufgenommen. Bei ihm zählt deshalb vor allem, wie er sich ab jetzt live schlägt.
+
+### Gold-Daytrading: neun bekannte Regeln
+
+Gold in 15-Minuten-Kerzen, 28.08.2020 bis 29.12.2026, Kauf und Leerverkauf, ohne Hebel. Einfach nur halten brachte in dieser Zeit +81 %.
+
+| Regel | Trades pro Jahr | Treffer | Kosten 0,01 % je Order | Kosten 0,05 % je Order |
+|---|---:|---:|---:|---:|
+| Londoner Ausbruch (Spanne 0 bis 7 Uhr) | 157 | 53 % | +4 % | -53 % |
+| New Yorker Ausbruch (Spanne 13:30 bis 14:30 Uhr) | 194 | 45 % | -36 % | -76 % |
+| Durchschnitte 9/21 kreuzen sich, Ziel 2:1 | 804 | 25 % | -99 % | -100 % |
+| RSI-Umkehr bei 30/70, Ziel 1:1 | 493 | 50 % | -50 % | -96 % |
+| Bollinger-Umkehr, Ziel 1:1 | 1689 | 56 % | +753 % | -100 % |
+| Scalping: Ausbruch, 0,2 % Stopp und 0,2 % Ziel | 3695 | 41 % | -100 % | -100 % |
+| Tagesrichtung ab 14:30 Uhr mitgehen | 253 | 46 % | -39 % | -83 % |
+| Nur tagsüber halten (7 bis 20 Uhr) | 261 | 49 % | -54 % | -88 % |
+| Nur über Nacht halten (20 bis 7 Uhr) | 261 | 51 % | +74 % | -54 % |
+
+- **Mit 0,05 % Kosten je Order verlieren 9 von 9 Regeln.** Je öfter gehandelt wird, desto schlimmer.
+- **Die +753 % der Bollinger-Umkehr sind ein Trugbild.** Sie entstehen, weil der Gold-Coin in kurzen Kerzen hin und her zittert. Am echten Gold-Future (Stundenkerzen seit August 2024) blieb +1 % übrig, halten brachte dort +48 %.
+- **„Nur über Nacht halten“** enthält keine Zinsen. Bei Gold auf Hebel (CFD) kosten Positionen über Nacht Geld.
+
+### Bots, die fast jeden Tag im Plus sind
+
+Solche Bots gibt es wirklich. Sie kaufen nach, wenn Gold fällt, und verkaufen erst, wenn alles zusammen im Plus ist. Dadurch sieht man fast nur Gewinne, bis ein größerer Rückgang kommt. Nachgebaut mit 36 Einstellungen, je 60 zufälligen Startzeitpunkten und einem Jahr Laufzeit:
+
+| | |
+|---|---:|
+| Einstellungen mit mindestens 75 % Plus-Tagen | 7 von 36 |
+| davon im ersten Jahr abgestürzt (Broker schließt zwangsweise) | 99 % |
+| typische Zeit bis zum Absturz | 26 Tage |
+| danach weniger als das Startgeld übrig | 79 % |
+| danach weniger als die Hälfte übrig | 59 % |
+
+Auch die vier ruhigsten Einstellungen halten nicht: Mit dem Goldpreis seit 2001 und Start in jedem Jahr von 2001 bis 2020 stürzten 71 von 80 Konten irgendwann ab. 68 von 80 hatten am Ende weniger als das Startgeld.
+
+### Copy-Trading: die Besten kopieren
+
+Auf der Börse Hyperliquid kann jeder jedes Konto sehen. Deshalb lässt sich ehrlich nachrechnen, was mit den besten Händlern **danach** passiert. Zufalls-Stichprobe: 856 Konten mit mindestens 1 Mio. $ Umsatz, nicht nach Erfolg ausgesucht. Jeden Monat (Juni 2025 bis November 2026) werden die besten 10 % ausgewählt und einen Monat lang kopiert, ohne Kopier-Kosten.
+
+| Auswahl | Gewinn davor | Monat danach | im Plus | mehr als halbiert | 1.000 $ nach allen Monaten |
+|---|---:|---:|---:|---:|---:|
+| Beste 10 % der letzten 30 Tage | +71 % | -9,5 % | 40 % | 27 % | 65 $ |
+| Beste 10 % der letzten 90 Tage | +129 % | -0,2 % | 47 % | 17 % | 408 $ |
+| Gleichmäßigste 10 % der letzten 180 Tage | +133 % | +0,3 % | 51 % | 6 % | 1.183 $ |
+| Zum Vergleich: alle Konten | - | -0,5 % | 45 % | 14 % | 326 $ |
+
+„Gewinn davor“ und „Monat danach“ sind der mittlere Fall (Median). Eine Stichprobe bleibt eine Stichprobe: Die letzte Spalte schwankt stark, je nachdem, welche Konten gezogen werden.
+
+- **Gute Zahlen in der Vergangenheit sagen fast nichts über den nächsten Monat.**
+- **Copy-Pools auf derselben Börse:** Von 7.821 Pools mit Ergebnis sind nur 26 % insgesamt im Plus. Von den Händlern mit mindestens 1 Mio. $ Umsatz sind es 39 %.
 
 ## Grenzen dieses Tests
 
