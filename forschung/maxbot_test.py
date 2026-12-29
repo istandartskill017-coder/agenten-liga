@@ -61,8 +61,8 @@ def spaeter(W, days=1):
 
 
 def lauf(D, W, a, b, hebel=1, kosten=kern.KOSTEN, extra=None):
-    """Tagesergebnisse vom Tag a bis b. W[t] = Gewichte vom Schluss des Tages t bis zum naechsten Schluss."""
-    i, j = kern.index(D, day_ms(a)), min(kern.index(D, day_ms(b)), len(D.T)) - 1
+    """Tagesergebnisse vom Tag a bis vor Tag b. W[t] gilt vom Schluss des Tages t bis zum naechsten Schluss, sein Ergebnis gehoert also zum Tag t + 1."""
+    i, j = kern.index(D, day_ms(a)) - 1, min(kern.index(D, day_ms(b)), len(D.T)) - 1
     w = W[i:j]
     prev = np.vstack([np.zeros((1, w.shape[1])), w[:-1] * (1 + D.nxt[i:j - 1])])
     x = hebel * ((w * D.tr[i:j]).sum(1) - kosten * np.abs(w - prev).sum(1)) + (0 if extra is None else extra[i:j])
@@ -130,9 +130,9 @@ def main():
     M0, kern.MIN_UMSATZ = kern.MIN_UMSATZ, 2e7
     probe("nur Coins ab 20 Mio. $ Umsatz am Tag", depot(np.where(big, E, 0)))
     kern.MIN_UMSATZ = M0
-    i, j = kern.index(D, day_ms(SIEGEL)), len(D.T) - 1
+    i, j = kern.index(D, day_ms(SIEGEL)) - 1, len(D.T) - 1
     ohne = spaeter(W).copy()
-    for a, b in ((kern.index(D, day_ms(START)), i), (i, j)):
+    for a, b in ((kern.index(D, day_ms(START)) - 1, i), (i, j)):
         ohne[a:b, np.argsort(-(spaeter(W)[a:b] * D.tr[a:b]).sum(0))[:10]] = 0
     probe("ohne seine 10 besten Coins", ohne, tage=0)
     probe("ab 2025 nie mehr dazugelernt", depot(fest))

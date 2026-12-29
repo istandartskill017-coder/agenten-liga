@@ -76,7 +76,7 @@ Gleicher Zeitraum, nur die Kosten pro Order (Gebühr + Schlupf) verändert.
 |---|---:|---:|---:|
 | Zinsen-Agent | +19 % | +19 % | +19 % |
 | Kopier-Topf (HLP) | +240 % | +240 % | +239 % |
-| Maximum-Bot | +30.486 % | +5.283 % | +196 % |
+| Maximum-Bot | +30.646 % | +5.306 % | +197 % |
 | Maximum-Bot ohne Hebel | +445 % | +205 % | +16 % |
 | Drei-Märkte-Agent | +195 % | +180 % | +158 % |
 | Drei Märkte halten | +176 % | +175 % | +173 % |
@@ -391,7 +391,7 @@ Ist der Drei-Märkte-Agent nur Glück? Dieselbe Rechnung mit anderen Einstellung
 
 ## Runde 5: Der Maximum-Bot (29.12.2026)
 
-Die Aufgabe war: alles zusammenknüpfen, bis es wirklich nicht mehr weitergeht, egal mit welchem Markt. **Kurz: In den zwei Jahren, die der Bot vorher nicht kannte (2025 und 2026), hätte er +366 % im Jahr gemacht, im Schnitt +0,49 % am Tag. Zwischendurch waren 50 % weg. Das ist mit alten Kursen gerechnet, echtes Geld hat damit noch niemand verdient.**
+Die Aufgabe war: alles zusammenknüpfen, bis es wirklich nicht mehr weitergeht, egal mit welchem Markt. **Kurz: In den zwei Jahren, die der Bot vorher nicht kannte (2025 und 2026), hätte er +350 % im Jahr gemacht, im Schnitt +0,48 % am Tag. Zwischendurch waren 50 % weg. Das ist mit alten Kursen gerechnet, echtes Geld hat damit noch niemand verdient.**
 
 ### Was nicht funktioniert: die beste Strategie von gestern nehmen
 
@@ -409,11 +409,11 @@ Die Einstellungen wurden nur mit den Jahren bis 2024 gewählt. 2025 und 2026 wur
 
 | Fassung | 2021 bis 2024, pro Jahr | größter Rückgang | **2025 und 2026, pro Jahr** | größter Rückgang |
 |---|---:|---:|---:|---:|
-| ohne Hebel | +48 % | -14 % | +68 % | -21 % |
-| 3-facher Einsatz | +195 % | -39 % | +302 % | -53 % |
-| **Maximum-Bot** (3-facher Einsatz + Drei-Märkte-Agent) | +302 % | -30 % | +366 % | -50 % |
+| ohne Hebel | +48 % | -14 % | +66 % | -21 % |
+| 3-facher Einsatz | +195 % | -39 % | +288 % | -53 % |
+| **Maximum-Bot** (3-facher Einsatz + Drei-Märkte-Agent) | +301 % | -30 % | +350 % | -50 % |
 
-Zwei Dinge kamen erst danach dazu. Gehandelt wird einen Tag später, weil die Cloud die Kurse erst am nächsten Vormittag bekommt. Das macht das Ergebnis schlechter. Und der Drei-Märkte-Agent stammt aus Runde 4, bei ihm kannte ich 2025 und 2026 schon. **Die sauberste Zahl ist deshalb die mittlere Zeile: +302 % im Jahr.**
+Zwei Dinge kamen erst danach dazu. Gehandelt wird einen Tag später, weil die Cloud die Kurse erst am nächsten Vormittag bekommt. Das macht das Ergebnis schlechter. Und der Drei-Märkte-Agent stammt aus Runde 4, bei ihm kannte ich 2025 und 2026 schon. **Die sauberste Zahl ist deshalb die mittlere Zeile: +288 % im Jahr.**
 
 | Jahr für Jahr | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -427,8 +427,8 @@ Und so fühlt sich das an, Maximum-Bot in den Jahren 2025 und 2026:
 
 | | am Tag | im Monat |
 |---|---:|---:|
-| im Schnitt | +0,49 % | +14 % |
-| in der Mitte | +0,39 % | +13 % |
+| im Schnitt | +0,48 % | +13 % |
+| in der Mitte | +0,40 % | +13 % |
 | im Plus | 55 % der Tage | 71 % der Monate |
 | schlechtester | -17 % | -19 % |
 
@@ -436,11 +436,11 @@ Und so fühlt sich das an, Maximum-Bot in den Jahren 2025 und 2026:
 
 | Einsatz | 2021 bis 2024, pro Jahr | größter Rückgang | 2025 und 2026, pro Jahr | größter Rückgang |
 |---|---:|---:|---:|---:|
-| 1-fach | +99 % | -15 % | +93 % | -20 % |
-| 2-fach | +187 % | -20 % | +208 % | -36 % |
-| 3-fach | +302 % | -30 % | +366 % | -50 % |
-| 4-fach | +447 % | -38 % | +571 % | -62 % |
-| 5-fach | **pleite** | alles weg | +818 % | -72 % |
+| 1-fach | +99 % | -15 % | +90 % | -20 % |
+| 2-fach | +187 % | -20 % | +201 % | -36 % |
+| 3-fach | +301 % | -30 % | +350 % | -50 % |
+| 4-fach | +447 % | -38 % | +541 % | -62 % |
+| 5-fach | **pleite** | alles weg | +765 % | -72 % |
 | 6-fach | **pleite** | alles weg | **pleite** | alles weg |
 | 10-fach | **pleite** | alles weg | **pleite** | alles weg |
 
@@ -452,25 +452,25 @@ Dieselbe Rechnung ohne Hebel, jedes Mal mit einer anderen Erschwernis:
 
 | Prüfung | 2021 bis 2024, pro Jahr | 2025 und 2026, pro Jahr | größter Rückgang |
 |---|---:|---:|---:|
-| so wie in der Liga (ohne Hebel) | +48 % | +68 % | -21 % |
-| sofort gehandelt statt einen Tag später | +58 % | +72 % | -18 % |
-| drei Tage zu spät gehandelt | +30 % | +58 % | -19 % |
-| Kosten 0,25 % je Order | +34 % | +52 % | -23 % |
-| Kosten 0,40 % je Order | +16 % | +32 % | -26 % |
-| nur 5 Coins je Seite | +73 % | +70 % | -29 % |
-| nur 30 Coins je Seite | +37 % | +41 % | -16 % |
-| nur Coins ab 20 Mio. $ Umsatz am Tag | +43 % | +60 % | -19 % |
-| ohne seine 10 besten Coins | +27 % | +27 % | -24 % |
-| ab 2025 nie mehr dazugelernt | +48 % | +28 % | -18 % |
-| nur kaufen, keine Wetten auf fallende Kurse, Kosten 0,25 % | +54 % | -23 % | -59 % |
-| nur kaufen, solange Bitcoin über seinem 100-Tage-Schnitt liegt, Kosten 0,25 % | +76 % | +7 % | -33 % |
+| so wie in der Liga (ohne Hebel) | +48 % | +66 % | -21 % |
+| sofort gehandelt statt einen Tag später | +58 % | +70 % | -18 % |
+| drei Tage zu spät gehandelt | +30 % | +56 % | -19 % |
+| Kosten 0,25 % je Order | +34 % | +51 % | -23 % |
+| Kosten 0,40 % je Order | +16 % | +30 % | -26 % |
+| nur 5 Coins je Seite | +73 % | +67 % | -29 % |
+| nur 30 Coins je Seite | +37 % | +40 % | -16 % |
+| nur Coins ab 20 Mio. $ Umsatz am Tag | +42 % | +59 % | -19 % |
+| ohne seine 10 besten Coins | +27 % | +25 % | -24 % |
+| ab 2025 nie mehr dazugelernt | +48 % | +26 % | -18 % |
+| nur kaufen, keine Wetten auf fallende Kurse, Kosten 0,25 % | +53 % | -22 % | -59 % |
+| nur kaufen, solange Bitcoin über seinem 100-Tage-Schnitt liegt, Kosten 0,25 % | +76 % | +8 % | -33 % |
 | Coins zufällig ausgewählt | -19 % | -23 % | -43 % |
 
 - **Zufall ist es nicht:** Mit zufällig gewählten Coins bleibt nur Verlust übrig (-23 % im Jahr).
 - **Kein Blick in die Zukunft:** Schneidet man die Daten an einem Tag ab und rechnet alles neu, kommt dieselbe Entscheidung heraus.
 - **Es liegt nicht an der Börse:** Bybit führt nur rund die Hälfte dieser Coins. Für sie kommt mit den Kursen von dort dasselbe heraus wie mit denen von Binance.
-- **Der Gewinn kommt aus den Wetten auf fallende Kurse.** Wer nur kaufen darf, hätte 2025 und 2026 -23 % im Jahr gemacht, mit einer Bitcoin-Bremse +7 %.
-- **Er muss ständig weiterlernen:** Hätte er nach 2024 nicht mehr dazugelernt, wären es 2025 noch +57 % gewesen und 2026 nur mehr +4 %.
+- **Der Gewinn kommt aus den Wetten auf fallende Kurse.** Wer nur kaufen darf, hätte 2025 und 2026 -22 % im Jahr gemacht, mit einer Bitcoin-Bremse +8 %.
+- **Er muss ständig weiterlernen:** Hätte er nach 2024 nicht mehr dazugelernt, wären es 2025 noch +54 % gewesen und 2026 nur mehr +4 %.
 - **Mehr war nicht drin:** Mit 15 statt 4 Modellen, anderen Haltedauern oder schnellerem Vergessen kam fast dasselbe heraus.
 - **Die Kosten sind eher zu hoch gerechnet:** Am 29.12.2026 lag die halbe Spanne zwischen Kauf- und Verkaufskurs auf Binance bei 0,01 % (größte Coins) bis 0,04 % (kleinste). Mit 0,05 % Gebühr kostet eine kleine Order also rund 0,08 %. Gerechnet wird mit 0,15 %.
 

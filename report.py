@@ -407,7 +407,7 @@ def main():
         start = calendar.timegm((2025, 1, 1, 0, 0, 0)) * 1000       # nur die Jahre, die der Bot vorher nicht kannte
 
         def rebased(curve):
-            part = [(t, v) for t, v in curve if start <= t <= m["end_ms"]]
+            part = [(t, v) for t, v in curve if start - 86_400_000 <= t <= m["end_ms"]]      # Startwert: Schluss am 31.12.2024
             return [(t, 1000 * v / part[0][1]) for t, v in part]
         btc = rebased([(x[0], x[4]) for x in data.load_cache(os.path.join(ROOT, ".cache"), "1d", "BTC")])
         svg = charts.small_multiples([{"name": n, "curve": rebased(m["kurven"][k]), "bench": btc, "bench_name": "Bitcoin"}

@@ -164,6 +164,15 @@ class Abrechnung(unittest.TestCase):
         want = np.prod(1 + np.concatenate([[0], x]) - cost)
         self.assertAlmostEqual(Z["wert1"], want, delta=2e-4)      # Gewichte werden auf 6 Stellen gerundet gespeichert
 
+    def test_every_day_belongs_to_exactly_one_period(self):
+        """Der 1. Jaenner 2025 fehlte einmal im Rueckblick: Er fiel genau zwischen die zwei Zeitraeume."""
+        from forschung.maxbot_test import lauf
+        D, day = self.D, lambda t: daten.day_text(self.D.T[t])
+        W = np.where(D.live, 0.01, 0)
+        (x, t1), (_, t2) = lauf(D, W, day(50), day(70)), lauf(D, W, day(70), day(90))
+        self.assertEqual(np.concatenate([t1, t2]).tolist(), D.T[50:90].tolist())
+        self.assertAlmostEqual(x[0], (W[49] * D.tr[49]).sum() - kern.KOSTEN * W[49].sum())      # was am Vorabend gehalten wird, zaehlt zum Tag danach
+
     def test_state_survives_json(self):
         alt = kern.MINI, kern.MODELLE
         kern.MINI, kern.MODELLE = 100, ((20, 3, 0),)
