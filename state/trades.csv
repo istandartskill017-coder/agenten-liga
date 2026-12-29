@@ -203,3 +203,7 @@ zeit_utc,agent,coin,seite,menge,kurs,wert_usdt,gebuehr,grund
 2026-12-29 14:36,hold_three,BTC,BUY,0.0068651512,48311.633,331.67,0.4975,Monatlich gleich verteilen
 2026-12-29 14:36,hold_three,PAXG,BUY,0.092828439,3572.8993,331.67,0.4975,Monatlich gleich verteilen
 2026-12-29 14:36,hold_three,QQQ,BUY,0.48918581,677.99732,331.67,0.4975,Monatlich gleich verteilen
+2026-12-29 16:22,trend_4h,ETH,SELL,0.019445745,1543.1054,30.01,0.0450,Trend 1/4
+2026-12-29 16:22,trend_4h,LINK,SELL,3.6730278,7.497495,27.54,0.0413,Trend 0/4
+2026-12-29 16:22,maximum,MAXIMUM,BUY,9.9400599,100.1,995.00,1.4925,Monatlich gleich verteilen
+2026-12-29 16:22,maximum_1x,MAXIMUM-1X,BUY,9.9400599,100.1,995.00,1.4925,Monatlich gleich verteilen

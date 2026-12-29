@@ -2,7 +2,7 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-29 14:36 UTC · **läuft seit:** 8,9 Tagen · **Lauf:** ok · 6 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
+**Stand:** 2026-12-29 16:22 UTC · **läuft seit:** 9,0 Tagen · **Lauf:** ok · 4 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
@@ -16,19 +16,21 @@
 | 8 | **Dip-Käufer** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 9 | **Gold-Trend-Agent** (seit 29.12.) | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 10 | **Mix-Agent (Krypto + Gold)** (seit 29.12.) | 1.000 | 0,0 % | 0,0 % | 0 | - | BNB, BTC, ETH, LINK, SOL |
-| 11 | **Drei-Märkte-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | PAXG, QQQ |
-| 12 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
-| 13 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
-| 14 | **Drei Märkte halten** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC, PAXG, QQQ |
-| 15 | **Nur Gold halten** (seit 29.12.) | 997 | -0,3 % | -0,3 % | 0 | - | PAXG |
+| 11 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
+| 12 | **Maximum-Bot** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | siehe unten |
+| 13 | **Maximum-Bot ohne Hebel** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | siehe unten |
+| 14 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
+| 15 | **Drei-Märkte-Agent** (seit 29.12.) | 996 | -0,4 % | -0,4 % | 0 | - | PAXG, QQQ |
 | 16 | **Trend-Agent** | 996 | -0,4 % | -1,0 % | 5 | 20 % | BNB, BTC, ETH, LINK, SOL |
-| 17 | **Tagesausbruch** | 988 | -1,2 % | -1,8 % | 3 | 33 % | nur Bargeld |
-| 18 | **Momentum-Agent** | 986 | -1,4 % | -2,8 % | 0 | - | PEPE |
-| 19 | **Meme-Trend-Agent** | 981 | -1,9 % | -2,2 % | 13 | 8 % | MEME, PEPE, TRUMP |
-| 20 | **Große Coins halten** | 974 | -2,6 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
-| 21 | **Meme-Coins halten** | 974 | -2,6 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
-| 22 | **Trend-Agent schnell** | 971 | -2,9 % | -3,2 % | 16 | 6 % | BNB, BTC, ETH, LINK, SOL |
-| 23 | **Daytrader** | 960 | -4,0 % | -4,0 % | 4 | 0 % | PENGU, TRUMP |
+| 17 | **Drei Märkte halten** (seit 29.12.) | 996 | -0,4 % | -0,4 % | 0 | - | BTC, PAXG, QQQ |
+| 18 | **Nur Gold halten** (seit 29.12.) | 991 | -0,9 % | -0,9 % | 0 | - | PAXG |
+| 19 | **Tagesausbruch** | 988 | -1,2 % | -1,8 % | 3 | 33 % | nur Bargeld |
+| 20 | **Momentum-Agent** | 985 | -1,5 % | -2,8 % | 0 | - | PEPE |
+| 21 | **Meme-Trend-Agent** | 981 | -1,9 % | -2,2 % | 13 | 8 % | MEME, PEPE, TRUMP |
+| 22 | **Meme-Coins halten** | 978 | -2,2 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 23 | **Daytrader** | 973 | -2,7 % | -4,0 % | 4 | 0 % | PENGU, TRUMP |
+| 24 | **Große Coins halten** | 972 | -2,8 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 25 | **Trend-Agent schnell** | 971 | -2,9 % | -3,3 % | 17 | 6 % | BNB, BTC, ETH, SOL |
 
 ![Verlauf](state/chart.svg)
 
@@ -52,16 +54,28 @@
 - **Zinsen-Agent** (1d): Kauft Bitcoin und wettet mit einem Future gleich viel dagegen. Der Kurs ist damit egal, übrig bleiben die Zinsen, die Käufer von Futures meistens zahlen. Kleiner, aber ruhiger Ertrag.
 - **Drei-Märkte-Agent** (1d): Ein Drittel Gold und ein Drittel US-Technik-Aktien (Nasdaq-100 als Token QQQ) werden gehalten, ein Drittel ist Krypto nach der Regel „Momentum mit Bremse, nur große Coins“. Die drei Märkte bewegen sich meistens unabhängig.
 - **Kopier-Topf (HLP)** (1d): Legt alles in den größten Kopier-Topf der Börse Hyperliquid und lässt es dort. Ein Programm handelt für alle Einzahler zusammen.
+- **Maximum-Bot** (1d): 12.000 Mini-Strategien stimmen jeden Tag über die 200 meistgehandelten Coins ab und lernen jeden Monat neu dazu. Die besten Coins werden gekauft, bei den schlechtesten wird auf fallende Kurse gewettet, mit 3-fachem Einsatz. Das Ergebnis des Drei-Märkte-Agenten kommt dazu. Höchster Ertrag im Rückblick, aber auch hohes Risiko.
+- **Maximum-Bot ohne Hebel** (1d): Dieselben Käufe und Wetten auf fallende Kurse, aber mit einfachem Einsatz und ohne den Drei-Märkte-Agenten.
 - **Nur Bitcoin halten** (1d): Vergleich: 100 % Bitcoin, nie verkaufen.
 - **Große Coins halten** (1d): Vergleich: 8 große Coins gleich verteilt, monatlich ausgeglichen.
 - **Meme-Coins halten** (1d): Vergleich: alle Meme-Coins gleich verteilt, monatlich ausgeglichen.
 - **Nur Gold halten** (1d): Vergleich: 100 % Gold (PAXG), nie verkaufen.
 - **Drei Märkte halten** (1d): Vergleich: je ein Drittel Bitcoin, Gold und Nasdaq-100, monatlich ausgeglichen.
 
+## Was der Maximum-Bot gerade macht
+
+Abgerechnet bis 2026-12-28. Entschieden wird jeden Vormittag, ausgeführt zum nächsten Tagesschluss (00:00 Uhr UTC). Die Prozente sind der Anteil am Konto beim 3-fachen Einsatz. Je Order werden 0,05 % Gebühr und 0,10 % Schlupf auf den vollen Einsatz abgezogen.
+
+- **Gekauft:** noch nichts
+- **Wette auf fallende Kurse:** noch nichts
+- **Plan, kaufen:** 26 Coins, die größten: TRX 29,7 %, HYPE 15,2 %, CC 14,7 %, BTC 13,0 %, ETH 11,9 %, LTC 8,3 %, VVV 8,1 %, AZTEC 7,7 %
+- **Plan, auf fallende Kurse wetten:** 28 Coins, die größten: NEAR 16,5 %, FET 16,4 %, WLD 13,5 %, Q 13,5 %, ASTER 9,2 %, MMT 7,9 %, ARIA 7,1 %, SIREN 6,1 %
+
 ## Letzte abgeschlossene Trades
 
 | Ende (UTC) | Agent | Coin | Ergebnis | Grund |
 |---|---|---|---:|---|
+| 2026-12-29 16:22 | Trend-Agent schnell | LINK | -3,4 % | Trend 0/4 |
 | 2026-12-29 04:55 | Meme-Trend-Agent | DOGE | -3,3 % | Trend 0/4 |
 | 2026-12-29 04:55 | Meme-Trend-Agent | FLOKI | -6,0 % | Trend 0/4 |
 | 2026-12-29 04:55 | Trend-Agent | XRP | 0,0 % | Trend 0/4 |
@@ -73,7 +87,6 @@
 | 2026-12-28 03:17 | Meme-Trend-Agent | PENGU | -1,6 % | Trend 0/4 |
 | 2026-12-28 03:17 | Meme-Trend-Agent | PEPE | -6,3 % | Trend 0/4 |
 | 2026-12-28 03:17 | Trend-Agent | ADA | -3,5 % | Trend 0/4 |
-| 2026-12-28 03:17 | Trend-Agent schnell | AVAX | -2,3 % | Trend 0/4 |
 
 ## Wichtig
 
