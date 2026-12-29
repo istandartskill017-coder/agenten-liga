@@ -44,6 +44,14 @@ def main():
             bars = data.carry_bars(rates, "1d", int(time.time() * 1000))
             data.save_cache(CACHE, "1d", agents.CARRY, bars)
             print(f"1d {agents.CARRY}  {len(bars):6d} Kerzen aus {len(rates)} Zinszahlungen", flush=True)
+            for coin in cfg["stocks"]:                   # Aktien: Geschichte des Fonds, den der Token abbildet
+                bars = data.fund_history(coin, start)
+                data.save_cache(CACHE, "1d", coin, bars)
+                print(f"1d {coin}  {len(bars):6d} Kerzen vom Fonds", flush=True)
+            points = data.pool_points()
+            bars = data.pool_history(points, int(time.time() * 1000))
+            data.save_cache(CACHE, "1d", agents.POOL, bars)
+            print(f"1d {agents.POOL}  {len(bars):6d} Kerzen aus {len(points)} Messpunkten", flush=True)
 
 
 if __name__ == "__main__":

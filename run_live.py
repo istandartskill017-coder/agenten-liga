@@ -25,7 +25,7 @@ BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_
          "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
          "dip_buyer": "hold_majors",
          "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors",
-         "carry": "hold_btc"}
+         "carry": "hold_btc", "three_markets": "hold_three", "pool": "hold_btc"}
 
 
 def iso(t_ms):
@@ -70,7 +70,7 @@ def run(now=None):
     os.makedirs(STATE_DIR, exist_ok=True)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {"started": now, "agents": {}, "last_prices": {}}
     league = agents.league()
-    coins = sorted({c for a in league for c in a.coins(cfg)} - {agents.CARRY})
+    coins = sorted({c for a in league for c in a.coins(cfg)} - {agents.CARRY, agents.POOL})
     timeframes = sorted({a.timeframe for a in league} | {"1h"})
     bars, sources, errors = fetch_all(coins, timeframes)
     if not bars["1h"]:
@@ -88,6 +88,13 @@ def run(now=None):
         sources[src] = 1
     except Exception as e:                           # fehlt die Quelle, zaehlt der naechste Lauf die Zinsen nach
         errors.append(f"Zinsen bei Bitcoin-Futures: {e}")
+    try:                                             # Kopier-Topf: Wert eines Anteils fortschreiben
+        level, day = data.advance_pool(state, data.pool_points()[-1]), 86_400_000
+        bars["1d"][agents.POOL] = [(now // day * day - day, level, level, level, level, 0.0)]
+        bars["1h"][agents.POOL] = [(now - 3_600_000, level, level, level, level, 0.0)]
+        sources["hyperliquid"] = 1
+    except Exception as e:
+        errors.append(f"Kopier-Topf: {e}")
 
     fng = {}
     if any(getattr(a, "needs", None) == "fng" for a in league):

@@ -11,7 +11,7 @@ BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_
          "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
          "dip_buyer": "hold_majors",
          "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors",
-         "carry": "hold_btc"}
+         "carry": "hold_btc", "three_markets": "hold_three", "pool": "hold_btc"}
 
 
 def pct(x, d=0):

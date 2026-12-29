@@ -9,6 +9,9 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 | Agent | Ergebnis | pro Jahr | größter Rückgang | Sharpe | letzte 12 Monate | abgeschl. Trades | Treffer | Gebühren |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Zinsen-Agent** | +19 % | +4 % | 0 % | 13,79 | +2 % | - | - | 1 USDT |
+| **Kopier-Topf (HLP)** | +240 % | +40 % | -6 % | 7,14 | +10 % | - | - | 1 USDT |
+| **Drei-Märkte-Agent** | +180 % | +29 % | -16 % | 1,39 | -4 % | 142 | 41 % | 95 USDT |
+| **Drei Märkte halten** | +175 % | +29 % | -29 % | 1,28 | -19 % | - | - | 9 USDT |
 | **Mix-Agent (Krypto + Gold)** | +105 % | +20 % | -16 % | 1,16 | -4 % | 385 | 14 % | 179 USDT |
 | **Nur Gold halten** | +96 % | +18 % | -36 % | 0,92 | -21 % | - | - | 1 USDT |
 | **Ichimoku (alter Bot)** | +94 % | +18 % | -25 % | 0,92 | -2 % | 210 | 40 % | 123 USDT |
@@ -36,6 +39,9 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 | Agent | 2023 | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|
 | Zinsen-Agent | +5 % | +8 % | +3 % | +2 % |
+| Kopier-Topf (HLP) | +68 % | +57 % | +17 % | +10 % |
+| Drei-Märkte-Agent | +62 % | +32 % | +34 % | -2 % |
+| Drei Märkte halten | +67 % | +58 % | +25 % | -17 % |
 | Mix-Agent (Krypto + Gold) | +31 % | +33 % | +19 % | -1 % |
 | Nur Gold halten | +11 % | +30 % | +65 % | -17 % |
 | Ichimoku (alter Bot) | +51 % | +37 % | -4 % | -2 % |
@@ -63,6 +69,9 @@ Gleicher Zeitraum, nur die Kosten pro Order (Gebühr + Schlupf) verändert.
 | Agent | günstig (0,1 %) | normal (0,25 %) | teuer (0,5 %) |
 |---|---:|---:|---:|
 | Zinsen-Agent | +19 % | +19 % | +19 % |
+| Kopier-Topf (HLP) | +240 % | +240 % | +239 % |
+| Drei-Märkte-Agent | +195 % | +180 % | +158 % |
+| Drei Märkte halten | +176 % | +175 % | +173 % |
 | Mix-Agent (Krypto + Gold) | +129 % | +105 % | +71 % |
 | Nur Gold halten | +96 % | +96 % | +95 % |
 | Ichimoku (alter Bot) | +109 % | +94 % | +72 % |

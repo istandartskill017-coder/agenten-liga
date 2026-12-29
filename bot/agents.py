@@ -4,6 +4,7 @@ Die Parameter sind vorher festgelegt (Standardwerte aus Literatur und Praxis) un
 auf die Testdaten optimiert. Optimieren wuerde den Backtest schoener machen, aber nicht die Zukunft.
 
 Schnittstelle:
+  coins(cfg)                      -> welche Coins der Agent braucht (immer zuerst aufrufen)
   prepare(series)                 -> Indikatoren einmal vorberechnen
   decide(t, pf, equity, prices)   -> {coin: (ziel_gewicht, meta, grund)}; fehlende Coins bleiben wie sie sind
 """
@@ -25,7 +26,7 @@ class Agent:
     key = ""
     name = ""
     timeframe = "1d"
-    universe = "majors"   # majors | memes | all | gold | mix (majors + gold)
+    universe = "majors"   # majors | memes | all | gold | stocks, bei gemischten Agenten nur ein Name
     about = ""
     max_positions = 99
     min_history = 1
@@ -35,10 +36,8 @@ class Agent:
             return list(cfg["majors"])
         if self.universe == "memes":
             return list(cfg["memes"])
-        if self.universe == "gold":
-            return list(cfg["gold"])
-        if self.universe == "mix":
-            return list(cfg["majors"]) + list(cfg["gold"])
+        if self.universe in ("gold", "stocks"):
+            return list(cfg[self.universe])
         return list(cfg["majors"]) + list(cfg["memes"])
 
     def prepare(self, series):
@@ -566,27 +565,55 @@ class FearGreedAgent(Agent):
 # =================================================================================== Runde 3 (29.12.2026)
 # Gold ist PAXG: ein Coin, der den Preis einer Unze Gold abbildet und an der Boerse rund um die Uhr handelbar ist.
 
-class MixAgent(TrendAgent):
-    """Zwei halbe Trend-Agenten in einem Konto: ein fester Anteil Gold, der Rest grosse Coins. Beide nach
-    genau derselben Trend-Regel. Gold und Krypto bewegen sich meistens unabhaengig voneinander, das macht die
-    Rueckgaenge kleiner. Was gerade keinen Aufwaertstrend hat, bleibt Bargeld (der andere Teil bekommt nicht mehr)."""
+class TeamAgent(Agent):
+    """Mehrere Agenten in einem Konto: Jeder bekommt einen festen Anteil und rechnet damit, als waere er allein.
 
-    def __init__(self, key, name, about, gold=("PAXG",), gold_share=0.5, **kw):
-        super().__init__(key, name, "mix", about, **kw)
-        self.gold, self.gold_share = set(gold), gold_share
+    Sinn hat das, wenn sich die Maerkte unabhaengig voneinander bewegen, dann werden die Rueckgaenge kleiner.
+    Was ein Teil gerade nicht braucht, bleibt Bargeld (die anderen bekommen nicht mehr)."""
+
+    universe = "team"
+
+    def __init__(self, key, name, about, parts):
+        self.key, self.name, self.about, self.parts = key, name, about, parts   # parts: [(Anteil, Agent)]
+
+    def coins(self, cfg):
+        self.own = [a.coins(cfg) for _, a in self.parts]                        # wem welcher Coin gehoert
+        return [c for own in self.own for c in own]
+
+    def prepare(self, series):
+        self.s = series
+        for (_, a), own in zip(self.parts, self.own):
+            a.prepare({c: series[c] for c in own if c in series})
 
     def decide(self, t, pf, equity, prices):
-        every, orders = self.s, {}
-        for share, part in ((1.0 - self.gold_share, {c: s for c, s in every.items() if c not in self.gold}),
-                            (self.gold_share, {c: s for c, s in every.items() if c in self.gold})):
-            if share <= 0 or not part:
-                continue
-            # der Teil rechnet mit seinem Anteil am Konto, als waere er ein eigener Trend-Agent
-            self.s = part
-            for c, (w, meta, why) in super().decide(t, _Share(pf, share), equity, prices).items():
+        orders = {}
+        for share, a in self.parts:
+            for c, (w, meta, why) in a.decide(t, _Share(pf, share, a.s), equity, prices).items():
                 orders[c] = (w * share, meta, why)
-        self.s = every
         return orders
+
+
+class _Share:
+    """Sicht auf das Konto fuer einen Teil des Teams: nur seine Coins, Gewichte bezogen auf seinen Anteil."""
+
+    def __init__(self, pf, share, coins):
+        self.pf, self.share = pf, share
+        self.pos = {c: p for c, p in pf.pos.items() if c in coins}
+
+    def weight(self, coin, prices, equity):
+        return self.pf.weight(coin, prices, equity) / self.share
+
+
+def crypto_gold(gold_share=0.5, **kw):
+    """Die Teile des Mix-Agenten: grosse Coins und Gold, beide nach genau derselben Trend-Regel."""
+    return [(1 - gold_share, TrendAgent("", "", "majors", "", **kw)), (gold_share, TrendAgent("", "", "gold", "", **kw))]
+
+
+def three_markets(gold=None, stocks=None, **kw):
+    """Die Teile des Drei-Maerkte-Agenten. Gold und Aktien werden nur gehalten: Die Trend-Regel hat dort in 25 Jahren
+    geschadet (forschung/maximum.py). Krypto faellt viel tiefer, dort hilft die Bremse."""
+    return [(1 / 3, SafeMomentumAgent("", "", "majors", "", **kw)),
+            (1 / 3, gold or HoldAgent("", "", "gold", "")), (1 / 3, stocks or HoldAgent("", "", "stocks", ""))]
 
 
 CARRY = "BTC-ZINS"   # kein echter Coin, sondern der Wert der Doppel-Position des Zinsen-Agenten (data.carry_bars)
@@ -600,14 +627,22 @@ class CarryAgent(HoldAgent):
         return [CARRY]
 
 
-class _Share:
-    """Sicht auf das Konto fuer einen Teil des Mix-Agenten: Gewichte bezogen auf seinen Anteil."""
+# =================================================================================== Runde 4 (29.12.2026)
+POOL = "HLP"         # ebenfalls kein Coin, sondern der Wert eines Anteils am Kopier-Topf (data.advance_pool)
 
-    def __init__(self, pf, share):
-        self.pf, self.share = pf, share
 
-    def weight(self, coin, prices, equity):
-        return self.pf.weight(coin, prices, equity) / self.share
+class HoldThree(HoldAgent):
+    """Vergleich fuer den Drei-Maerkte-Agenten: dieselben Maerkte, aber ohne jede Regel."""
+
+    def coins(self, cfg):
+        return ["BTC"] + cfg["gold"] + cfg["stocks"]
+
+
+class PoolAgent(HoldAgent):
+    """Legt alles in den groessten Kopier-Topf der Boerse Hyperliquid und laesst es dort liegen."""
+
+    def coins(self, cfg):
+        return [POOL]
 
 
 # ----------------------------------------------------------------------------------- Die Liga
@@ -649,11 +684,19 @@ def league():
         TrendAgent("gold_trend", "Gold-Trend-Agent", "gold",
                    "Nur Gold (PAXG), dieselbe Regel wie der Trend-Agent: investiert, solange der Goldkurs über seinen "
                    "Durchschnitten liegt."),
-        MixAgent("mix", "Mix-Agent (Krypto + Gold)",
-                 "Halb Trend-Agent, halb Gold-Trend-Agent in einem Konto. Soll weniger schwanken als Krypto allein."),
+        TeamAgent("mix", "Mix-Agent (Krypto + Gold)",
+                  "Halb Trend-Agent, halb Gold-Trend-Agent in einem Konto. Soll weniger schwanken als Krypto allein.",
+                  crypto_gold()),
         CarryAgent("carry", "Zinsen-Agent", "carry",
                    "Kauft Bitcoin und wettet mit einem Future gleich viel dagegen. Der Kurs ist damit egal, übrig bleiben "
                    "die Zinsen, die Käufer von Futures meistens zahlen. Kleiner, aber ruhiger Ertrag."),
+        TeamAgent("three_markets", "Drei-Märkte-Agent",
+                  "Ein Drittel Gold und ein Drittel US-Technik-Aktien (Nasdaq-100 als Token QQQ) werden gehalten, ein Drittel ist "
+                  "Krypto nach der Regel „Momentum mit Bremse, nur große Coins“. Die drei Märkte bewegen sich meistens unabhängig.",
+                  three_markets()),
+        PoolAgent("pool", "Kopier-Topf (HLP)", "pool",
+                  "Legt alles in den größten Kopier-Topf der Börse Hyperliquid und lässt es dort. Ein Programm handelt für alle "
+                  "Einzahler zusammen."),
         HoldAgent("hold_btc", "Nur Bitcoin halten", "majors", "Vergleich: 100 % Bitcoin, nie verkaufen.",
                   only={"BTC"}),
         HoldAgent("hold_majors", "Große Coins halten", "majors",
@@ -661,4 +704,6 @@ def league():
         HoldAgent("hold_memes", "Meme-Coins halten", "memes",
                   "Vergleich: alle Meme-Coins gleich verteilt, monatlich ausgeglichen."),
         HoldAgent("hold_gold", "Nur Gold halten", "gold", "Vergleich: 100 % Gold (PAXG), nie verkaufen."),
+        HoldThree("hold_three", "Drei Märkte halten", "team",
+                  "Vergleich: je ein Drittel Bitcoin, Gold und Nasdaq-100, monatlich ausgeglichen."),
     ]

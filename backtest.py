@@ -67,7 +67,7 @@ def one(job):
         sens[label] = metrics.stats(c2)["total"]
     sens["0.25"] = st["total"]
     r["fee_sensitivity"] = sens
-    if agent.timeframe == "1d" and agent.universe not in ("gold", "mix", "carry"):   # Daten erst seit 2019/2020
+    if agent.timeframe == "1d" and agent.universe not in ("gold", "team", "carry", "pool"):   # Daten erst ab 2019 oder spaeter
         _, pf3, c3, e3 = run(key, cfg, long_start)
         r["long"] = metrics.stats(c3, pf3.trades, pf3.fees, e3)
         r["long_curve"] = metrics.daily(c3)

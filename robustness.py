@@ -124,7 +124,7 @@ def round3():
               f"seit 04/2021 {row['long']['total']:+.0%} DD {row['long']['max_dd']:.0%} Sharpe {row['long']['sharpe']:.2f} | "
               + " ".join(f"{y}:{v:+.0%}" for y, v in row["long"]["by_year"].items()), flush=True)
 
-    mix = lambda **kw: agents.MixAgent("m", "m", "", **kw)
+    mix = lambda **kw: agents.TeamAgent("m", "m", "", agents.crypto_gold(**kw))
     run("Krypto-Trend allein", lambda: agents.TrendAgent("t", "t", "majors", ""))
     run("Gold-Trend allein", lambda: agents.TrendAgent("g", "g", "gold", ""))
     run("Mix, halb Gold (Liga)", mix)

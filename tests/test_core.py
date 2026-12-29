@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from bot import agents, data, engine, indicators as ind  # noqa: E402
 
 STEP = {"1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}
-CFG = {"majors": ["BTC", "ETH"], "memes": ["DOGE", "PEPE", "SHIB"], "gold": ["PAXG"]}
+CFG = {"majors": ["BTC", "ETH"], "memes": ["DOGE", "PEPE", "SHIB"], "gold": ["PAXG"], "stocks": ["QQQ"]}
+MIX = lambda: agents.TeamAgent("m", "m", "", agents.crypto_gold())
 
 
 def synthetic(coin_seed, n, step, start=1_600_000_000_000 // 86_400_000 * 86_400_000):
@@ -42,6 +43,7 @@ def synthetic_fng(data, seed=5):
 
 
 def ready(agent, data):
+    agent.coins(CFG)
     if getattr(agent, "needs", None) == "fng":
         agent.set_fng(synthetic_fng(data))
     return agent
@@ -163,24 +165,25 @@ class Round3(unittest.TestCase):
         self.prices = {c: b[-1][4] for c, b in self.data.items()}
 
     def orders(self, agent, coins):
+        agent.coins(CFG)
         agent.prepare({c: engine.Series(self.data[c]) for c in coins})
         return {c: w for c, (w, _, _) in agent.decide(self.t, engine.Portfolio(1000), 1000, self.prices).items()}
 
     def test_mix_is_half_of_each_trend_agent(self):
-        mix = self.orders(agents.MixAgent("m", "m", ""), ["BTC", "ETH", "PAXG"])
+        mix = self.orders(MIX(), ["BTC", "ETH", "PAXG"])
         crypto = self.orders(agents.TrendAgent("t", "t", "majors", ""), ["BTC", "ETH"])
         gold = self.orders(agents.TrendAgent("g", "g", "gold", ""), ["PAXG"])
         self.assertTrue(crypto and gold)
         self.assertEqual({c: round(w * 2, 9) for c, w in mix.items()}, {c: round(w, 9) for c, w in {**crypto, **gold}.items()})
 
     def test_mix_never_exceeds_its_shares(self):
-        a = agents.MixAgent("m", "m", "")
+        a = MIX()
+        a.coins(CFG)
         pf, _, expo = engine.backtest(a, self.data)
         self.assertLessEqual(max(expo), 1.0)
-        self.assertEqual(set(a.s), {"BTC", "ETH", "PAXG"})   # nach dem Entscheiden wieder alle Coins da
 
     def test_mix_works_when_gold_prices_are_missing(self):
-        mix = self.orders(agents.MixAgent("m", "m", ""), ["BTC", "ETH"])
+        mix = self.orders(MIX(), ["BTC", "ETH"])
         crypto = self.orders(agents.TrendAgent("t", "t", "majors", ""), ["BTC", "ETH"])
         self.assertEqual({c: round(w * 2, 9) for c, w in mix.items()}, {c: round(w, 9) for c, w in crypto.items()})
 
@@ -221,6 +224,67 @@ class Carry(unittest.TestCase):
         data.advance_carry(once, rates, often["carry"]["t"])
         self.assertAlmostEqual(often["carry"]["level"], once["carry"]["level"], places=3)
         self.assertNotAlmostEqual(once["carry"]["level"], 100.0, places=2)
+
+
+class Round4(unittest.TestCase):
+    """Drei-Maerkte-Agent, Kopier-Topf und die Kurse des Aktien-Tokens."""
+    DAY = 86_400_000
+
+    def swap(self, name, value):
+        old = getattr(data, name)
+        setattr(data, name, value)
+        self.addCleanup(setattr, data, name, old)
+
+    def test_gold_and_stocks_get_a_third_each_from_day_one(self):
+        a = next(a for a in agents.league() if a.key == "three_markets")
+        bars = {c: synthetic(k, 420, self.DAY) for k, c in enumerate(a.coins(CFG))}
+        a.prepare({c: engine.Series(b) for c, b in bars.items()})
+        t, prices = bars["BTC"][-1][0], {c: b[-1][4] for c, b in bars.items()}
+        first = a.decide(t, engine.Portfolio(1000), 1000, prices)
+        self.assertAlmostEqual(first["PAXG"][0], 0.995 / 3)
+        self.assertAlmostEqual(first["QQQ"][0], 0.995 / 3)
+        self.assertLessEqual(sum(w for w, _, _ in first.values()), 1.0)
+
+    def test_each_part_only_sees_its_own_coins(self):
+        pf = engine.Portfolio(1000)
+        pf.pos = {"BTC": {"qty": 1}, "PAXG": {"qty": 1}}
+        self.assertEqual(set(agents._Share(pf, 0.5, {"PAXG": None}).pos), {"PAXG"})
+
+    def test_pool_counts_profit_once_and_ignores_deposits(self):
+        state, day = {}, self.DAY
+        self.assertEqual(data.advance_pool(state, (0, 1e6, 5e5)), 100.0)
+        self.assertAlmostEqual(data.advance_pool(state, (day, 1.01e6, 5.1e5)), 101.0)      # 1 % Gewinn
+        self.assertAlmostEqual(data.advance_pool(state, (day, 1.01e6, 5.1e5)), 101.0)      # gleicher Punkt noch einmal
+        self.assertAlmostEqual(data.advance_pool(state, (2 * day, 9e6, 5.1e5)), 101.0)     # nur Einzahlungen
+        self.assertAlmostEqual(data.advance_pool(state, (3 * day, 8.1e6, -3.9e5)), 90.9)   # 10 % Verlust
+
+    def test_pool_history_ends_where_the_points_end(self):
+        day = self.DAY
+        pts = [(0, 1e6, 0.0), (day // 4, 1.1e6, 1e5), (12 * day, 1.21e6, 2.1e5), (24 * day, 1.089e6, 8.9e4)]
+        bars = data.pool_history(pts, 24 * day)
+        self.assertEqual(len(bars), 24)
+        self.assertAlmostEqual(bars[-1][4] / bars[0][1], 1.1 * 1.1 * 0.9)
+        self.assertTrue(all(abs(a[4] - b[1]) < 1e-9 for a, b in zip(bars, bars[1:])))       # keine Spruenge zwischen Kerzen
+
+    def test_fund_history_fills_weekends_with_the_last_close(self):
+        day, friday = self.DAY, 1_798_156_800_000                                           # 25.12.2026
+        quote = {"open": [10, 20], "high": [11, 21], "low": [9, 19], "close": [10.5, 20.5], "volume": [5, 5]}
+        self.swap("_get_json", lambda url: {"chart": {"result": [{
+            "timestamp": [(friday + day // 2) // 1000, (friday + 3 * day + day // 2) // 1000], "indicators": {"quote": [quote]}}]}})
+        bars = data.fund_history("QQQ", 0, friday + 5 * day)
+        self.assertEqual([b[0] for b in bars], [friday + k * day for k in range(5)])
+        self.assertEqual([b[4] for b in bars], [10.5, 10.5, 10.5, 20.5, 20.5])
+        self.assertEqual(bars[1][1:5], (10.5,) * 4)
+
+    def test_stock_token_asks_kraken_first_and_falls_back(self):
+        def broken(*a, **k):
+            raise data.DataError("weg")
+        self.swap("binance_bars", lambda c, i, last_n=None: ["binance"])
+        self.swap("kraken_bars", lambda c, i: ["kraken"])
+        self.assertEqual(data.recent_bars("QQQ", "1d")[1], "kraken")
+        self.assertEqual(data.recent_bars("BTC", "1d")[1], "binance")
+        data.kraken_bars = broken
+        self.assertEqual(data.recent_bars("QQQ", "1d")[1], "binance")
 
 
 if __name__ == "__main__":
