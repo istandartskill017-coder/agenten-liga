@@ -211,3 +211,4 @@ zeit_utc,agent,coin,seite,menge,kurs,wert_usdt,gebuehr,grund
 2026-12-29 21:31,trend_4h,BNB,SELL,0.065835694,457.542,30.12,0.0452,Trend 1/4
 2026-12-29 21:31,trend_4h,BTC,SELL,0.00062881389,47907.594,30.12,0.0452,Trend 1/4
 2026-12-29 21:31,dip_buyer,ETH,BUY,0.21581567,1536.8053,331.67,0.4975,"Rücksetzer, RSI(2) 7"
+2026-12-29 22:50,maximum_kraken,MAXIMUM-KRAKEN,BUY,9.9400599,100.1,995.00,1.4925,Monatlich gleich verteilen
