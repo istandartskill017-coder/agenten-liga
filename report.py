@@ -139,6 +139,132 @@ def round3():
     return L
 
 
+def champion(rows):
+    """Die Regel des Quartals-Siegers der Trading-WM, einem Programm gegeben (forschung/divergenz.py)."""
+    span = lambda v: pct(v[0]) if pct(v[0]) == pct(v[-1]) else f"{pct(v[0]).replace(' %', '')} bis {pct(v[-1])}"
+    L = ["### Die Regel des Quartals-Siegers als Bot", "",
+         "David Trullas Vila handelt selbst. [Ein Bericht über seinen Vortrag](https://www.binance.com/en/square/post/382028636347244) beschreibt seine "
+         "Regel so: Macht der Kurs ein neues Hoch, der Schwung-Anzeiger MACD aber keines mehr, dann läuft die Bewegung aus, und der Kurs holt oft zwei "
+         "Drittel davon zurück. Bei neuen Tiefs umgekehrt. Nachgebaut mit je vier Einstellungen, ohne Hebel:", "",
+         "| Markt | Kerzen | Trades pro Jahr | Treffer | Kosten 0,01 % je Order | Kosten 0,05 % je Order |", "|---|---|---:|---:|---:|---:|"]
+    for market, minutes in dict.fromkeys((r["market"], r["minutes"]) for r in rows):
+        g = [r for r in rows if (r["market"], r["minutes"]) == (market, minutes)]
+        ends = {c: sorted(r[c]["total"] for r in g) for c in ("0.0001", "0.0005")}
+        L.append(f"| {market} ({num(g[0]['years'], 1)} Jahre) | {minutes if minutes < 60 else minutes // 60} {'Minuten' if minutes < 60 else 'Stunden' if minutes > 60 else 'Stunde'} | "
+                 f"{sum(r['trades'] / r['years'] for r in g) / len(g):.0f} | {share(sum(r['hits'] for r in g) / len(g))} | {span(ends['0.0001'])} | {span(ends['0.0005'])} |")
+    lost = {c: sum(r[c]["total"] < 0 for r in rows) for c in ("0.0000", "0.0001")}
+    return L + ["",
+                f"- **{lost['0.0001']} von {len(rows)} Einstellungen verlieren,** obwohl 0,01 % sehr billig ist. Auch ganz ohne Kosten wären {lost['0.0000']} im Minus.",
+                "- **Die Regel allein ist also nicht das Geheimnis.** Er sucht sich selbst aus, welche Trades er nimmt. Das kann ich nicht nachbauen, und von "
+                "außen sieht man nicht, wie viel davon Können ist und wie viel Risiko.", ""]
+
+
+def round4():
+    """Runde 4: Was ist das Maximum? (Zahlen aus forschung/maximum.py und forschung/divergenz.py)"""
+    m, div = cached("max", "ergebnis.json"), cached("max", "divergenz.json")
+    if not (m and div):
+        return []
+    T, P = m["traders"], m["pools"]
+    y5, y6, both = T["years"]["2025"], T["years"]["2026"], T["both"]
+    wm = "https://www.worldcupchampionships.com/world-cup-trading-championship-standings"
+    L = ["", "## Runde 4: Was ist das Maximum? (29.12.2026)", "",
+         "Die Frage war: Was ist beim Traden oder Kopieren höchstens möglich, egal womit und egal was es kostet? **Kurz: Über Jahrzehnte sind rund "
+         "39 % im Jahr das beste belegte Ergebnis, also etwa 0,13 % pro Börsentag.** Es gibt Leute, die in kurzer Zeit und mit kleinen Konten viel "
+         f"mehr geschafft haben. 1 % am Tag, zwei Jahre lang, schaffte in einer Stichprobe {'eines' if T['any']['daily2'] == 1 else T['any']['daily2']} von "
+         f"{T['any']['n2']} echten Konten.", "",
+         "### Die besten belegten Ergebnisse", "",
+         "| Zeitraum | Wer | Ergebnis | Was man dazu wissen muss |", "|---|---|---:|---|",
+         "| Jahrzehnte | [Medallion-Fonds](https://en.wikipedia.org/wiki/Renaissance_Technologies) | 39 % im Jahr (vor Gebühren 66 %) | "
+         "seit 1993 für Fremde geschlossen |",
+         "| 13 Jahre, kopierbar | [Jeppe Kirk Bonde auf eToro](https://www.etoro.com/people/jeppekirkbonde/stats) | 24,5 % im Jahr | "
+         "seit 2018 nur 15,5 %, der Nasdaq-100 brachte in dieser Zeit 17,6 % |",
+         "| ein Jahr, Rekord | [Larry Williams, Trading-WM 1987](https://www.worldcupchampionships.com/) | +11.376 % | "
+         "[zwischendurch von 2 Mio. auf 700.000 $ gefallen](https://ungeracademy.com/blog/larry-williams-10000-to-1-million-trading) |",
+         f"| ein Jahr, 2026 | [Patrick Pomer, Trading-WM]({wm}) | +463 % | Platz 1, Stand 28.12.2026 |",
+         f"| ein Quartal | [David Trullas Vila, Trading-WM]({wm}) | +2.223 % | sieben Quartale in Folge mindestens +291 %, im Jahresbewerb 2026 "
+         "„nur“ +433 % |", "",
+         "Eine bessere belegte Serie über Jahrzehnte als die vom Medallion-Fonds habe ich nicht gefunden. Die riesigen Zahlen der Trading-WM sind echt, "
+         "aber anders zu lesen:", "",
+         "- **Es zählt nur das beste Konto.** Laut [Vertrag für 2027]"
+         "(https://robbinstrading.com/wp-content/uploads/2026/12/2027_WCC_Futures_Entry_Agreement.pdf) darf man mehrere eröffnen. Die Ergebnisse der "
+         "anderen Teilnehmer [veröffentlicht der Veranstalter nicht](https://kagels-trading.com/blog/world-cup-trading-championship/).",
+         "- **Die Quartale kann man nicht hintereinander rechnen.** Sonst wären bei Trullas Vila aus 2.500 $ in sieben Quartalen rund 17 Milliarden $ "
+         "geworden. In Wirklichkeit beginnt jedes Quartal neu, oft mit einem kleinen Konto ([ab 2.500 $](https://www.worldcupchampionships.com/events)).", "",
+         "### Wer schafft 1 % am Tag?", "",
+         f"1 % an jedem Börsentag sind auch ohne Zinseszins +250 % im Jahr. Zufalls-Stichprobe von {money(T['sample'])} echten Konten der Börse "
+         "Hyperliquid, Gewinn im Verhältnis zum eingezahlten Geld:", "",
+         "| | 2025 | 2026 | beide Jahre |", "|---|---:|---:|---:|",
+         f"| Konten mit genug Daten | {y5['n']} | {y6['n']} | {both['n']} |",
+         f"| **1 % am Tag oder mehr** | **{y5['daily']}** | **{y6['daily']}** | **{both['daily']}** |",
+         f"| mehr als 39 % im Jahr | {y5['medallion']} | {y6['medallion']} | {both['medallion']} |",
+         f"| im Plus | {y5['n'] - y5['lost']} | {y6['n'] - y6['lost']} | {both['plus']} |",
+         f"| mehr als halbiert | {y5['halved']} | {y6['halved']} | - |",
+         f"| mittleres Ergebnis | {pct(y5['median'])} | {pct(y6['median'])} | - |", "",
+         f"Strenger geprüft, mit jedem möglichen Startmonat seit 2023 und ohne die Gratis-Coins, die die Börse 2024 verschenkt hat: "
+         f"{T['any']['daily']} von {money(T['any']['n'])} Konten hatten irgendwann zwölf solche Monate. **Zwei solche Jahre hintereinander schaffte "
+         f"{'genau ein Konto' if T['any']['daily2'] == 1 else str(T['any']['daily2']) + ' Konten'} von {T['any']['n2']}.**", ""]
+    L += champion(div)
+    three, ndx = m["three"], m["nasdaq"]
+    top = three["best"][1]
+    L += ["### Hebel: Ab wann mehr Risiko weniger Geld bringt", "",
+          "Mit Hebel handelt man mit geliehenem Geld. Links der Drei-Märkte-Agent (siehe unten) seit 2022, rechts der Nasdaq-100 seit 1986, beide mit "
+          "Zinsen auf das geliehene Geld:", "",
+          "| Hebel | Drei Märkte pro Jahr | größter Rückgang | aus 1.000 werden | Nasdaq pro Jahr | größter Rückgang |", "|---|---:|---:|---:|---:|---:|"]
+    for (size, _, r), (_, n, _) in zip(three["rows"], ndx["rows"]):
+        L.append(f"| {num(size, 1) if size % 1 else size}-fach | {pct(r['year'])} | {pct(r['low'], 1 if r['low'] < -0.99 else 0)} | {money(r['end'])} | "
+                 + ("alles weg | alles weg |" if n["year"] <= -1 else f"{pct(n['year'], 1)} | {'fast alles weg' if n['low'] < -0.995 else pct(n['low'])} |"))
+    L += ["",
+          f"- **Beim Drei-Märkte-Agenten lag das Maximum bei {num(top['size'], 0)}-fachem Hebel: {pct(top['year'])} im Jahr, aber zwischendurch waren "
+          f"{share(-top['low'])} weg.** Welcher Hebel der beste war, weiß man erst hinterher. Wer mehr nimmt, bekommt weniger.",
+          "- Mit 10-fachem Hebel blieb fast nichts übrig, obwohl derselbe Bot ohne Hebel gut verdient hat.", "",
+          "### Die Trend-Regel hilft bei Gold und Nasdaq nicht", "",
+          "| Seit Juni 2001 | nur halten, pro Jahr | größter Rückgang | mit Trend-Regel, pro Jahr | größter Rückgang |", "|---|---:|---:|---:|---:|"]
+    for r in m["rule"]:
+        h, u = r["hold"], r["rule"]
+        L.append(f"| {r['label']} | {pct(h['year'], 1)} | {pct(h['low'])} | {pct(u['year'], 1)} | {pct(u['low'])} |")
+    L += ["",
+          "Deshalb hält der neue Agent Gold und Nasdaq einfach. Für den Gold-Trend-Agenten und die Gold-Hälfte vom Mix-Agenten heißt das: "
+          "Über 25 Jahre hätte ihre Regel geschadet. Sie bleiben in der Liga, damit man es live sieht.", "",
+          "### Kopier-Töpfe: das Geld einem Profi geben", "",
+          f"Auf Hyperliquid kann man in fremde Töpfe einzahlen. Ausgewertet sind {money(P['loaded'])} von 3.233 Töpfen, in denen mehr als 1.000 $ bewegt "
+          "wurden (die 40 größten, der Rest zufällig gezogen, auch geschlossene). Der Test: immer "
+          "die besten 10 % nehmen, eine Zeit lang drinbleiben, dann neu auswählen (ab Juli 2024, mindestens 10.000 $ im Topf).", "",
+          "| Auswahl | drinbleiben | mittleres Ergebnis | im Plus | mehr als halbiert | aus 1.000 $ werden |", "|---|---:|---:|---:|---:|---:|"]
+    for r in P["pick"]:
+        L.append(f"| Beste der letzten {r['look']} Tage | {r['hold']} Tage | {pct(r['median'])} | {share(r['plus'])} | {share(r['halved'])} | {money(r['end'])} $ |")
+    hlp, steady = P["big"][0], len(P["always"])
+    L += ["",
+          "- **Die besten Töpfe von gestern sind nicht die besten von morgen.** Oft haben sie einfach das meiste Risiko genommen.",
+          f"- **Die Ausnahme ist HLP,** der Topf der Börse selbst ({hlp['tvl'] / 1e6:.0f} Mio. $): "
+          + ", ".join(f"{y} {pct(x)}" for y, x in sorted(hlp["by_year"].items())) + f". Von {P['old']} Töpfen, die Anfang 2024 schon mindestens "
+          f"10.000 $ hatten, {'war nur er' if steady == 1 else f'waren nur {steady}'} seither jedes Jahr im Plus.",
+          "- **Er wird aber schwächer,** und sicher ist er nicht. Im März 2025 stand er durch einen Trick anderer Händler kurz mit "
+          "[rund 13 Mio. $ im Minus](https://hotfix.coindesk.com/markets/2025/03/26/hyperliquid-delists-jellyjelly-after-vault-squeezed-in-usd13m-tussle), "
+          "im November 2025 kostete ihn so ein Trick [fast 5 Mio. $](https://cointelegraph.com/news/hyperliquid-hlp-popcat-attack-3m-wipeout). "
+          "Hyperliquid hat [keine EU-Zulassung](https://cryptoticker.io/en/hyperliquid-germany-mica-licence/), es hilft also niemand, wenn etwas schiefgeht. "
+          "Das Geld ist nach jeder Einzahlung [4 Tage gesperrt](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/protocol-vaults).", "",
+          "### Neu in der Liga (Spielgeld)", "",
+          "- **Drei-Märkte-Agent:** ein Drittel große Coins mit der Regel „Momentum mit Bremse“, ein Drittel Gold, ein Drittel Nasdaq-100. Er hat im "
+          "Rückblick das beste Verhältnis von Ertrag zu Risiko von allen Agenten, die auf steigende Kurse setzen: seit 2022 "
+          f"{pct(three['rows'][0][2]['year'])} im Jahr, größter Rückgang {pct(three['rows'][0][2]['low'])}.",
+          "- **Kopier-Topf (HLP):** rechnet mit, was eine Einzahlung in diesen Topf bringt. In den Tabellen oben ist seine Kurve zu glatt (deshalb die "
+          "hohe Sharpe-Zahl), weil es für die Vergangenheit nur etwa alle 12 Tage einen Messpunkt gibt.",
+          "- **Drei Märkte halten:** zum Vergleich je ein Drittel Bitcoin, Gold und Nasdaq ohne Regel.", "",
+          "Ist der Drei-Märkte-Agent nur Glück? Dieselbe Rechnung mit anderen Einstellungen, ganz unten zum Vergleich einfaches Halten:", "",
+          "| Variante | seit April 2021 pro Jahr | größter Rückgang | seit 2022 pro Jahr | größter Rückgang | letzte 12 Monate |", "|---|---:|---:|---:|---:|---:|"]
+    for r in m["variants"]:
+        a, b = r["long"], r["short"]
+        L.append(f"| {r['label']} | {pct(a['year'])} | {pct(a['low'])} | {pct(b['year'])} | {pct(b['low'])} | {pct(r['last']['end'] / 1000 - 1)} |")
+    simple = next(r for r in m["variants"] if r["label"].startswith("nur Gold und Nasdaq"))["short"]
+    L += ["",
+          "- Alle Varianten mit Regel für Krypto waren im Plus, es hängt also nicht an einer einzelnen Zahl. Mit 200 Tagen wäre es besser gelaufen. "
+          "Der Agent bleibt trotzdem bei 100, weil eine Auswahl nach dem Test die Vergangenheit schönrechnet.",
+          f"- **Der Vorsprung ist klein:** Nur Gold und Nasdaq halten brachte seit 2022 auch {pct(simple['year'])} im Jahr, ganz ohne Bot.",
+          "- **Vorsicht:** Dass Gold und Nasdaq nur gehalten werden, habe ich nach dem Test entschieden, und die Coin-Liste ist von heute. Beides macht "
+          "die Vergangenheit schöner. In den letzten 12 Monaten war der Agent leicht im Minus. Es zählt, wie er sich ab jetzt schlägt."]
+    return L
+
+
 def main():
     R = json.load(open(os.path.join(ROOT, ".cache", "results.json")))
     A = R["agents"]
@@ -255,6 +381,7 @@ def main():
               "- „Nur große Coins“ wurde erst nach dem Test als eigener Agent in die Liga aufgenommen. Bei ihm "
               "zählt deshalb vor allem, wie er sich ab jetzt live schlägt."]
     L += round3()
+    L += round4()
     L += ["", "## Grenzen dieses Tests", "",
           "- **Überlebende:** Getestet wurden nur Coins, die es heute noch auf Binance gibt. Tausende Meme-Coins, "
           "die auf null gefallen und verschwunden sind, fehlen. Meme-Ergebnisse sind dadurch eher zu gut.",

@@ -1,9 +1,10 @@
-"""Runde 4: Was ist das Maximum? Vier Rechnungen mit echten Daten, Ergebnis in .cache/max/ergebnis.json fuer report.py.
+"""Runde 4: Was ist das Maximum? Rechnungen mit echten Daten, Ergebnis in .cache/max/ergebnis.json fuer report.py.
 
-1. regel     Gold und Nasdaq seit 2001: Hilft die Trend-Regel oder ist Halten besser?
-2. hebel     Wie viel Hebel vertraegt der beste Agent, und wie viel der Nasdaq seit 1986?
-3. haendler  Wer schafft 1 % am Tag ein Jahr lang? (Zufalls-Stichprobe aus forschung/kopiertest.py)
-4. toepfe    Kopier-Toepfe: die groessten Jahr fuer Jahr, und was passiert, wenn man die besten nimmt?
+rule      Gold und Nasdaq seit 2001: Hilft die Trend-Regel oder ist Halten besser?
+variants  Der Drei-Maerkte-Agent mit anderen Einstellungen und im Vergleich zum einfachen Halten
+three     Wie viel Hebel vertraegt der Drei-Maerkte-Agent?   nasdaq: und der Nasdaq-100 seit 1986?
+traders   Wer schafft 1 % am Tag ein Jahr lang? (Zufalls-Stichprobe aus forschung/kopiertest.py)
+pools     Kopier-Toepfe: die groessten Jahr fuer Jahr, und was passiert, wenn man die besten nimmt?
 
 Aufruf im Hauptordner:  python -m forschung.maximum laden   (rund 1 Stunde, darf unterbrochen werden)
                         python -m forschung.maximum
@@ -117,9 +118,30 @@ def best_lever(t, v, invested, borrow, start):
     return max((dict(lever(t, v, invested, s / 4, borrow, start), size=s / 4) for s in range(2, 61)), key=lambda r: r["year"])
 
 
+def league_bars():
+    return {c: data.load_cache(CACHE, "1d", c) for c in CFG["majors"] + CFG["gold"] + CFG["stocks"]}
+
+
+def variants():
+    """Der Drei-Maerkte-Agent mit anderen Einstellungen: Ist nur genau eine gut, war es Glueck."""
+    hold, trend = lambda u: agents.HoldAgent("", "", u, ""), lambda u: agents.TrendAgent("", "", u, "")
+    brake = lambda **kw: agents.SafeMomentumAgent("", "", "majors", "", **kw)
+    mix = lambda crypto, share=1 / 3, gold=None, stocks=None: [(share, crypto), ((1 - share) / 2, gold or hold("gold")), ((1 - share) / 2, stocks or hold("stocks"))]
+    rows = [("**je ein Drittel, Bremse 100 Tage (Liga)**", agents.three_markets()), ("Bremse 50 Tage", mix(brake(filter_n=50))), ("Bremse 200 Tage", mix(brake(filter_n=200))),
+            ("Krypto mit Trend-Regel statt Momentum", mix(trend("majors"))), ("Krypto ohne Regel", mix(hold("majors"))), ("mehr Krypto (50 %)", mix(brake(), 0.5)),
+            ("weniger Krypto (20 %)", mix(brake(), 0.2)), ("Gold auch mit Trend-Regel", mix(brake(), gold=trend("gold"))), ("Nasdaq auch mit Trend-Regel", mix(brake(), stocks=trend("stocks"))),
+            ("nur Gold und Nasdaq halten", [(0.5, hold("gold")), (0.5, hold("stocks"))]), ("nur Nasdaq halten", [(1, hold("stocks"))]), ("nur Gold halten", [(1, hold("gold"))]),
+            ("nur große Coins halten", [(1, hold("majors"))])]
+    bars, out = league_bars(), []
+    for label, parts in rows:
+        t, v, _ = play(agents.TeamAgent("", "", "", parts), bars, "2021-04-01")
+        out.append({"label": label, "long": summary(t, v, "2021-04-01"), "short": summary(t, v, "2022-01-01"), "last": summary(t, v, "2025-12-28")})
+    return out
+
+
 def three_levers():
     """Der beste Agent der Liga mit immer mehr Hebel."""
-    bars = {c: data.load_cache(CACHE, "1d", c) for c in CFG["majors"] + CFG["gold"] + CFG["stocks"]}
+    bars = league_bars()
     t, v, e = play(agents.TeamAgent("", "", "", agents.three_markets()), bars, "2021-04-01")
     paid = {}
     for at, r in json.load(open(os.path.join(CACHE, "funding", "BTC.json")))["funding"]:
@@ -161,6 +183,14 @@ def profit(acc, a, b):
     return (won[j] - won[i]) / most if most >= 1000 else None
 
 
+def without_gift(acc):
+    """Am 29.11.2024 hat die Boerse Gratis-Coins verteilt. Dieser Sprung zaehlt hier als Einzahlung, nicht als Gewinn."""
+    t, held, won = acc
+    j = bisect.bisect_left(t, ms("2024-11-29"))
+    gift = won[j] - won[j - 1] if 0 < j < len(t) else 0
+    return (t, held, won[:j] + [w - gift for w in won[j:]]) if gift > 0 else acc
+
+
 def traders():
     """1 % je Boersentag sind ohne Zinseszins +250 % im Jahr."""
     accs = [points(json.loads(x)) for x in open(os.path.join(CACHE, "copy", "hist.jsonl"), encoding="utf-8")]
@@ -173,6 +203,15 @@ def traders():
                            "medallion": sum(x > 0.39 for x in r), "halved": sum(x < -0.5 for x in r)}
     both = [(a, b) for a, b in zip(*years) if a is not None and b is not None]
     out["both"] = {"n": len(both), "daily": sum(min(p) >= 2.5 for p in both), "medallion": sum(min(p) > 0.39 for p in both), "plus": sum(min(p) > 0 for p in both)}
+    # strenger: nicht nur Kalenderjahre, sondern jeder Startmonat seit Anfang 2023, je Konto zaehlt der beste
+    end, step = ms("2026-12-27"), 360 * DAY
+    starts, best, best2 = [end - k * 30 * DAY for k in range(12, 48)], [], []
+    for a in map(without_gift, accs):
+        y = {s: r for s in starts if (r := profit(a, s, s + step)) is not None}
+        pairs = [min(r, y[s + step]) for s, r in y.items() if s + step in y]
+        best += [max(y.values())] if y else []
+        best2 += [max(pairs)] if pairs else []
+    out["any"] = {"n": len(best), "daily": sum(x >= 2.5 for x in best), "n2": len(best2), "daily2": sum(x >= 2.5 for x in best2)}
     return out
 
 
@@ -224,7 +263,7 @@ def pools():
     return out
 
 
-PARTS = {"rule": rule_or_hold, "three": three_levers, "nasdaq": nasdaq_levers, "traders": traders, "pools": pools}
+PARTS = {"rule": rule_or_hold, "variants": variants, "three": three_levers, "nasdaq": nasdaq_levers, "traders": traders, "pools": pools}
 
 
 def part(name):
@@ -232,12 +271,14 @@ def part(name):
 
 
 def main():
-    with Pool(5) as pool:
+    with Pool(6) as pool:
         out = dict(pool.map(part, PARTS, chunksize=1))
     json.dump(out, open(os.path.join(DIR, "ergebnis.json"), "w", encoding="utf-8"), ensure_ascii=False)
     show = lambda s: f"{s['year']:+.1%}/Jahr, tief {s['low']:.0%}, 1.000 -> {s['end']:,.0f}"
     for r in out["rule"]:
         print(f"{r['label']}: halten {show(r['hold'])} | Regel {show(r['rule'])}")
+    for r in out["variants"]:
+        print(f"  {r['label'][:44]:44s} ab 04/2021 {show(r['long'])} | ab 2022 {show(r['short'])} | 12 Monate {r['last']['end'] / 1000 - 1:+.1%}")
     for name in ("three", "nasdaq"):
         print(name, out[name]["starts"], "bester Hebel:", [(r["size"], show(r)) for r in out[name].get("best", [])])
         for size, *rows in out[name]["rows"]:

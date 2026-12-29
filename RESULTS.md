@@ -260,6 +260,127 @@ Auf der Börse Hyperliquid kann jeder jedes Konto sehen. Deshalb lässt sich ehr
 - **Die gleichmäßigsten Händler schneiden am besten ab, lassen sich aber schlecht kopieren.** Sie setzen im mittleren Fall das 18-Fache ihres Kontos pro Monat um, jeder Vierte mehr als das 189-Fache. Schon Kosten von 0,05 % je Umsatz würden im Schnitt 9 % im Monat auffressen.
 - **Copy-Pools auf derselben Börse:** Von 7.821 Pools mit Ergebnis sind nur 26 % insgesamt im Plus. Von den Händlern mit mindestens 1 Mio. $ Umsatz sind es 39 %.
 
+## Runde 4: Was ist das Maximum? (29.12.2026)
+
+Die Frage war: Was ist beim Traden oder Kopieren höchstens möglich, egal womit und egal was es kostet? **Kurz: Über Jahrzehnte sind rund 39 % im Jahr das beste belegte Ergebnis, also etwa 0,13 % pro Börsentag.** Es gibt Leute, die in kurzer Zeit und mit kleinen Konten viel mehr geschafft haben. 1 % am Tag, zwei Jahre lang, schaffte in einer Stichprobe eines von 415 echten Konten.
+
+### Die besten belegten Ergebnisse
+
+| Zeitraum | Wer | Ergebnis | Was man dazu wissen muss |
+|---|---|---:|---|
+| Jahrzehnte | [Medallion-Fonds](https://en.wikipedia.org/wiki/Renaissance_Technologies) | 39 % im Jahr (vor Gebühren 66 %) | seit 1993 für Fremde geschlossen |
+| 13 Jahre, kopierbar | [Jeppe Kirk Bonde auf eToro](https://www.etoro.com/people/jeppekirkbonde/stats) | 24,5 % im Jahr | seit 2018 nur 15,5 %, der Nasdaq-100 brachte in dieser Zeit 17,6 % |
+| ein Jahr, Rekord | [Larry Williams, Trading-WM 1987](https://www.worldcupchampionships.com/) | +11.376 % | [zwischendurch von 2 Mio. auf 700.000 $ gefallen](https://ungeracademy.com/blog/larry-williams-10000-to-1-million-trading) |
+| ein Jahr, 2026 | [Patrick Pomer, Trading-WM](https://www.worldcupchampionships.com/world-cup-trading-championship-standings) | +463 % | Platz 1, Stand 28.12.2026 |
+| ein Quartal | [David Trullas Vila, Trading-WM](https://www.worldcupchampionships.com/world-cup-trading-championship-standings) | +2.223 % | sieben Quartale in Folge mindestens +291 %, im Jahresbewerb 2026 „nur“ +433 % |
+
+Eine bessere belegte Serie über Jahrzehnte als die vom Medallion-Fonds habe ich nicht gefunden. Die riesigen Zahlen der Trading-WM sind echt, aber anders zu lesen:
+
+- **Es zählt nur das beste Konto.** Laut [Vertrag für 2027](https://robbinstrading.com/wp-content/uploads/2026/12/2027_WCC_Futures_Entry_Agreement.pdf) darf man mehrere eröffnen. Die Ergebnisse der anderen Teilnehmer [veröffentlicht der Veranstalter nicht](https://kagels-trading.com/blog/world-cup-trading-championship/).
+- **Die Quartale kann man nicht hintereinander rechnen.** Sonst wären bei Trullas Vila aus 2.500 $ in sieben Quartalen rund 17 Milliarden $ geworden. In Wirklichkeit beginnt jedes Quartal neu, oft mit einem kleinen Konto ([ab 2.500 $](https://www.worldcupchampionships.com/events)).
+
+### Wer schafft 1 % am Tag?
+
+1 % an jedem Börsentag sind auch ohne Zinseszins +250 % im Jahr. Zufalls-Stichprobe von 1.600 echten Konten der Börse Hyperliquid, Gewinn im Verhältnis zum eingezahlten Geld:
+
+| | 2025 | 2026 | beide Jahre |
+|---|---:|---:|---:|
+| Konten mit genug Daten | 483 | 743 | 337 |
+| **1 % am Tag oder mehr** | **2** | **11** | **0** |
+| mehr als 39 % im Jahr | 75 | 170 | 18 |
+| im Plus | 165 | 314 | 72 |
+| mehr als halbiert | 179 | 245 | - |
+| mittleres Ergebnis | -25 % | -9 % | - |
+
+Strenger geprüft, mit jedem möglichen Startmonat seit 2023 und ohne die Gratis-Coins, die die Börse 2024 verschenkt hat: 87 von 1.104 Konten hatten irgendwann zwölf solche Monate. **Zwei solche Jahre hintereinander schaffte genau ein Konto von 415.**
+
+### Die Regel des Quartals-Siegers als Bot
+
+David Trullas Vila handelt selbst. [Ein Bericht über seinen Vortrag](https://www.binance.com/en/square/post/382028636347244) beschreibt seine Regel so: Macht der Kurs ein neues Hoch, der Schwung-Anzeiger MACD aber keines mehr, dann läuft die Bewegung aus, und der Kurs holt oft zwei Drittel davon zurück. Bei neuen Tiefs umgekehrt. Nachgebaut mit je vier Einstellungen, ohne Hebel:
+
+| Markt | Kerzen | Trades pro Jahr | Treffer | Kosten 0,01 % je Order | Kosten 0,05 % je Order |
+|---|---|---:|---:|---:|---:|
+| Gold (6,3 Jahre) | 15 Minuten | 397 | 24 % | -75 bis -47 % | -96 bis -94 % |
+| Gold (6,3 Jahre) | 1 Stunde | 107 | 22 % | -41 bis -17 % | -65 bis -52 % |
+| Gold (6,3 Jahre) | 4 Stunden | 30 | 17 % | -33 bis -14 % | -43 bis -26 % |
+| Bitcoin (6,3 Jahre) | 15 Minuten | 297 | 24 % | -48 bis -18 % | -88 bis -81 % |
+| Bitcoin (6,3 Jahre) | 1 Stunde | 93 | 25 % | -40 bis -3 % | -62 bis -40 % |
+| Bitcoin (6,3 Jahre) | 4 Stunden | 29 | 17 % | -63 bis -48 % | -68 bis -55 % |
+| Nasdaq-Future (2,4 Jahre) | 1 Stunde | 125 | 12 % | -33 bis -21 % | -47 bis -38 % |
+| Nasdaq-Future (2,4 Jahre) | 4 Stunden | 27 | 13 % | -21 bis -15 % | -25 bis -19 % |
+
+- **32 von 32 Einstellungen verlieren,** obwohl 0,01 % sehr billig ist. Auch ganz ohne Kosten wären 29 im Minus.
+- **Die Regel allein ist also nicht das Geheimnis.** Er sucht sich selbst aus, welche Trades er nimmt. Das kann ich nicht nachbauen, und von außen sieht man nicht, wie viel davon Können ist und wie viel Risiko.
+
+### Hebel: Ab wann mehr Risiko weniger Geld bringt
+
+Mit Hebel handelt man mit geliehenem Geld. Links der Drei-Märkte-Agent (siehe unten) seit 2022, rechts der Nasdaq-100 seit 1986, beide mit Zinsen auf das geliehene Geld:
+
+| Hebel | Drei Märkte pro Jahr | größter Rückgang | aus 1.000 werden | Nasdaq pro Jahr | größter Rückgang |
+|---|---:|---:|---:|---:|---:|
+| 1-fach | +17 % | -25 % | 2.220 | +14,0 % | -83 % |
+| 1,5-fach | +23 % | -36 % | 2.799 | +15,4 % | -95 % |
+| 2-fach | +26 % | -46 % | 3.122 | +16,0 % | -99 % |
+| 3-fach | +28 % | -63 % | 3.381 | +11,2 % | fast alles weg |
+| 4-fach | +25 % | -76 % | 3.051 | -0,8 % | fast alles weg |
+| 6-fach | +7 % | -91 % | 1.420 | -38,3 % | fast alles weg |
+| 10-fach | -51 % | -99,4 % | 28 | alles weg | alles weg |
+
+- **Beim Drei-Märkte-Agenten lag das Maximum bei 3-fachem Hebel: +28 % im Jahr, aber zwischendurch waren 63 % weg.** Welcher Hebel der beste war, weiß man erst hinterher. Wer mehr nimmt, bekommt weniger.
+- Mit 10-fachem Hebel blieb fast nichts übrig, obwohl derselbe Bot ohne Hebel gut verdient hat.
+
+### Die Trend-Regel hilft bei Gold und Nasdaq nicht
+
+| Seit Juni 2001 | nur halten, pro Jahr | größter Rückgang | mit Trend-Regel, pro Jahr | größter Rückgang |
+|---|---:|---:|---:|---:|
+| Gold | +10,7 % | -44 % | +0,1 % | -61 % |
+| Nasdaq-100 | +11,1 % | -59 % | +1,6 % | -36 % |
+| beide, halb und halb | +11,8 % | -33 % | +1,3 % | -29 % |
+
+Deshalb hält der neue Agent Gold und Nasdaq einfach. Für den Gold-Trend-Agenten und die Gold-Hälfte vom Mix-Agenten heißt das: Über 25 Jahre hätte ihre Regel geschadet. Sie bleiben in der Liga, damit man es live sieht.
+
+### Kopier-Töpfe: das Geld einem Profi geben
+
+Auf Hyperliquid kann man in fremde Töpfe einzahlen. Ausgewertet sind 2.625 von 3.233 Töpfen, in denen mehr als 1.000 $ bewegt wurden (die 40 größten, der Rest zufällig gezogen, auch geschlossene). Der Test: immer die besten 10 % nehmen, eine Zeit lang drinbleiben, dann neu auswählen (ab Juli 2024, mindestens 10.000 $ im Topf).
+
+| Auswahl | drinbleiben | mittleres Ergebnis | im Plus | mehr als halbiert | aus 1.000 $ werden |
+|---|---:|---:|---:|---:|---:|
+| Beste der letzten 90 Tage | 90 Tage | -15 % | 40 % | 38 % | 141 $ |
+| Beste der letzten 180 Tage | 90 Tage | -15 % | 36 % | 34 % | 88 $ |
+| Beste der letzten 365 Tage | 180 Tage | -51 % | 25 % | 50 % | 151 $ |
+
+- **Die besten Töpfe von gestern sind nicht die besten von morgen.** Oft haben sie einfach das meiste Risiko genommen.
+- **Die Ausnahme ist HLP,** der Topf der Börse selbst (140 Mio. $): 2023 +79 %, 2024 +62 %, 2025 +17 %, 2026 +10 %. Von 37 Töpfen, die Anfang 2024 schon mindestens 10.000 $ hatten, war nur er seither jedes Jahr im Plus.
+- **Er wird aber schwächer,** und sicher ist er nicht. Im März 2025 stand er durch einen Trick anderer Händler kurz mit [rund 13 Mio. $ im Minus](https://hotfix.coindesk.com/markets/2025/03/26/hyperliquid-delists-jellyjelly-after-vault-squeezed-in-usd13m-tussle), im November 2025 kostete ihn so ein Trick [fast 5 Mio. $](https://cointelegraph.com/news/hyperliquid-hlp-popcat-attack-3m-wipeout). Hyperliquid hat [keine EU-Zulassung](https://cryptoticker.io/en/hyperliquid-germany-mica-licence/), es hilft also niemand, wenn etwas schiefgeht. Das Geld ist nach jeder Einzahlung [4 Tage gesperrt](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/protocol-vaults).
+
+### Neu in der Liga (Spielgeld)
+
+- **Drei-Märkte-Agent:** ein Drittel große Coins mit der Regel „Momentum mit Bremse“, ein Drittel Gold, ein Drittel Nasdaq-100. Er hat im Rückblick das beste Verhältnis von Ertrag zu Risiko von allen Agenten, die auf steigende Kurse setzen: seit 2022 +17 % im Jahr, größter Rückgang -25 %.
+- **Kopier-Topf (HLP):** rechnet mit, was eine Einzahlung in diesen Topf bringt. In den Tabellen oben ist seine Kurve zu glatt (deshalb die hohe Sharpe-Zahl), weil es für die Vergangenheit nur etwa alle 12 Tage einen Messpunkt gibt.
+- **Drei Märkte halten:** zum Vergleich je ein Drittel Bitcoin, Gold und Nasdaq ohne Regel.
+
+Ist der Drei-Märkte-Agent nur Glück? Dieselbe Rechnung mit anderen Einstellungen, ganz unten zum Vergleich einfaches Halten:
+
+| Variante | seit April 2021 pro Jahr | größter Rückgang | seit 2022 pro Jahr | größter Rückgang | letzte 12 Monate |
+|---|---:|---:|---:|---:|---:|
+| **je ein Drittel, Bremse 100 Tage (Liga)** | +29 % | -28 % | +17 % | -25 % | -4 % |
+| Bremse 50 Tage | +26 % | -33 % | +15 % | -30 % | -11 % |
+| Bremse 200 Tage | +27 % | -20 % | +21 % | -17 % | -3 % |
+| Krypto mit Trend-Regel statt Momentum | +17 % | -27 % | +13 % | -23 % | -4 % |
+| Krypto ohne Regel | +18 % | -46 % | +10 % | -42 % | -21 % |
+| mehr Krypto (50 %) | +36 % | -33 % | +19 % | -29 % | -4 % |
+| weniger Krypto (20 %) | +23 % | -27 % | +16 % | -24 % | -5 % |
+| Gold auch mit Trend-Regel | +26 % | -29 % | +16 % | -25 % | +1 % |
+| Nasdaq auch mit Trend-Regel | +25 % | -28 % | +14 % | -24 % | -9 % |
+| nur Gold und Nasdaq halten | +14 % | -24 % | +14 % | -23 % | -6 % |
+| nur Nasdaq halten | +14 % | -36 % | +11 % | -35 % | +9 % |
+| nur Gold halten | +13 % | -36 % | +14 % | -36 % | -21 % |
+| nur große Coins halten | +5 % | -81 % | -11 % | -75 % | -49 % |
+
+- Alle Varianten mit Regel für Krypto waren im Plus, es hängt also nicht an einer einzelnen Zahl. Mit 200 Tagen wäre es besser gelaufen. Der Agent bleibt trotzdem bei 100, weil eine Auswahl nach dem Test die Vergangenheit schönrechnet.
+- **Der Vorsprung ist klein:** Nur Gold und Nasdaq halten brachte seit 2022 auch +14 % im Jahr, ganz ohne Bot.
+- **Vorsicht:** Dass Gold und Nasdaq nur gehalten werden, habe ich nach dem Test entschieden, und die Coin-Liste ist von heute. Beides macht die Vergangenheit schöner. In den letzten 12 Monaten war der Agent leicht im Minus. Es zählt, wie er sich ab jetzt schlägt.
+
 ## Grenzen dieses Tests
 
 - **Überlebende:** Getestet wurden nur Coins, die es heute noch auf Binance gibt. Tausende Meme-Coins, die auf null gefallen und verschwunden sind, fehlen. Meme-Ergebnisse sind dadurch eher zu gut.
