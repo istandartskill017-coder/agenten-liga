@@ -280,10 +280,27 @@ def schneller():
     for k, name in names.items():
         a, b = x[k]["bekannt"], x[k]["unbekannt"]
         L.append(f"| {name} | {pct(a['year'])} | {pct(a['low'])} | {num(a['sharpe'], 1)} | {pct(b['year'])} | {pct(b['low'])} | {num(b['sharpe'], 1)} |")
-    return L + ["", f"- **In den Prüfungsjahren blieb davon nichts übrig.** Alle Wege enden bei fast derselben Sharpe-Zahl ({num(lo, 1)} bis {num(hi, 1)}). Das ist die Decke, die ich mit öffentlichen Kursen "
-                "finde. Der Bot bleibt deshalb, wie er ist.",
+    return L + ["", f"- **In den Prüfungsjahren blieb davon nichts übrig.** Alle Wege enden bei fast derselben Sharpe-Zahl ({num(lo, 1)} bis {num(hi, 1)}). Der Bot bleibt deshalb, wie er ist.",
                 "- **Ein Fehler unterwegs:** Zuerst sah der schnelle Takt mehr als doppelt so gut aus (+67 statt +28 % im Jahr von 2022 bis 2024). Er kannte die Zinsen eines Tages schon am Morgen. "
-                "So leicht entsteht eine Traumzahl.",
+                "So leicht entsteht eine Traumzahl.", ""]
+
+
+def neue_daten():
+    """Offene Wetten, Top-Trader und Spot-Handel als zweite Stimme (forschung/neue_daten.py)."""
+    x = cached("maxbot", "neue_daten.json")
+    if not x:
+        return []
+    cell = lambda r: f"{pct(r['year'])} (Sharpe {num(r['sharpe'], 1)})"
+    L = ["### Helfen neue Datenquellen? Offene Wetten, Top-Trader, Handel mit echten Coins", "",
+         "Binance veröffentlicht jeden Tag, wie viele Wetten auf jeden Coin offen sind und ob die größten Trader auf steigende oder fallende Kurse setzen. "
+         "Dazu kommt der Handel mit echten Coins statt mit Futures. Beide Quellen bekamen eine eigene Abstimmung und durften halb so laut mitreden, wieder ohne Hebel:", "",
+         "| | allein, Juli 2022 bis 2024 | mit dem Bot, Juli 2022 bis 2024 | **mit dem Bot, ab 2025** |", "|---|---:|---:|---:|",
+         f"| **Maximum-Bot wie in der Liga**, ohne Hebel | | {cell(x['bisher']['entwurf'])} | {cell(x['bisher']['pruefung'])} |",
+         f"| dazu offene Wetten und Top-Trader | {cell(x['wetten']['allein'])} | {cell(x['wetten']['entwurf'])} | {cell(x['wetten']['pruefung'])} |",
+         f"| dazu Handel mit echten Coins | {cell(x['spot']['allein'])} | {cell(x['spot']['entwurf'])} | nicht mehr geprüft |", ""]
+    return L + ["- **Auch das macht den Bot nicht besser.** Die offenen Wetten sahen in den bekannten Jahren gut aus, ab 2025 schadeten sie. Vorher stand fest: Eingebaut wird nur, "
+                "was Ertrag und Sharpe verbessert. Der Handel mit echten Coins half schon vorher nicht.",
+                "- **Warum?** Coins, auf die plötzlich viel mehr gewettet wird, fallen danach meistens. Ein paar wenige steigen aber so stark, dass vom Gewinn nichts übrig bleibt.",
                 "- **Nicht geprüft:** Handel in Sekunden, Orderbücher, Nachrichten und soziale Medien.", ""]
 
 
@@ -357,7 +374,7 @@ def round5():
           "- **Mehr war nicht drin:** Mit 15 statt 4 Modellen, anderen Haltedauern oder schnellerem Vergessen kam fast dasselbe heraus.",
           "- **Die Kosten sind eher zu hoch gerechnet:** Am 29.12.2026 lag die halbe Spanne zwischen Kauf- und Verkaufskurs auf Binance bei 0,01 % (größte Coins) bis 0,04 % (kleinste). "
           "Mit 0,05 % Gebühr kostet eine kleine Order also rund 0,08 %. Gerechnet wird mit 0,15 %.", ""]
-    L += schneller()
+    L += schneller() + neue_daten()
     L += ["### Was dagegen spricht", "",
           "- **Es ist ein Rückblick.** Echte Ergebnisse sind fast immer schlechter als gerechnete. Der Beweis fängt erst jetzt an, in der Liga.",
           f"- **Der Weg ist brutal.** Wer am falschen Tag einsteigt, sieht zuerst {pct(new['low'])}.",
@@ -370,7 +387,7 @@ def round5():
           "Jeden Vormittag veröffentlicht Binance die Kurse vom Vortag. Damit rechnet er ab und legt fest, was zum nächsten Tagesschluss gekauft und verkauft wird. "
           "Der Plan steht dann schon öffentlich im Repo, bevor der Kurs feststeht. So lässt sich nichts schönrechnen. Je Order sind 0,05 % Gebühr und 0,10 % Schlupf eingerechnet, "
           "dazu die Zinsen der Futures (im laufenden Monat geschätzt, weil Binance sie erst danach veröffentlicht).", "",
-          f"Gerechnet bis {stamp}. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py`, `python forschung/strategien.py` und `python forschung/schneller.py`."]
+          f"Gerechnet bis {stamp}. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py`, `python forschung/strategien.py`, `python forschung/schneller.py` und `python forschung/neue_daten.py`."]
     return L
 
 

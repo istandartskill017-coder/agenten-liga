@@ -485,8 +485,21 @@ Zwei Wege sahen in den bekannten Jahren viel besser aus. Hier ohne Hebel und mit
 | alle 4 Stunden handeln statt einmal am Tag, mit Ruhezone | +54 % | -7 % | 3,4 | +40 % | -11 % | 2,3 |
 | alle drei zusammen | +50 % | -8 % | 3,2 | +47 % | -13 % | 2,4 |
 
-- **In den Prüfungsjahren blieb davon nichts übrig.** Alle Wege enden bei fast derselben Sharpe-Zahl (2,1 bis 2,4). Das ist die Decke, die ich mit öffentlichen Kursen finde. Der Bot bleibt deshalb, wie er ist.
+- **In den Prüfungsjahren blieb davon nichts übrig.** Alle Wege enden bei fast derselben Sharpe-Zahl (2,1 bis 2,4). Der Bot bleibt deshalb, wie er ist.
 - **Ein Fehler unterwegs:** Zuerst sah der schnelle Takt mehr als doppelt so gut aus (+67 statt +28 % im Jahr von 2022 bis 2024). Er kannte die Zinsen eines Tages schon am Morgen. So leicht entsteht eine Traumzahl.
+
+### Helfen neue Datenquellen? Offene Wetten, Top-Trader, Handel mit echten Coins
+
+Binance veröffentlicht jeden Tag, wie viele Wetten auf jeden Coin offen sind und ob die größten Trader auf steigende oder fallende Kurse setzen. Dazu kommt der Handel mit echten Coins statt mit Futures. Beide Quellen bekamen eine eigene Abstimmung und durften halb so laut mitreden, wieder ohne Hebel:
+
+| | allein, Juli 2022 bis 2024 | mit dem Bot, Juli 2022 bis 2024 | **mit dem Bot, ab 2025** |
+|---|---:|---:|---:|
+| **Maximum-Bot wie in der Liga**, ohne Hebel | | +33 % (Sharpe 2,0) | +66 % (Sharpe 2,3) |
+| dazu offene Wetten und Top-Trader | +5 % (Sharpe 0,4) | +40 % (Sharpe 2,4) | +48 % (Sharpe 1,8) |
+| dazu Handel mit echten Coins | +1 % (Sharpe 0,1) | +31 % (Sharpe 1,9) | nicht mehr geprüft |
+
+- **Auch das macht den Bot nicht besser.** Die offenen Wetten sahen in den bekannten Jahren gut aus, ab 2025 schadeten sie. Vorher stand fest: Eingebaut wird nur, was Ertrag und Sharpe verbessert. Der Handel mit echten Coins half schon vorher nicht.
+- **Warum?** Coins, auf die plötzlich viel mehr gewettet wird, fallen danach meistens. Ein paar wenige steigen aber so stark, dass vom Gewinn nichts übrig bleibt.
 - **Nicht geprüft:** Handel in Sekunden, Orderbücher, Nachrichten und soziale Medien.
 
 ### Was dagegen spricht
@@ -500,7 +513,7 @@ Zwei Wege sahen in den bekannten Jahren viel besser aus. Hier ohne Hebel und mit
 
 Jeden Vormittag veröffentlicht Binance die Kurse vom Vortag. Damit rechnet er ab und legt fest, was zum nächsten Tagesschluss gekauft und verkauft wird. Der Plan steht dann schon öffentlich im Repo, bevor der Kurs feststeht. So lässt sich nichts schönrechnen. Je Order sind 0,05 % Gebühr und 0,10 % Schlupf eingerechnet, dazu die Zinsen der Futures (im laufenden Monat geschätzt, weil Binance sie erst danach veröffentlicht).
 
-Gerechnet bis 28.12.2026. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py`, `python forschung/strategien.py` und `python forschung/schneller.py`.
+Gerechnet bis 28.12.2026. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py`, `python forschung/strategien.py`, `python forschung/schneller.py` und `python forschung/neue_daten.py`.
 
 ## Grenzen dieses Tests
 
