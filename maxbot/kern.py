@@ -22,14 +22,14 @@ LERNSTART = "2020-03-01"
 
 
 # ------------------------------------------------------------------------------------- Daten vorbereiten
-def leben(T, names, A, coins):
+def leben(T, names, A, coins, pause=3):
     """Rohdaten -> je Coin eine Spalte pro Leben: Nach mehr als 3 Tagen Pause gilt er als neuer Coin (Umstellungen)."""
     cols, syms = [], []
     for j, s in enumerate(names):
         if not coins.get(s):
             continue
         i = np.flatnonzero(np.isfinite(A[3, :, j]))
-        for part in np.split(i, np.flatnonzero(np.diff(i) > 3) + 1) if len(i) else []:
+        for part in np.split(i, np.flatnonzero(np.diff(i) > pause) + 1) if len(i) else []:
             q = np.nan_to_num(A[4, part, j])
             if len(part) < 5 or not (q > 0).any():
                 continue
@@ -50,8 +50,8 @@ def leben(T, names, A, coins):
     return syms, np.stack(cols, 2)
 
 
-def kennzahlen(T, syms, A):
-    """Rund 100 Kennzahlen je Coin und Tag, nur mit Wissen bis zum Tagesschluss."""
+def kennzahlen(T, syms, A, rhythmus=7):
+    """Rund 100 Kennzahlen je Coin und Tag, nur mit Wissen bis zum Tagesschluss. rhythmus = Tage einer Woche."""
     O, H, L, C, Q, B, F = A
     P, n_coins = pd.DataFrame, C.shape[1]
     r = np.vstack([np.full((1, n_coins), np.nan), C[1:] / C[:-1] - 1])
@@ -111,7 +111,7 @@ def kennzahlen(T, syms, A):
         S[f"spanne{n}"] = np.sqrt(mean(park, n))
     S["preis"], S["vonhoch"] = np.log(c), c / hi.cummax()
     for n in (8, 20):                                            # Ergebnis am selben Wochentag wie morgen
-        S[f"wochentag{n}"] = sum(rr.shift(7 * k - 1) for k in range(1, n + 1)) / n
+        S[f"wochentag{n}"] = sum(rr.shift(rhythmus * k - 1) for k in range(1, n + 1)) / n
     S["tempo10"] = (c / c.shift(10) - 1) - (c / c.shift(30) - 1) / 3
     S["tempo30"] = (c / c.shift(30) - 1) - (c / c.shift(90) - 1) / 3
     keys = list(S)
@@ -139,9 +139,9 @@ def index(D, t):
 
 
 # ------------------------------------------------------------------------------------- Lernen und abstimmen
-def auswahl(D, n):
+def auswahl(D, n, min_umsatz=MIN_UMSATZ, min_alter=MIN_ALTER):
     """Die n meistgehandelten Coins, die alt und gross genug sind."""
-    ok = D.live & (D.umsatz > MIN_UMSATZ) & (D.age >= MIN_ALTER) & (D.vol > 0)
+    ok = D.live & (D.umsatz > min_umsatz) & (D.age >= min_alter) & (D.vol > 0)
     v = np.where(ok, D.umsatz, -1)
     return ok & (np.argsort(np.argsort(-v, 1, kind="stable"), 1, kind="stable") < n)
 

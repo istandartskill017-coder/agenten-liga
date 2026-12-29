@@ -266,6 +266,27 @@ def round4():
     return L
 
 
+def schneller():
+    """Zwei Versuche, den Maximum-Bot zu schlagen (forschung/schneller.py)."""
+    x = cached("maxbot", "schneller.json")
+    if not x:
+        return []
+    names = {"liga": "**Maximum-Bot wie in der Liga**, ohne Hebel", "ruhig": "Ruhezone: alle Coins nach Note, umgeschichtet wird nur bei deutlicher Änderung",
+             "schnell": "alle 4 Stunden handeln statt einmal am Tag, mit Ruhezone", "alle": "alle drei zusammen"}
+    lo, hi = (f([x[k]["unbekannt"]["sharpe"] for k in names]) for f in (min, max))
+    L = ["### Geht es noch besser? Schneller handeln, ruhiger umschichten", "",
+         "Zwei Wege sahen in den bekannten Jahren viel besser aus. Hier ohne Hebel und mit 0,15 % Kosten je Order:", "",
+         "| Bauweise | 2021 bis 2024, pro Jahr | größter Rückgang | Sharpe | **ab 2025, pro Jahr** | größter Rückgang | Sharpe |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for k, name in names.items():
+        a, b = x[k]["bekannt"], x[k]["unbekannt"]
+        L.append(f"| {name} | {pct(a['year'])} | {pct(a['low'])} | {num(a['sharpe'], 1)} | {pct(b['year'])} | {pct(b['low'])} | {num(b['sharpe'], 1)} |")
+    return L + ["", f"- **In den Prüfungsjahren blieb davon nichts übrig.** Alle Wege enden bei fast derselben Sharpe-Zahl ({num(lo, 1)} bis {num(hi, 1)}). Das ist die Decke, die ich mit öffentlichen Kursen "
+                "finde. Der Bot bleibt deshalb, wie er ist.",
+                "- **Ein Fehler unterwegs:** Zuerst sah der schnelle Takt mehr als doppelt so gut aus (+67 statt +28 % im Jahr von 2022 bis 2024). Er kannte die Zinsen eines Tages schon am Morgen. "
+                "So leicht entsteht eine Traumzahl.",
+                "- **Nicht geprüft:** Handel in Sekunden, Orderbücher, Nachrichten und soziale Medien.", ""]
+
+
 def round5():
     """Der Maximum-Bot: Zahlen aus forschung/maxbot_test.py, die Suche davor ist im Text beschrieben."""
     m, s = cached("maxbot", "rueckblick.json"), cached("maxbot", "strategien.json")
@@ -333,8 +354,11 @@ def round5():
           "- **Es liegt nicht an der Börse:** Bybit führt nur rund die Hälfte dieser Coins. Für sie kommt mit den Kursen von dort dasselbe heraus wie mit denen von Binance.",
           f"- **Der Gewinn kommt aus den Wetten auf fallende Kurse.** Wer nur kaufen darf, hätte 2025 und 2026 {pct(kauf['year'])} im Jahr gemacht, mit einer Bitcoin-Bremse {pct(brems['year'])}.",
           f"- **Er muss ständig weiterlernen:** Hätte er nach 2024 nicht mehr dazugelernt, wären es 2025 noch {pct(fest['years']['2025'])} gewesen und 2026 nur mehr {pct(fest['years']['2026'])}.",
-          "- **Mehr war nicht drin:** Mit 15 statt 4 Modellen, anderen Haltedauern oder schnellerem Vergessen kam fast dasselbe heraus.", "",
-          "### Was dagegen spricht", "",
+          "- **Mehr war nicht drin:** Mit 15 statt 4 Modellen, anderen Haltedauern oder schnellerem Vergessen kam fast dasselbe heraus.",
+          "- **Die Kosten sind eher zu hoch gerechnet:** Am 29.12.2026 lag die halbe Spanne zwischen Kauf- und Verkaufskurs auf Binance bei 0,01 % (größte Coins) bis 0,04 % (kleinste). "
+          "Mit 0,05 % Gebühr kostet eine kleine Order also rund 0,08 %. Gerechnet wird mit 0,15 %.", ""]
+    L += schneller()
+    L += ["### Was dagegen spricht", "",
           "- **Es ist ein Rückblick.** Echte Ergebnisse sind fast immer schlechter als gerechnete. Der Beweis fängt erst jetzt an, in der Liga.",
           f"- **Der Weg ist brutal.** Wer am falschen Tag einsteigt, sieht zuerst {pct(new['low'])}.",
           "- **In der EU geht das so derzeit kaum.** Die Aufsicht ESMA stuft solche Futures seit Februar 2026 [wahrscheinlich als CFDs ein]"
@@ -346,7 +370,7 @@ def round5():
           "Jeden Vormittag veröffentlicht Binance die Kurse vom Vortag. Damit rechnet er ab und legt fest, was zum nächsten Tagesschluss gekauft und verkauft wird. "
           "Der Plan steht dann schon öffentlich im Repo, bevor der Kurs feststeht. So lässt sich nichts schönrechnen. Je Order sind 0,05 % Gebühr und 0,10 % Schlupf eingerechnet, "
           "dazu die Zinsen der Futures (im laufenden Monat geschätzt, weil Binance sie erst danach veröffentlicht).", "",
-          f"Gerechnet bis {stamp}. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py` und `python forschung/strategien.py`."]
+          f"Gerechnet bis {stamp}. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py`, `python forschung/strategien.py` und `python forschung/schneller.py`."]
     return L
 
 

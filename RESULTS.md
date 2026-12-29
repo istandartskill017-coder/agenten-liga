@@ -472,6 +472,22 @@ Dieselbe Rechnung ohne Hebel, jedes Mal mit einer anderen Erschwernis:
 - **Der Gewinn kommt aus den Wetten auf fallende Kurse.** Wer nur kaufen darf, hätte 2025 und 2026 -23 % im Jahr gemacht, mit einer Bitcoin-Bremse +7 %.
 - **Er muss ständig weiterlernen:** Hätte er nach 2024 nicht mehr dazugelernt, wären es 2025 noch +57 % gewesen und 2026 nur mehr +4 %.
 - **Mehr war nicht drin:** Mit 15 statt 4 Modellen, anderen Haltedauern oder schnellerem Vergessen kam fast dasselbe heraus.
+- **Die Kosten sind eher zu hoch gerechnet:** Am 29.12.2026 lag die halbe Spanne zwischen Kauf- und Verkaufskurs auf Binance bei 0,01 % (größte Coins) bis 0,04 % (kleinste). Mit 0,05 % Gebühr kostet eine kleine Order also rund 0,08 %. Gerechnet wird mit 0,15 %.
+
+### Geht es noch besser? Schneller handeln, ruhiger umschichten
+
+Zwei Wege sahen in den bekannten Jahren viel besser aus. Hier ohne Hebel und mit 0,15 % Kosten je Order:
+
+| Bauweise | 2021 bis 2024, pro Jahr | größter Rückgang | Sharpe | **ab 2025, pro Jahr** | größter Rückgang | Sharpe |
+|---|---:|---:|---:|---:|---:|---:|
+| **Maximum-Bot wie in der Liga**, ohne Hebel | +48 % | -14 % | 2,4 | +66 % | -21 % | 2,3 |
+| Ruhezone: alle Coins nach Note, umgeschichtet wird nur bei deutlicher Änderung | +47 % | -9 % | 3,0 | +34 % | -13 % | 2,1 |
+| alle 4 Stunden handeln statt einmal am Tag, mit Ruhezone | +54 % | -7 % | 3,4 | +40 % | -11 % | 2,3 |
+| alle drei zusammen | +50 % | -8 % | 3,2 | +47 % | -13 % | 2,4 |
+
+- **In den Prüfungsjahren blieb davon nichts übrig.** Alle Wege enden bei fast derselben Sharpe-Zahl (2,1 bis 2,4). Das ist die Decke, die ich mit öffentlichen Kursen finde. Der Bot bleibt deshalb, wie er ist.
+- **Ein Fehler unterwegs:** Zuerst sah der schnelle Takt mehr als doppelt so gut aus (+67 statt +28 % im Jahr von 2022 bis 2024). Er kannte die Zinsen eines Tages schon am Morgen. So leicht entsteht eine Traumzahl.
+- **Nicht geprüft:** Handel in Sekunden, Orderbücher, Nachrichten und soziale Medien.
 
 ### Was dagegen spricht
 
@@ -484,7 +500,7 @@ Dieselbe Rechnung ohne Hebel, jedes Mal mit einer anderen Erschwernis:
 
 Jeden Vormittag veröffentlicht Binance die Kurse vom Vortag. Damit rechnet er ab und legt fest, was zum nächsten Tagesschluss gekauft und verkauft wird. Der Plan steht dann schon öffentlich im Repo, bevor der Kurs feststeht. So lässt sich nichts schönrechnen. Je Order sind 0,05 % Gebühr und 0,10 % Schlupf eingerechnet, dazu die Zinsen der Futures (im laufenden Monat geschätzt, weil Binance sie erst danach veröffentlicht).
 
-Gerechnet bis 28.12.2026. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py` und `python forschung/strategien.py`.
+Gerechnet bis 28.12.2026. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py`, `python forschung/strategien.py` und `python forschung/schneller.py`.
 
 ## Grenzen dieses Tests
 
