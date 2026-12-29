@@ -2,7 +2,7 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-29 14:00 UTC · **läuft seit:** 8,9 Tagen · **Lauf:** ok · 1 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken-zinsen (1)
+**Stand:** 2026-12-29 14:36 UTC · **läuft seit:** 8,9 Tagen · **Lauf:** ok · 6 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
@@ -16,16 +16,19 @@
 | 8 | **Dip-Käufer** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 9 | **Gold-Trend-Agent** (seit 29.12.) | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 10 | **Mix-Agent (Krypto + Gold)** (seit 29.12.) | 1.000 | 0,0 % | 0,0 % | 0 | - | BNB, BTC, ETH, LINK, SOL |
-| 11 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
-| 12 | **Nur Gold halten** (seit 29.12.) | 997 | -0,3 % | -0,3 % | 0 | - | PAXG |
-| 13 | **Trend-Agent** | 996 | -0,4 % | -1,0 % | 5 | 20 % | BNB, BTC, ETH, LINK, SOL |
-| 14 | **Tagesausbruch** | 988 | -1,2 % | -1,8 % | 3 | 33 % | nur Bargeld |
-| 15 | **Momentum-Agent** | 986 | -1,4 % | -2,8 % | 0 | - | PEPE |
-| 16 | **Meme-Trend-Agent** | 981 | -1,9 % | -2,2 % | 13 | 8 % | MEME, PEPE, TRUMP |
-| 17 | **Große Coins halten** | 974 | -2,6 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
-| 18 | **Meme-Coins halten** | 974 | -2,6 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
-| 19 | **Trend-Agent schnell** | 971 | -2,9 % | -3,2 % | 16 | 6 % | BNB, BTC, ETH, LINK, SOL |
-| 20 | **Daytrader** | 960 | -4,0 % | -4,0 % | 4 | 0 % | PENGU, TRUMP |
+| 11 | **Drei-Märkte-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | PAXG, QQQ |
+| 12 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
+| 13 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
+| 14 | **Drei Märkte halten** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC, PAXG, QQQ |
+| 15 | **Nur Gold halten** (seit 29.12.) | 997 | -0,3 % | -0,3 % | 0 | - | PAXG |
+| 16 | **Trend-Agent** | 996 | -0,4 % | -1,0 % | 5 | 20 % | BNB, BTC, ETH, LINK, SOL |
+| 17 | **Tagesausbruch** | 988 | -1,2 % | -1,8 % | 3 | 33 % | nur Bargeld |
+| 18 | **Momentum-Agent** | 986 | -1,4 % | -2,8 % | 0 | - | PEPE |
+| 19 | **Meme-Trend-Agent** | 981 | -1,9 % | -2,2 % | 13 | 8 % | MEME, PEPE, TRUMP |
+| 20 | **Große Coins halten** | 974 | -2,6 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 21 | **Meme-Coins halten** | 974 | -2,6 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 22 | **Trend-Agent schnell** | 971 | -2,9 % | -3,2 % | 16 | 6 % | BNB, BTC, ETH, LINK, SOL |
+| 23 | **Daytrader** | 960 | -4,0 % | -4,0 % | 4 | 0 % | PENGU, TRUMP |
 
 ![Verlauf](state/chart.svg)
 
@@ -47,10 +50,13 @@
 - **Gold-Trend-Agent** (1d): Nur Gold (PAXG), dieselbe Regel wie der Trend-Agent: investiert, solange der Goldkurs über seinen Durchschnitten liegt.
 - **Mix-Agent (Krypto + Gold)** (1d): Halb Trend-Agent, halb Gold-Trend-Agent in einem Konto. Soll weniger schwanken als Krypto allein.
 - **Zinsen-Agent** (1d): Kauft Bitcoin und wettet mit einem Future gleich viel dagegen. Der Kurs ist damit egal, übrig bleiben die Zinsen, die Käufer von Futures meistens zahlen. Kleiner, aber ruhiger Ertrag.
+- **Drei-Märkte-Agent** (1d): Ein Drittel Gold und ein Drittel US-Technik-Aktien (Nasdaq-100 als Token QQQ) werden gehalten, ein Drittel ist Krypto nach der Regel „Momentum mit Bremse, nur große Coins“. Die drei Märkte bewegen sich meistens unabhängig.
+- **Kopier-Topf (HLP)** (1d): Legt alles in den größten Kopier-Topf der Börse Hyperliquid und lässt es dort. Ein Programm handelt für alle Einzahler zusammen.
 - **Nur Bitcoin halten** (1d): Vergleich: 100 % Bitcoin, nie verkaufen.
 - **Große Coins halten** (1d): Vergleich: 8 große Coins gleich verteilt, monatlich ausgeglichen.
 - **Meme-Coins halten** (1d): Vergleich: alle Meme-Coins gleich verteilt, monatlich ausgeglichen.
 - **Nur Gold halten** (1d): Vergleich: 100 % Gold (PAXG), nie verkaufen.
+- **Drei Märkte halten** (1d): Vergleich: je ein Drittel Bitcoin, Gold und Nasdaq-100, monatlich ausgeglichen.
 
 ## Letzte abgeschlossene Trades
 

@@ -197,3 +197,9 @@ zeit_utc,agent,coin,seite,menge,kurs,wert_usdt,gebuehr,grund
 2026-12-29 13:54,mix,SOL,BUY,0.18493415,59.64959,11.03,0.0165,Trend 1/4
 2026-12-29 13:54,hold_gold,PAXG,BUY,0.27837223,3574.3508,995.00,1.4925,Monatlich gleich verteilen
 2026-12-29 14:00,carry,BTC-ZINS,BUY,9.9400599,100.1,995.00,1.4925,Monatlich gleich verteilen
+2026-12-29 14:36,three_markets,PAXG,BUY,0.092828439,3572.8993,331.67,0.4975,Monatlich gleich verteilen
+2026-12-29 14:36,three_markets,QQQ,BUY,0.48918581,677.99732,331.67,0.4975,Monatlich gleich verteilen
+2026-12-29 14:36,pool,HLP,BUY,9.9400599,100.1,995.00,1.4925,Monatlich gleich verteilen
+2026-12-29 14:36,hold_three,BTC,BUY,0.0068651512,48311.633,331.67,0.4975,Monatlich gleich verteilen
+2026-12-29 14:36,hold_three,PAXG,BUY,0.092828439,3572.8993,331.67,0.4975,Monatlich gleich verteilen
+2026-12-29 14:36,hold_three,QQQ,BUY,0.48918581,677.99732,331.67,0.4975,Monatlich gleich verteilen
