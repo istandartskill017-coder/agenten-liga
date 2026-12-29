@@ -2,7 +2,7 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-29 13:54 UTC · **läuft seit:** 8,9 Tagen · **Lauf:** ok · 9 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78)
+**Stand:** 2026-12-29 13:57 UTC · **läuft seit:** 8,9 Tagen · **Lauf:** ok · 0 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|

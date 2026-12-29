@@ -1274,11 +1274,11 @@
  "started": 1797787339793,
  "status": {
   "errors": [],
-  "msg": "9 Spielgeld-Orders in diesem Lauf",
+  "msg": "0 Spielgeld-Orders in diesem Lauf",
   "ok": true,
   "sources": {
    "binance": 78
   },
-  "t": 1798552481121
+  "t": 1798552629687
  }
 }
