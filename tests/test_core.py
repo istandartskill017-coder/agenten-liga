@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from bot import agents, engine, indicators as ind  # noqa: E402
+from bot import agents, data, engine, indicators as ind  # noqa: E402
 
 STEP = {"1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}
 CFG = {"majors": ["BTC", "ETH"], "memes": ["DOGE", "PEPE", "SHIB"], "gold": ["PAXG"]}
@@ -190,6 +190,37 @@ class Round3(unittest.TestCase):
         self.assertEqual(by["hold_gold"], ["PAXG"])
         self.assertEqual(by["mix"], ["BTC", "ETH", "PAXG"])
         self.assertNotIn("PAXG", by["trend"] + by["momentum"])   # Gold mischt sich nicht in die alten Agenten
+
+
+class Carry(unittest.TestCase):
+    """Zinsen-Agent: jede Zahlung zaehlt genau einmal und keine Kerze kennt spaetere Zahlungen."""
+    DAY, H = 86_400_000, 3_600_000
+
+    def test_growth_is_share_of_payments_minus_costs(self):
+        rates = {k * 8 * self.H: 0.0001 for k in range(3 * 365)}
+        bars = data.carry_bars(rates, "1d", 365 * self.DAY)
+        self.assertEqual(len(bars), 365)
+        self.assertAlmostEqual(bars[-1][4], 100.0)
+        daily = 1 + data.CARRY_SHARE * 0.0003 - data.CARRY_COST / 365
+        self.assertAlmostEqual(bars[-1][4] / bars[0][1], daily ** 365, places=9)
+
+    def test_later_payments_do_not_change_earlier_candles(self):
+        rates = {k * 8 * self.H: 0.0001 * (k % 5 - 1) for k in range(90)}
+        full = data.carry_bars(rates, "1d", 30 * self.DAY)
+        cut = data.carry_bars({t: r for t, r in rates.items() if t < 20 * self.DAY}, "1d", 20 * self.DAY)
+        for a, b in zip(full[:20], cut):
+            self.assertAlmostEqual(a[4] / a[1], b[4] / b[1], places=12)
+
+    def test_many_runs_equal_one_run(self):
+        rates = {k * self.H: 0.00001 * (k % 7 - 2) for k in range(500)}
+        often, once = {}, {}
+        for now in range(100, 500, 3):
+            data.advance_carry(often, {t: r for t, r in rates.items() if t <= now * self.H}, now * self.H)
+            data.advance_carry(often, rates, now * self.H)        # gleicher Zeitpunkt noch einmal: darf nichts aendern
+        data.advance_carry(once, rates, 100 * self.H)
+        data.advance_carry(once, rates, often["carry"]["t"])
+        self.assertAlmostEqual(often["carry"]["level"], once["carry"]["level"], places=3)
+        self.assertNotAlmostEqual(once["carry"]["level"], 100.0, places=2)
 
 
 if __name__ == "__main__":

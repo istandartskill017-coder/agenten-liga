@@ -1,6 +1,6 @@
 # Backtest der Agenten-Liga (Vergangenheit)
 
-Daten: Binance, öffentliche Kurse, 01.01.2023 bis 28.12.2026. Jeder Agent startet mit 1.000 USDT Spielgeld. Pro Order kosten Gebühr 0,15 % und Schlupf 0,10 %. Die Regeln wurden vorher festgelegt und nicht auf diese Daten optimiert.
+Daten: Binance, öffentliche Kurse, 01.01.2023 bis 29.12.2026. Jeder Agent startet mit 1.000 USDT Spielgeld. Pro Order kosten Gebühr 0,15 % und Schlupf 0,10 %. Die Regeln wurden vorher festgelegt und nicht auf diese Daten optimiert.
 
 Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut, unter 0,5 ist schwach).
 
@@ -8,6 +8,7 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 
 | Agent | Ergebnis | pro Jahr | größter Rückgang | Sharpe | letzte 12 Monate | abgeschl. Trades | Treffer | Gebühren |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Zinsen-Agent** | +19 % | +4 % | 0 % | 13,79 | +2 % | - | - | 1 USDT |
 | **Mix-Agent (Krypto + Gold)** | +105 % | +20 % | -16 % | 1,16 | -4 % | 385 | 14 % | 179 USDT |
 | **Nur Gold halten** | +96 % | +18 % | -36 % | 0,92 | -21 % | - | - | 1 USDT |
 | **Ichimoku (alter Bot)** | +94 % | +18 % | -25 % | 0,92 | -2 % | 210 | 40 % | 123 USDT |
@@ -34,6 +35,7 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 
 | Agent | 2023 | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|
+| Zinsen-Agent | +5 % | +8 % | +3 % | +2 % |
 | Mix-Agent (Krypto + Gold) | +31 % | +33 % | +19 % | -1 % |
 | Nur Gold halten | +11 % | +30 % | +65 % | -17 % |
 | Ichimoku (alter Bot) | +51 % | +37 % | -4 % | -2 % |
@@ -47,7 +49,7 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 | Meme-Trend-Agent | +6 % | +204 % | -29 % | -32 % |
 | Meme-Jäger | -40 % | +455 % | -73 % | -56 % |
 | Meme-Coins halten | +8 % | +167 % | -78 % | -58 % |
-| Angst-und-Gier-Agent | +0 % | +28 % | -4 % | -30 % |
+| Angst-und-Gier-Agent | 0 % | +28 % | -4 % | -30 % |
 | Trend-Agent schnell | +37 % | +12 % | -22 % | -34 % |
 | Tagesausbruch | -18 % | -8 % | -41 % | -20 % |
 | Kerzen-Agent | -9 % | -28 % | -40 % | -47 % |
@@ -60,6 +62,7 @@ Gleicher Zeitraum, nur die Kosten pro Order (Gebühr + Schlupf) verändert.
 
 | Agent | günstig (0,1 %) | normal (0,25 %) | teuer (0,5 %) |
 |---|---:|---:|---:|
+| Zinsen-Agent | +19 % | +19 % | +19 % |
 | Mix-Agent (Krypto + Gold) | +129 % | +105 % | +71 % |
 | Nur Gold halten | +96 % | +96 % | +95 % |
 | Ichimoku (alter Bot) | +109 % | +94 % | +72 % |
@@ -160,11 +163,28 @@ Sechs neue Agenten. Die Regeln wurden wieder vor dem Test festgelegt, die Ergebn
 
 ## Runde 3: Gold, Daytrading und Copy-Trading (29.12.2026)
 
-Die Frage war: Gibt es einen Bot, der verlässlich 1 bis 3 % am Tag bringt? **In diesen Tests nicht.** Die Rechnungen zu den letzten drei Punkten liegen im Ordner [forschung](forschung).
+Die Frage war: Gibt es einen Bot, der verlässlich 1 bis 3 % am Tag bringt? **In diesen Tests nicht. Verlässlich ging nur mit wenigen Prozent im Jahr.** Die Rechnungen liegen im Ordner [forschung](forschung).
+
+### Der Zinsen-Agent: verlässlich, aber klein
+
+Er kauft Bitcoin und wettet mit einem Future gleich viel dagegen. Steigt oder fällt der Kurs, gleicht sich das aus. Übrig bleiben die Zinsen, die Käufer von Futures meistens zahlen (Funding). Genau nachgerechnet mit echten Kursen, allen Zahlungen und Kosten:
+
+| Variante | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | größter Rückgang | Monate im Plus |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bitcoin, immer dabei (Liga) | +22,3 % | +2,3 % | +5,4 % | +8,0 % | +3,2 % | +2,0 % | -0,4 % | 92 % |
+| Bitcoin, nur bei positiven Zinsen der letzten 30 Tage | +21,8 % | +1,8 % | +5,4 % | +7,6 % | +3,2 % | +1,7 % | -0,8 % | 89 % |
+| Bitcoin und Ethereum, immer dabei | +25,1 % | +1,1 % | +5,5 % | +8,4 % | +3,1 % | +1,6 % | -0,6 % | 92 % |
+| Alle 8 großen Coins, immer dabei | +24,4 % | -5,3 % | +3,0 % | +6,9 % | +1,2 % | +0,9 % | -6,0 % | 74 % |
+| Alle 8 großen Coins, nur bei positiven Zinsen | +24,5 % | +0,1 % | +3,6 % | +7,2 % | +1,2 % | +0,2 % | -0,7 % | 74 % |
+
+- **Mit Bitcoin war jedes Jahr seit 2021 im Plus.** Mit vielen Coins klappt es schlechter: 2022 gab es ein Minusjahr, und an einzelnen Tagen hätte die Börse die Wette zwangsweise geschlossen.
+- **Der Ertrag ist klein geworden:** zuletzt +2,0 % in 12 Monaten. Ein [Bundesschatz](https://www.broker-test.at/news/bundesschatz-12-monate-so-hoch-verzinst-wie-noch-nie-seit-dem-start/) brachte Ende Dezember 2026 für 12 Monate 3,05 %.
+- **Nicht in der Rechnung:** Geht die Börse pleite, ist das Geld weg.
+- In den Tabellen oben ist seine Kurve etwas zu glatt (deshalb die hohe Sharpe-Zahl), weil die Liga die kleinen Abstände zwischen Future und Coin weglässt.
 
 ### Gold dazumischen: ruhiger, aber nicht verlässlich
 
-Neu in der Liga sind der **Mix-Agent** (halb große Coins, halb Gold, beides nach der Trend-Regel), der **Gold-Trend-Agent** und „Nur Gold halten“ als Vergleich. Gold heißt hier PAXG, ein Coin, der den Preis einer Unze Gold abbildet. Kurse dafür gibt es erst seit Ende August 2020.
+Neu in der Liga sind auch der **Mix-Agent** (halb große Coins, halb Gold, beides nach der Trend-Regel), der **Gold-Trend-Agent** und „Nur Gold halten“ als Vergleich. Gold heißt hier PAXG, ein Coin, der den Preis einer Unze Gold abbildet. Kurse dafür gibt es erst seit Ende August 2020.
 
 | Variante | 2023 bis heute | größter Rückgang | letzte 12 Monate | seit April 2021 | größter Rückgang |
 |---|---:|---:|---:|---:|---:|
@@ -216,14 +236,14 @@ Auch die vier ruhigsten Einstellungen halten nicht: Mit dem Goldpreis seit 2001 
 
 ### Copy-Trading: die Besten kopieren
 
-Auf der Börse Hyperliquid kann jeder jedes Konto sehen. Deshalb lässt sich ehrlich nachrechnen, was mit den besten Händlern **danach** passiert. Zufalls-Stichprobe: 856 Konten mit mindestens 1 Mio. $ Umsatz, nicht nach Erfolg ausgesucht. Jeden Monat (Juni 2025 bis November 2026) werden die besten 10 % ausgewählt und einen Monat lang kopiert, ohne Kopier-Kosten.
+Auf der Börse Hyperliquid kann jeder jedes Konto sehen. Deshalb lässt sich ehrlich nachrechnen, was mit den besten Händlern **danach** passiert. Zufalls-Stichprobe: 1.212 Konten mit mindestens 1 Mio. $ Umsatz, nicht nach Erfolg ausgesucht. Jeden Monat (Juni 2025 bis November 2026) werden die besten 10 % ausgewählt und einen Monat lang kopiert, ohne Kopier-Kosten.
 
 | Auswahl | Gewinn davor | Monat danach | im Plus | mehr als halbiert | 1.000 $ nach allen Monaten |
 |---|---:|---:|---:|---:|---:|
-| Beste 10 % der letzten 30 Tage | +71 % | -9,5 % | 40 % | 27 % | 65 $ |
-| Beste 10 % der letzten 90 Tage | +129 % | -0,2 % | 47 % | 17 % | 408 $ |
-| Gleichmäßigste 10 % der letzten 180 Tage | +133 % | +0,3 % | 51 % | 6 % | 1.183 $ |
-| Zum Vergleich: alle Konten | - | -0,5 % | 45 % | 14 % | 326 $ |
+| Beste 10 % der letzten 30 Tage | +72 % | -8,1 % | 41 % | 26 % | 152 $ |
+| Beste 10 % der letzten 90 Tage | +135 % | 0,0 % | 49 % | 16 % | 600 $ |
+| Gleichmäßigste 10 % der letzten 180 Tage | +132 % | 0,0 % | 51 % | 6 % | 1.215 $ |
+| Zum Vergleich: alle Konten | - | -0,4 % | 46 % | 14 % | 376 $ |
 
 „Gewinn davor“ und „Monat danach“ sind der mittlere Fall (Median). Eine Stichprobe bleibt eine Stichprobe: Die letzte Spalte schwankt stark, je nachdem, welche Konten gezogen werden.
 

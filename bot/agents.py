@@ -589,6 +589,17 @@ class MixAgent(TrendAgent):
         return orders
 
 
+CARRY = "BTC-ZINS"   # kein echter Coin, sondern der Wert der Doppel-Position des Zinsen-Agenten (data.carry_bars)
+
+
+class CarryAgent(HoldAgent):
+    """Marktneutral: Bitcoin kaufen und mit einem Future gleich viel dagegen wetten. Steigt oder faellt Bitcoin, gleicht
+    sich das aus. Uebrig bleiben die Zinsen, die Kaeufer von Futures meistens zahlen (Funding)."""
+
+    def coins(self, cfg):
+        return [CARRY]
+
+
 class _Share:
     """Sicht auf das Konto fuer einen Teil des Mix-Agenten: Gewichte bezogen auf seinen Anteil."""
 
@@ -640,6 +651,9 @@ def league():
                    "Durchschnitten liegt."),
         MixAgent("mix", "Mix-Agent (Krypto + Gold)",
                  "Halb Trend-Agent, halb Gold-Trend-Agent in einem Konto. Soll weniger schwanken als Krypto allein."),
+        CarryAgent("carry", "Zinsen-Agent", "carry",
+                   "Kauft Bitcoin und wettet mit einem Future gleich viel dagegen. Der Kurs ist damit egal, übrig bleiben "
+                   "die Zinsen, die Käufer von Futures meistens zahlen. Kleiner, aber ruhiger Ertrag."),
         HoldAgent("hold_btc", "Nur Bitcoin halten", "majors", "Vergleich: 100 % Bitcoin, nie verkaufen.",
                   only={"BTC"}),
         HoldAgent("hold_majors", "Große Coins halten", "majors",

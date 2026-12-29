@@ -7,6 +7,7 @@ Es werden nur ABGESCHLOSSENE Kerzen geliefert, die laufende Kerze wird verworfen
 Eine Kerze ist ein Tupel: (t_ms, open, high, low, close, quote_volume_usdt)
 t_ms = Startzeit der Kerze in Millisekunden (UTC).
 """
+import calendar
 import csv
 import json
 import os
@@ -158,6 +159,72 @@ def fear_greed_cached(root, max_age_h=12):
         json.dump(d, f)
     os.replace(tmp, path)
     return d
+
+
+# ----------------------------------------------------------------- Zinsen bei Bitcoin-Futures (Funding)
+# Wer Bitcoin besitzt und mit einem Future gleich viel dagegen wettet, verdient nichts am Kurs, bekommt aber meistens
+# Zinsen von den Kaeufern der Futures. Zwei Drittel des Geldes arbeiten, ein Drittel liegt als Sicherheit bereit.
+CARRY_SHARE, CARRY_COST = 2 / 3, 0.003          # 0,3 % im Jahr fuers Umschichten
+YEAR_MS = 365 * 86_400_000
+KRAKEN_FUNDING = "https://futures.kraken.com/derivatives/api/v3/historical-funding-rates?symbol=PF_XBTUSD"
+OKX_FUNDING = "https://www.okx.com/api/v5/public/funding-rate-history?instId=BTC-USDT-SWAP&limit=400"
+BINANCE_FUNDING = "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=1000&startTime={start}"
+
+
+def funding_recent():
+    """Fuer den Live-Lauf: ({zeit_ms: Satz}, quelle). Positiver Satz = die Wette gegen Bitcoin bekommt Geld."""
+    try:
+        rows = _get_json(KRAKEN_FUNDING)["rates"]
+        return {calendar.timegm(time.strptime(r["timestamp"][:19], "%Y-%m-%dT%H:%M:%S")) * 1000:
+                float(r["relativeFundingRate"]) for r in rows}, "kraken-zinsen"
+    except Exception as e_kraken:
+        try:
+            rows = _get_json(OKX_FUNDING)["data"]
+            return {int(r["fundingTime"]): float(r["realizedRate"]) for r in rows}, "okx-zinsen"
+        except Exception as e_okx:
+            raise DataError(f"{e_kraken} | {e_okx}")
+
+
+def funding_history(start_ms):
+    """Ganze Geschichte von Binance (nur lokal fuer Backtests, von manchen Servern aus gesperrt)."""
+    out, cur = {}, int(start_ms)
+    while True:
+        rows = _get_json(BINANCE_FUNDING.format(start=cur))
+        out.update({int(r["fundingTime"]): float(r["fundingRate"]) for r in rows})
+        if len(rows) < 1000:
+            return out
+        cur = int(rows[-1]["fundingTime"]) + 1
+
+
+def carry_growth(paid, duration_ms):
+    """Wachstum der Doppel-Position: Zinsen auf den arbeitenden Teil minus Kosten."""
+    return 1 + CARRY_SHARE * paid - CARRY_COST * duration_ms / YEAR_MS
+
+
+def carry_bars(rates, interval, now_ms, level=100.0):
+    """Abgeschlossene Kerzen der Doppel-Position, so skaliert, dass ihr Wert zum Zeitpunkt now_ms `level` ist."""
+    step, times = INTERVAL_MS[interval], sorted(t for t in rates if t <= now_ms)
+    out, v, k, t = [], 1.0, 0, times[0] // step * step
+    while t + step <= now_ms:
+        paid = 0.0
+        while k < len(times) and times[k] < t + step:
+            paid += rates[times[k]]
+            k += 1
+        o, v = v, v * carry_growth(paid, step)
+        out.append((t, o, max(o, v), min(o, v), v, 0.0))
+        t += step
+    f = level / (v * carry_growth(sum(rates[x] for x in times[k:]), now_ms - t))
+    return [(b[0], b[1] * f, b[2] * f, b[3] * f, b[4] * f, 0.0) for b in out]
+
+
+def advance_carry(state, rates, now_ms):
+    """Wert der Doppel-Position fortschreiben: jede Zinszahlung zaehlt genau einmal, egal wie oft die Liga laeuft."""
+    last = max(t for t in rates if t <= now_ms)
+    c = state.setdefault("carry", {"t": last, "level": 100.0})
+    if last > c["t"]:
+        c["level"] *= carry_growth(sum(r for t, r in rates.items() if c["t"] < t <= last), last - c["t"])
+        c["t"] = last
+    return c["level"]
 
 
 # ----------------------------------------------------------------- lokaler Cache (nur fuer Backtests)

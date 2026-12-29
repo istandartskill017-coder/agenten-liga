@@ -10,7 +10,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from bot import data
+from bot import agents, data
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(ROOT, ".cache")
@@ -39,6 +39,11 @@ def main():
         with ThreadPoolExecutor(max_workers=8) as pool:  # 8 Coins gleichzeitig, weit unter dem Binance-Limit
             for line in pool.map(lambda c: one(interval, c, start), coins):
                 print(line, flush=True)
+        if interval == "1d":                             # Zinsen-Agent: Wert seiner Doppel-Position seit September 2019
+            rates = data.funding_history(to_ms("2019-09-10"))
+            bars = data.carry_bars(rates, "1d", int(time.time() * 1000))
+            data.save_cache(CACHE, "1d", agents.CARRY, bars)
+            print(f"1d {agents.CARRY}  {len(bars):6d} Kerzen aus {len(rates)} Zinszahlungen", flush=True)
 
 
 if __name__ == "__main__":

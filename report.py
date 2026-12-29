@@ -10,14 +10,15 @@ BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_
          "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors",
          "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
          "dip_buyer": "hold_majors",
-         "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors"}
+         "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors",
+         "carry": "hold_btc"}
 
 
 def pct(x, d=0):
     if x is None:
         return "-"
     x = 0.0 if abs(x) < 0.5 * 10 ** (-2 - d) else x
-    return f"{x * 100:+,.{d}f} %".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"{x * 100:{'+' if x else ''},.{d}f} %".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def num(x, d=2):
@@ -44,13 +45,30 @@ def cached(*name):
 def round3():
     """Runde 3: Gold, Daytrading, Bots mit taeglichem Plus und Copy-Trading (Zahlen aus robustness.py und forschung/)."""
     mix, intraday, grid, copy = cached("robust3.json"), cached("gold_daytrading.json"), cached("rasterbot.json"), cached("copy", "ergebnis.json")
-    if not (mix and intraday and grid and copy):
+    carry = cached("zinsen.json")
+    if not (mix and intraday and grid and copy and carry):
         return []
+    years = sorted(carry[0]["by_year"])
     L = ["", "## Runde 3: Gold, Daytrading und Copy-Trading (29.12.2026)", "",
-         "Die Frage war: Gibt es einen Bot, der verlässlich 1 bis 3 % am Tag bringt? **In diesen Tests nicht.** "
-         "Die Rechnungen zu den letzten drei Punkten liegen im Ordner [forschung](forschung).", "",
+         "Die Frage war: Gibt es einen Bot, der verlässlich 1 bis 3 % am Tag bringt? **In diesen Tests nicht. "
+         "Verlässlich ging nur mit wenigen Prozent im Jahr.** Die Rechnungen liegen im Ordner [forschung](forschung).", "",
+         "### Der Zinsen-Agent: verlässlich, aber klein", "",
+         "Er kauft Bitcoin und wettet mit einem Future gleich viel dagegen. Steigt oder fällt der Kurs, gleicht sich das aus. "
+         "Übrig bleiben die Zinsen, die Käufer von Futures meistens zahlen (Funding). Genau nachgerechnet mit echten Kursen, "
+         "allen Zahlungen und Kosten:", "",
+         "| Variante | " + " | ".join(years) + " | größter Rückgang | Monate im Plus |", "|---|" + "---:|" * (len(years) + 2),
+         *["| " + r["label"] + " | " + " | ".join(pct(r["by_year"][y], 1) for y in years) + f" | {pct(r['max_dd'], 1)} | {share(r['plus_months'])} |"
+           for r in carry], "",
+         f"- **Mit Bitcoin war jedes Jahr seit {years[0]} im Plus.** Mit vielen Coins klappt es schlechter: 2022 gab es ein Minusjahr, und an "
+         "einzelnen Tagen hätte die Börse die Wette zwangsweise geschlossen.",
+         f"- **Der Ertrag ist klein geworden:** zuletzt {pct(carry[0]['last12m'], 1)} in 12 Monaten. Ein "
+         "[Bundesschatz](https://www.broker-test.at/news/bundesschatz-12-monate-so-hoch-verzinst-wie-noch-nie-seit-dem-start/) brachte Ende "
+         "Dezember 2026 für 12 Monate 3,05 %.",
+         "- **Nicht in der Rechnung:** Geht die Börse pleite, ist das Geld weg.",
+         "- In den Tabellen oben ist seine Kurve etwas zu glatt (deshalb die hohe Sharpe-Zahl), weil die Liga die kleinen Abstände zwischen "
+         "Future und Coin weglässt.", "",
          "### Gold dazumischen: ruhiger, aber nicht verlässlich", "",
-         "Neu in der Liga sind der **Mix-Agent** (halb große Coins, halb Gold, beides nach der Trend-Regel), der "
+         "Neu in der Liga sind auch der **Mix-Agent** (halb große Coins, halb Gold, beides nach der Trend-Regel), der "
          "**Gold-Trend-Agent** und „Nur Gold halten“ als Vergleich. Gold heißt hier PAXG, ein Coin, der den Preis einer "
          "Unze Gold abbildet. Kurse dafür gibt es erst seit Ende August 2020.", "",
          "| Variante | 2023 bis heute | größter Rückgang | letzte 12 Monate | seit April 2021 | größter Rückgang |",

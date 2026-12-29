@@ -24,7 +24,8 @@ BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_
          "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors",
          "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
          "dip_buyer": "hold_majors",
-         "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors"}
+         "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors",
+         "carry": "hold_btc"}
 
 
 def iso(t_ms):
@@ -69,7 +70,7 @@ def run(now=None):
     os.makedirs(STATE_DIR, exist_ok=True)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {"started": now, "agents": {}, "last_prices": {}}
     league = agents.league()
-    coins = sorted({c for a in league for c in a.coins(cfg)})
+    coins = sorted({c for a in league for c in a.coins(cfg)} - {agents.CARRY})
     timeframes = sorted({a.timeframe for a in league} | {"1h"})
     bars, sources, errors = fetch_all(coins, timeframes)
     if not bars["1h"]:
@@ -78,6 +79,15 @@ def run(now=None):
         save_json(STATE, state)
         write_readme(state, cfg, league)
         return state
+
+    try:                                             # Zinsen-Agent: Wert seiner Doppel-Position fortschreiben
+        rates, src = data.funding_recent()
+        level = data.advance_carry(state, rates, now)
+        bars["1d"][agents.CARRY] = data.carry_bars(rates, "1d", now, level)
+        bars["1h"][agents.CARRY] = [(now - 3_600_000, level, level, level, level, 0.0)]
+        sources[src] = 1
+    except Exception as e:                           # fehlt die Quelle, zaehlt der naechste Lauf die Zinsen nach
+        errors.append(f"Zinsen bei Bitcoin-Futures: {e}")
 
     fng = {}
     if any(getattr(a, "needs", None) == "fng" for a in league):
