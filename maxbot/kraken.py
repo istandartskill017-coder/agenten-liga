@@ -44,6 +44,14 @@ def kerzen(symbol, art, seit):
     return {int(c["time"]): (float(c["high"]), float(c["low"]), float(c["close"]), float(c["volume"])) for c in d.get("candles") or []}
 
 
+def zinsen(symbol):
+    """Zinsen je Tag, als Anteil vom Wert der Position: {Tag in ms: Summe}. Nur Tage, von denen fast alle 24 Zahlungen da sind."""
+    tag = {}
+    for x in lade(f"/derivatives/api/v3/historical-funding-rates?symbol={symbol}").get("rates") or []:      # Zahlung um 00:00 Uhr gehoert zum Vortag
+        tag.setdefault((int(np.datetime64(x["timestamp"][:-1], "ms").astype("int64")) - 1) // DAY * DAY, []).append(x["relativeFundingRate"])
+    return {d: sum(v) for d, v in tag.items() if len(v) >= 20}
+
+
 def handelbar(mark, menge, kurs):
     """Tage x Coins: Ist der Coin auf Kraken wirklich handelbar? An mindestens 5 der letzten 7 Tage gehandelt, seit
     mindestens 14 Tagen dabei und gleich teuer wie bei Binance (sonst ist es ein anderer Coin mit demselben Kuerzel)."""

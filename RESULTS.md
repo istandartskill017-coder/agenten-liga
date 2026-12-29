@@ -12,6 +12,7 @@ Sortiert nach Sharpe-Zahl (Ertrag im Verhältnis zur Schwankung; über 1 ist gut
 | **Kopier-Topf (HLP)** | +240 % | +40 % | -6 % | 7,14 | +10 % | - | - | 1 USDT |
 | **Maximum-Bot** | +17.000 % | +263 % | -50 % | 2,48 | +305 % | - | - | schon abgezogen |
 | **Maximum-Bot ohne Hebel** | +347 % | +46 % | -21 % | 2,03 | +71 % | - | - | schon abgezogen |
+| **Maximum-Bot auf Kraken** | +7.053 % | +192 % | -46 % | 2,02 | +58 % | - | - | schon abgezogen |
 | **Drei-Märkte-Agent** | +180 % | +29 % | -16 % | 1,39 | -4 % | 142 | 41 % | 95 USDT |
 | **Drei Märkte halten** | +175 % | +29 % | -29 % | 1,28 | -19 % | - | - | 9 USDT |
 | **Mix-Agent (Krypto + Gold)** | +105 % | +20 % | -16 % | 1,16 | -4 % | 385 | 14 % | 179 USDT |
@@ -46,6 +47,7 @@ Der Maximum-Bot rechnet anders als die übrigen: 0,05 % Gebühr und 0,10 % Schlu
 | Kopier-Topf (HLP) | +68 % | +57 % | +17 % | +10 % |
 | Maximum-Bot | +108 % | +309 % | +398 % | +303 % |
 | Maximum-Bot ohne Hebel | +9 % | +50 % | +62 % | +69 % |
+| Maximum-Bot auf Kraken | +50 % | +284 % | +702 % | +55 % |
 | Drei-Märkte-Agent | +62 % | +32 % | +34 % | -2 % |
 | Drei Märkte halten | +67 % | +58 % | +25 % | -17 % |
 | Mix-Agent (Krypto + Gold) | +31 % | +33 % | +19 % | -1 % |
@@ -78,6 +80,7 @@ Gleicher Zeitraum, nur die Kosten pro Order (Gebühr + Schlupf) verändert.
 | Kopier-Topf (HLP) | +240 % | +240 % | +239 % |
 | Maximum-Bot | +30.646 % | +5.306 % | +197 % |
 | Maximum-Bot ohne Hebel | +445 % | +205 % | +16 % |
+| Maximum-Bot auf Kraken | +12.748 % | +2.114 % | +18 % |
 | Drei-Märkte-Agent | +195 % | +180 % | +158 % |
 | Drei Märkte halten | +176 % | +175 % | +173 % |
 | Mix-Agent (Krypto + Gold) | +129 % | +105 % | +71 % |
@@ -541,9 +544,48 @@ Nachgerechnet ist alles mit den Kursen, Zinsen und Handelstagen von Kraken, auch
 
 - **Die Kosten sind eher zu hoch gerechnet:** Laut Orderbuch vom 29.12.2026 kostet eine Order samt Gebühr rund 0,10 %, gerechnet wird mit 0,15 %.
 - **Der Einsatz könnte sinken.** Die Aufsicht ESMA stuft solche Futures [wahrscheinlich als CFDs ein](https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). Dann wäre bei Krypto für Private nur noch 2-facher Einsatz erlaubt, und der Bot käme auf rund 40 % des vollen Einsatzes.
-- Die Liga rechnet weiter mit Binance und Spielgeld. Hier wird bei Kraken nur gelesen, nicht gehandelt.
+- **Live-Vergleich:** Seit 30.12.2026 spielt diese Fassung als „Maximum-Bot auf Kraken“ in der Liga mit, mit Spielgeld und den echten Kursen und Zinsen von Kraken. Bei Kraken wird hier nur gelesen, nicht gehandelt.
 
-Nachrechnen: `python forschung/kraken_test.py`.
+### Gibt es eine bessere Börse?
+
+Derselbe Bot, jedes Mal nur mit den Coins, die eine Börse am 29.12.2026 anbietet, überall mit den Kursen von Binance. Die Listen sind von heute, für früher ist das Ergebnis deshalb geschönt. Es zählt der Vergleich.
+
+| Börse | Coins von 200 | halbe Spanne | 2025 und 2026 mit gleichen Kosten, pro Jahr | mit den Kosten dort | größter Rückgang |
+|---|---:|---:|---:|---:|---:|
+| Kraken | 87 | 0,07 % | +248 % | +280 % | -42 % |
+| OKX Europa | 101 | 0,13 % | +183 % | +160 % | -43 % |
+| Backpack | 57 | nicht gemessen | +141 % | - | -38 % |
+| Bitstamp | 16 | nicht gemessen | zu wenige Coins | - | - |
+| Hyperliquid (ohne EU-Zulassung) | 100 | 0,11 % | +220 % | +215 % | -38 % |
+
+[Binance selbst bedient seit Sommer 2026 keine Kunden in der EU mehr](https://cryptobriefing.com/binance-stops-eu-services-mica-licence/).
+
+### Wie viel Geld braucht er?
+
+Mit den Mindestmengen von Kraken, Änderungen unter 5 $ fallen aus. Start am 1. Jänner, Ergebnis am Jahresende:
+
+| Start mit | 2025, ein Drittel | 2025, voll | 2026, ein Drittel | 2026, voll |
+|---:|---:|---:|---:|---:|
+| 100 € | 173 € | 809 € | 120 € | 145 € |
+| 200 € | 417 € | 1.628 € | 252 € | 291 € |
+| 500 € | 1.115 € | 3.996 € | 586 € | 761 € |
+| 1.000 € | 2.146 € | 7.863 € | 1.209 € | 1.520 € |
+| 10.000 € | 21.211 € | 78.289 € | 12.072 € | 15.251 € |
+
+### Wie oft wäre man im Minus gewesen?
+
+Jeder Tag seit Juli 2022 einmal als erster Tag. In Klammern das schlechteste Ergebnis:
+
+| | nach 1 Monat | nach 3 Monaten | nach 6 Monaten | nach 1 Jahr |
+|---|---:|---:|---:|---:|
+| Liga | 27 % (-44 %) | 12 % (-49 %) | 2 % (-17 %) | 0 % (+63 %) |
+| Kraken, Stufe 3 | 31 % (-33 %) | 24 % (-43 %) | 18 % (-31 %) | 1 % (-10 %) |
+| Kraken, Stufe 2 | 30 % (-23 %) | 23 % (-31 %) | 17 % (-20 %) | 0 % (-3 %) |
+| Kraken, Stufe 1 | 29 % (-12 %) | 22 % (-16 %) | 15 % (-10 %) | 0 % (0 %) |
+
+Das sind viereinhalb Jahre, die sich stark überschneiden, also nur wenige unabhängige Versuche.
+
+Nachrechnen: `python forschung/kraken_test.py` und `python forschung/kraken_fragen.py`.
 
 ## Grenzen dieses Tests
 

@@ -42,11 +42,7 @@ def historie(D, say=print):
         mark = kraken.kerzen(s, "mark", D.T[0])
         if not mark:
             return s, None
-        r = kraken.lade(f"/derivatives/api/v3/historical-funding-rates?symbol={s}").get("rates") or []
-        tag = {}
-        for x in r:                                              # Zahlung um 00:00 Uhr gehoert zum Vortag
-            tag.setdefault((int(np.datetime64(x["timestamp"][:-1], "ms").astype("int64")) - 1) // DAY * DAY, []).append(x["relativeFundingRate"])
-        return s, (mark, kraken.kerzen(s, "trade", D.T[0]), {d: sum(v) for d, v in tag.items() if len(v) >= 20})
+        return s, (mark, kraken.kerzen(s, "trade", D.T[0]), kraken.zinsen(s))
     with ThreadPoolExecutor(12) as ex:
         alles = dict(ex.map(hol, namen))
     for j, s in enumerate(D.syms):
@@ -132,6 +128,9 @@ def main():
     out["depot"] = {"coins": float((np.abs(v) > 0).sum(1).mean()), "umschlag": float(voll * np.abs(np.diff(v, axis=0)).sum(1).mean()), "brutto": float(voll * np.abs(v).sum(1).mean())}
     x, t = mt.lauf(K, mt.spaeter(W), START, ende, voll)
     out["kurve"] = [[int(a), float(b)] for a, b in zip(t, 1000 * np.cumprod(1 + x))]
+    out["kosten"] = {"maximum_kraken": {f"{100 * c:.2f}": float(np.prod(1 + mt.lauf(K, mt.spaeter(W), "2023-01-01", ende, voll, c)[0]) - 1) for c in (0.001, 0.0025, 0.005)}}
+    data.save_cache(os.path.join(ROOT, ".cache"), "1d", "MAXIMUM-KRAKEN",           # Tageskerzen fuer backtest.py
+                    [(d, o, max(o, v), min(o, v), v, 0.0) for (d, v), o in zip(out["kurve"], [1000.0] + [v for _, v in out["kurve"]])])
     json.dump(out, open(OUT, "w"))
     f = lambda r: "PLEITE" if r["pleite"] else f"{r['year']:+5.0%} tief {r['low']:.0%} Sharpe {r['sharpe']:.2f}"
     print("Coins im Topf:", out["topf"])

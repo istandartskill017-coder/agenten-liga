@@ -646,7 +646,7 @@ class PoolAgent(HoldAgent):
 
 
 # =================================================================================== Runde 5 (29.12.2026)
-MAXBOT, MAXBOT_1X = "MAXIMUM", "MAXIMUM-1X"   # auch keine Coins, sondern der Wert eines Anteils am Maximum-Bot
+MAXBOT, MAXBOT_1X, MAXBOT_KRAKEN = "MAXIMUM", "MAXIMUM-1X", "MAXIMUM-KRAKEN"   # auch keine Coins, sondern der Wert eines Anteils am Maximum-Bot
 
 
 class MaximumAgent(HoldAgent):
@@ -719,6 +719,9 @@ def league():
                      "Das Ergebnis des Drei-Märkte-Agenten kommt dazu. Höchster Ertrag im Rückblick, aber auch hohes Risiko."),
         MaximumAgent("maximum_1x", "Maximum-Bot ohne Hebel", MAXBOT_1X,
                      "Dieselben Käufe und Wetten auf fallende Kurse, aber mit einfachem Einsatz und ohne den Drei-Märkte-Agenten."),
+        MaximumAgent("maximum_kraken", "Maximum-Bot auf Kraken", MAXBOT_KRAKEN,
+                     "Der Maximum-Bot mit voller Stufe, aber nur mit den Coins, Kursen und Zinsen, die Kraken Privatkunden in der EU anbietet: "
+                     "8 statt 15 Coins je Seite, dazu Gold, Nasdaq-100 und große Coins. Auch hier nur Spielgeld."),
         HoldAgent("hold_btc", "Nur Bitcoin halten", "majors", "Vergleich: 100 % Bitcoin, nie verkaufen.",
                   only={"BTC"}),
         HoldAgent("hold_majors", "Große Coins halten", "majors",

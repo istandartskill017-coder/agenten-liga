@@ -20,6 +20,7 @@ STATE = os.path.join(STATE_DIR, "league.json")
 EQUITY = os.path.join(STATE_DIR, "equity.csv")
 TRADES = os.path.join(STATE_DIR, "trades.csv")
 MAXBOT = os.path.join(STATE_DIR, "maxbot.json")          # geschrieben von maxbot/gehirn.py
+MAXBOT_KRAKEN = os.path.join(STATE_DIR, "maxbot_kraken.json")
 LAST_N = {"1d": 400, "4h": 300, "1h": 400}
 BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_memes", "meme_hunter": "hold_memes",
          "daytrader": "hold_majors", "candles": "hold_majors", "ichimoku": "hold_majors",
@@ -27,7 +28,7 @@ BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_
          "dip_buyer": "hold_majors",
          "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors",
          "carry": "hold_btc", "three_markets": "hold_three", "pool": "hold_btc",
-         "maximum": "hold_btc", "maximum_1x": "hold_btc"}
+         "maximum": "hold_btc", "maximum_1x": "hold_btc", "maximum_kraken": "maximum"}
 
 
 def iso(t_ms):
@@ -72,7 +73,7 @@ def run(now=None):
     os.makedirs(STATE_DIR, exist_ok=True)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {"started": now, "agents": {}, "last_prices": {}}
     league = agents.league()
-    coins = sorted({c for a in league for c in a.coins(cfg)} - {agents.CARRY, agents.POOL, agents.MAXBOT, agents.MAXBOT_1X})
+    coins = sorted({c for a in league for c in a.coins(cfg)} - {agents.CARRY, agents.POOL, agents.MAXBOT, agents.MAXBOT_1X, agents.MAXBOT_KRAKEN})
     timeframes = sorted({a.timeframe for a in league} | {"1h"})
     bars, sources, errors = fetch_all(coins, timeframes)
     if not bars["1h"]:
@@ -97,16 +98,18 @@ def run(now=None):
         sources["hyperliquid"] = 1
     except Exception as e:
         errors.append(f"Kopier-Topf: {e}")
-    try:                                             # Maximum-Bot: Wert eines Anteils, abgerechnet bis gestern
-        mb, day = read_maxbot(), 86_400_000
-        for coin, key in ((agents.MAXBOT, "wert3"), (agents.MAXBOT_1X, "wert1")):
-            level = max(100 * mb[key], 1e-6)
-            bars["1d"][coin] = [(now // day * day - day, level, level, level, level, 0.0)]
-            bars["1h"][coin] = [(now - 3_600_000, level, level, level, level, 0.0)]
-        if mb["tag"] < iso(now - 3 * day)[:10]:
-            errors.append(f"Maximum-Bot: seit {mb['tag']} nicht mehr abgerechnet")
-    except (OSError, KeyError, ValueError) as e:
-        errors.append(f"Maximum-Bot: {e}")
+    for name, path, parts in (("Maximum-Bot", MAXBOT, ((agents.MAXBOT, "wert3"), (agents.MAXBOT_1X, "wert1"))),
+                              ("Maximum-Bot auf Kraken", MAXBOT_KRAKEN, ((agents.MAXBOT_KRAKEN, "wert"),))):
+        try:                                         # Maximum-Bot: Wert eines Anteils, abgerechnet bis gestern
+            mb, day = read_maxbot(path), 86_400_000
+            for coin, key in parts:
+                level = max(100 * mb[key], 1e-6)
+                bars["1d"][coin] = [(now // day * day - day, level, level, level, level, 0.0)]
+                bars["1h"][coin] = [(now - 3_600_000, level, level, level, level, 0.0)]
+            if mb["tag"] < iso(now - 3 * day)[:10]:
+                errors.append(f"{name}: seit {mb['tag']} nicht mehr abgerechnet")
+        except (OSError, KeyError, ValueError) as e:
+            errors.append(f"{name}: {e}")
 
     fng = {}
     if any(getattr(a, "needs", None) == "fng" for a in league):
@@ -167,26 +170,28 @@ def run(now=None):
 
 
 # ------------------------------------------------------------------------------------- Anzeige
-def read_maxbot():
-    with open(MAXBOT, encoding="utf-8") as f:
+def read_maxbot(path):
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
-def maxbot_lines():
+def maxbot_lines(path=MAXBOT, title="Was der Maximum-Bot gerade macht", stake=3):
     """Was der Maximum-Bot gerade haelt und was er als Naechstes will, fuer die Startseite."""
     try:
-        mb = read_maxbot()
+        mb = read_maxbot(path)
     except (OSError, ValueError):
         return []
     now, plan = mb["haelt"], (mb["ziele"] or [{"w": mb["haelt"]}])[-1]["w"]
+    label = lambda c: "BTC" if c == "PF_XBTUSD" else c.removeprefix("PF_").removesuffix("USDT").removesuffix("USD")
 
     def side(w, sign):
         top = sorted((c for c in w if w[c] * sign > 0), key=lambda c: -abs(w[c]))
-        return (f"{len(top)} Coins, die größten: " + ", ".join(f"{c.removesuffix('USDT')} {abs(w[c]) * 300:.1f} %".replace(".", ",")
+        return (f"{len(top)} Coins, die größten: " + ", ".join(f"{label(c)} {abs(w[c]) * stake * 100:.1f} %".replace(".", ",")
                                                            for c in top[:8])) if top else "noch nichts"
-    L = ["", "## Was der Maximum-Bot gerade macht", "",
+    L = ["", f"## {title}", "",
          f"Abgerechnet bis {mb['tag']}. Entschieden wird jeden Vormittag, ausgeführt zum nächsten Tagesschluss (00:00 Uhr UTC). "
-         "Die Prozente sind der Anteil am Konto beim 3-fachen Einsatz. Je Order werden 0,05 % Gebühr und 0,10 % Schlupf auf den vollen Einsatz abgezogen.", "",
+         + ("Die Prozente sind der Anteil am Konto beim 3-fachen Einsatz. " if stake > 1 else "Die Prozente sind der Anteil am Konto, PAXG ist Gold und QQQX der Nasdaq-100. ")
+         + "Je Order werden 0,05 % Gebühr und 0,10 % Schlupf auf den vollen Einsatz abgezogen.", "",
          f"- **Gekauft:** {side(now, 1)}", f"- **Wette auf fallende Kurse:** {side(now, -1)}"]
     if mb["ziele"]:
         L += [f"- **Plan, kaufen:** {side(plan, 1)}", f"- **Plan, auf fallende Kurse wetten:** {side(plan, -1)}"]
@@ -278,7 +283,7 @@ def write_readme(state, cfg, league):
           "_Das Diagramm erscheint nach dem zweiten Lauf._", "",
           "## Was die Agenten tun", ""]
     L += [f"- **{a.name}** ({a.timeframe}): {a.about}" for a in league]
-    L += maxbot_lines()
+    L += maxbot_lines() + maxbot_lines(MAXBOT_KRAKEN, "Was der Maximum-Bot auf Kraken gerade macht", 1)
     recent = sorted((tr for s in state["agents"].values() for tr in s.get("recent", [])),
                     key=lambda tr: tr["t_out"], reverse=True)[:12]
     if recent:

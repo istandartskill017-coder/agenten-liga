@@ -12,7 +12,7 @@ BENCH = {"trend": "hold_majors", "momentum": "hold_majors", "meme_trend": "hold_
          "momentum_safe": "hold_majors", "momentum_safe_majors": "hold_majors", "trend_4h": "hold_majors",
          "dip_buyer": "hold_majors",
          "day_breakout": "hold_majors", "fear_greed": "hold_btc", "gold_trend": "hold_gold", "mix": "hold_majors",
-         "carry": "hold_btc", "three_markets": "hold_three", "pool": "hold_btc"}
+         "carry": "hold_btc", "three_markets": "hold_three", "pool": "hold_btc", "maximum_kraken": "maximum"}
 
 
 def pct(x, d=0):
@@ -412,8 +412,33 @@ def round6():
                 "- **Der Einsatz könnte sinken.** Die Aufsicht ESMA stuft solche Futures [wahrscheinlich als CFDs ein]"
                 "(https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). "
                 "Dann wäre bei Krypto für Private nur noch 2-facher Einsatz erlaubt, und der Bot käme auf rund 40 % des vollen Einsatzes.",
-                "- Die Liga rechnet weiter mit Binance und Spielgeld. Hier wird bei Kraken nur gelesen, nicht gehandelt.", "",
-                "Nachrechnen: `python forschung/kraken_test.py`."]
+                "- **Live-Vergleich:** Seit 30.12.2026 spielt diese Fassung als „Maximum-Bot auf Kraken“ in der Liga mit, mit Spielgeld und den echten Kursen und Zinsen von Kraken. "
+                "Bei Kraken wird hier nur gelesen, nicht gehandelt."] + kraken_fragen() + ["", "Nachrechnen: `python forschung/kraken_test.py` und `python forschung/kraken_fragen.py`."]
+
+
+def kraken_fragen():
+    """Bessere Boerse? Wie viel Geld? Wie oft im Minus? (Zahlen aus forschung/kraken_fragen.py)"""
+    x = cached("maxbot", "fragen.json")
+    if not x:
+        return []
+    L = ["", "### Gibt es eine bessere Börse?", "",
+         f"Derselbe Bot, jedes Mal nur mit den Coins, die eine Börse am {day(calendar.timegm(time.strptime(x['ende'], '%Y-%m-%d')) * 1000)} anbietet, überall mit den Kursen von Binance. "
+         "Die Listen sind von heute, für früher ist das Ergebnis deshalb geschönt. Es zählt der Vergleich.", "",
+         f"| Börse | Coins von {x['topf']} | halbe Spanne | 2025 und 2026 mit gleichen Kosten, pro Jahr | mit den Kosten dort | größter Rückgang |", "|---|---:|---:|---:|---:|---:|"]
+    for b, r in x["boersen"].items():
+        a, c = r.get("gleiche Kosten"), r.get("Kosten dort")
+        L.append(f"| {b} | {r['coins']} | {num(100 * r['spanne'], 2) + ' %' if r['spanne'] else 'nicht gemessen'} | " + (f"{pct(a['year'])} | {pct(c['year']) if c else '-'} | {pct(a['low'])} |" if a else "zu wenige Coins | - | - |"))
+    L += ["", "[Binance selbst bedient seit Sommer 2026 keine Kunden in der EU mehr](https://cryptobriefing.com/binance-stops-eu-services-mica-licence/).", "",
+          "### Wie viel Geld braucht er?", "",
+          "Mit den Mindestmengen von Kraken, Änderungen unter 5 $ fallen aus. Start am 1. Jänner, Ergebnis am Jahresende:", "",
+          "| Start mit | " + " | ".join(f"{j}, {n}" for j in (2025, 2026) for n in ("ein Drittel", "voll")) + " |", "|---:|" + "---:|" * 4]
+    for e in x["betrag"]["1"]:
+        L.append(f"| {money(int(e))} € | " + " | ".join(f"{money(x['betrag'][s][e][j][0])} €" for j in (0, 1) for s in ("1", "3")) + " |")
+    L += ["", "### Wie oft wäre man im Minus gewesen?", "", "Jeder Tag seit Juli 2022 einmal als erster Tag. In Klammern das schlechteste Ergebnis:", "",
+          "| | " + " | ".join("nach " + k.replace("Monate", "Monaten") for k in x["start"]["Liga"]) + " |", "|---|" + "---:|" * 4]
+    for n, r in x["start"].items():
+        L.append(f"| {n} | " + " | ".join(f"{share(v[0])} ({pct(v[2])})" for v in r.values()) + " |")
+    return L + ["", "Das sind viereinhalb Jahre, die sich stark überschneiden, also nur wenige unabhängige Versuche."]
 
 
 def main():

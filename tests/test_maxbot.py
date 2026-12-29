@@ -2,7 +2,9 @@
 import json
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -11,7 +13,7 @@ from maxbot import neu  # noqa: E402
 try:
     import numpy as np
     import pandas  # noqa: F401
-    from maxbot import daten, gehirn, kern, kraken
+    from maxbot import daten, gehirn, kern, kraken, kraken_liga
 except ImportError:
     np = None
 
@@ -227,6 +229,79 @@ class Kraken(unittest.TestCase):
     def test_both_parts_together(self):
         a = kraken.zusammen({"PF_XBTUSD": 0.1, "PF_XUSD": -0.05}, {"PF_XBTUSD": 1 / 9, kraken.GOLD: 1 / 3})
         self.assertEqual({k: round(x, 4) for k, x in a.items()}, {"PF_XBTUSD": 0.4111, "PF_XUSD": -0.15, kraken.GOLD: 0.3333})
+
+
+@unittest.skipIf(np is None, "numpy und pandas fehlen")
+class KrakenLiga(unittest.TestCase):
+    """Das zweite Spielgeld-Konto: dieselbe Wahl, aber mit Kursen und Zinsen von Kraken."""
+
+    def setUp(self):
+        self.t = daten.day_ms("2026-12-10")
+        self.Z = {"start": "2026-12-09", "tag": "2026-12-09", "wert": 1.0, "haelt": {}, "ziele": [], "depots": {}, "verlauf": [], "pleite": None, "seit": None}
+
+    def test_price_interest_and_new_shares(self):
+        """2-fach gekauft, 1-fach dagegen gewettet: Kurs plus 3 % und plus 5 %, der Kaeufer zahlt Zinsen, der andere bekommt sie."""
+        markt = {"PF_XBTUSD": {self.t: (0.03, 0.001, -0.01, 0.04)}, "PF_XUSD": {self.t: (0.05, 0.002, 0.0, 0.06)}}
+        Z = kraken_liga.abrechnen(dict(self.Z, haelt={"PF_XBTUSD": 2.0, "PF_XUSD": -1.0}), self.t, markt)
+        r = 2 * (0.03 - 0.001) - (0.05 - 0.002)
+        self.assertAlmostEqual(Z["wert"], 1 + r)
+        self.assertEqual(Z["haelt"], {"PF_XBTUSD": round(2 * 1.03 / (1 + r), 6), "PF_XUSD": round(-1.05 / (1 + r), 6)})
+        self.assertEqual((Z["tag"], Z["pleite"]), ("2026-12-10", None))
+
+    def test_only_plans_made_before_the_close_are_executed(self):
+        plan = lambda ms: {"gemacht": self.t + DAY + ms, "tag": "x", "w": {"PF_XBTUSD": 3.0, "PF_XUSD": -1.0}}
+        Z = kraken_liga.abrechnen(dict(self.Z, ziele=[plan(1)]), self.t, {})
+        self.assertEqual((Z["haelt"], Z["wert"], len(Z["ziele"])), ({}, 1.0, 1))
+        Z = kraken_liga.abrechnen(dict(self.Z, ziele=[plan(-1)]), self.t, {})
+        self.assertEqual((Z["haelt"], Z["ziele"], Z["seit"]), ({"PF_XBTUSD": 3.0, "PF_XUSD": -1.0}, [], "2026-12-10"))
+        self.assertAlmostEqual(Z["wert"], 1 - 4 * kern.KOSTEN)    # Kosten auf den ganzen Einsatz
+
+    def test_missing_prices_stop_the_day_but_one_deleted_contract_does_not(self):
+        haelt = {f"PF_{k}USD": 0.1 for k in "ABCDEFGHIJ"}
+        tag = lambda n: {s: {self.t: (0.01, 0.0, 0.0, 0.01)} for s in list(haelt)[:n]}
+        Z = kraken_liga.abrechnen(dict(self.Z, haelt=dict(haelt)), self.t, tag(9))
+        self.assertEqual(len(Z["haelt"]), 9)
+        with self.assertRaises(ValueError):
+            kraken_liga.abrechnen(dict(self.Z, haelt=dict(haelt)), self.t, tag(7))
+
+    def test_account_can_go_bust_on_the_way(self):
+        Z = kraken_liga.abrechnen(dict(self.Z, haelt={"PF_XBTUSD": 4.0}), self.t, {"PF_XBTUSD": {self.t: (-0.10, 0.0, -0.45, 0.0)}})
+        self.assertEqual((Z["wert"], Z["pleite"]), (0.0, "2026-12-10"))
+
+    def test_missed_days_are_caught_up_and_nothing_happens_twice(self):
+        T, names, A, coins = market(130, 60)
+        for j, s in enumerate(kraken.GROSSE):                     # der ruhige Teil braucht die acht grossen Coins
+            names[j] = s
+        coins, alt = {n: True for n in names}, (kern.MINI, kern.MODELLE)
+        kern.MINI, kern.MODELLE = 100, ((40, 3, 0),)
+        c, cut = np.random.default_rng(0).normal(size=(1, 100)), lambda n: kern.bereit(T[:n], names, A[:, :n], coins)
+        geladen = []
+
+        def laden(s, seit):
+            geladen.append((s, seit))
+            return {int(t): (0.01, 0.0, 0.0, 0.01) for t in T if t >= seit}
+        try:
+            with mock.patch.object(kraken, "kontrakte", dict), mock.patch.object(kraken, "maske", lambda D, d, x: np.ones((len(d), len(D.syms)), bool)):
+                weiter = lambda Z, n: kraken_liga.schritt(json.loads(json.dumps(Z)), cut(n), T[:n], names, A[:, :n], c, int(T[n - 1]) + DAY + 1000, laden)
+                Z = weiter(None, 120)
+                self.assertEqual((Z["wert"], len(Z["depots"]), len(Z["ziele"]), Z["haelt"]), (1.0, 5, 1, {}))
+                self.assertAlmostEqual(sum(map(abs, Z["ziele"][0]["w"].values())), 3 + 2 / 3 + sum(kraken.grosse_coins(T[:120], A[3][:120, :8], A[4][:120, :8], 119).values()) / 3, delta=0.7)
+                self.assertEqual(weiter(Z, 120), Z)               # zweiter Lauf am selben Tag aendert nichts
+                Y = weiter(Z, 123)                                # zwei Laeufe verpasst: drei Tage auf einmal
+            self.assertEqual((Y["tag"], len(Y["verlauf"]), len(Y["depots"])), (daten.day_text(T[122]), 3, 5))
+            self.assertEqual({t for _, t in geladen}, {int(T[120])})
+            netto = sum(Z["ziele"][0]["w"].values())              # jeder Kurs steigt um 1 %: es zaehlt nur Kaeufe minus Wetten
+            self.assertAlmostEqual(Y["verlauf"][1][2], 0.01 * netto, places=4)
+        finally:
+            kern.MINI, kern.MODELLE = alt
+
+    def test_the_cloud_waits_for_both_accounts(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = os.path.join(d, "a.json"), os.path.join(d, "b.json")
+            gehirn.speichern(a, {"tag": "2026-12-28"})
+            self.assertIsNone(neu.fertig([a, b]))
+            gehirn.speichern(b, {"tag": "2026-12-27"})
+            self.assertEqual(neu.fertig([a, b]), "2026-12-27")
 
 
 if __name__ == "__main__":

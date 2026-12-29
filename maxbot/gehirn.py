@@ -11,7 +11,7 @@ import time
 
 import numpy as np
 
-from . import daten, kern
+from . import daten, kern, kraken_liga, neu
 from .daten import DAY, day_text
 
 STATE = os.path.join(daten.ROOT, "state", "maxbot.json")
@@ -123,10 +123,19 @@ def schritt(Z, D, now, drei, coefs_for):
     return Z
 
 
+def lies(path):
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+
+
+def speichern(path, Z):
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(Z, f, indent=1, ensure_ascii=False)
+    os.replace(path + ".tmp", path)
+
+
 def main(say=print):
     until = daten.newest_day()
-    Z = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else None
-    if until is None or (Z and day_text(until) <= Z["tag"]):
+    if until is None or day_text(until) <= (neu.fertig((STATE, kraken_liga.STATE)) or ""):
         say("kein neuer Tag")
         return
     T, names, A = daten.ensure(until, say)
@@ -151,13 +160,16 @@ def main(say=print):
         np.savez_compressed(MODELL, monat=np.array(m), c=c)
         return c
 
-    Z = schritt(Z, D, int(time.time() * 1000), wert_drei(), coefs_for)
-    tmp = STATE + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(Z, f, indent=1, ensure_ascii=False)
-    os.replace(tmp, STATE)
+    Z = schritt(lies(STATE), D, int(time.time() * 1000), wert_drei(), coefs_for)
+    speichern(STATE, Z)
     say(f"Tag {Z['tag']}: Wert ohne Hebel {Z['wert1']:.4f}, Maximum-Bot {Z['wert3']:.4f}, haelt {len(Z['haelt'])} Coins, "
         f"neues Ziel mit {len(Z['ziele'][-1]['w'])} Coins")
+    try:
+        K = kraken_liga.schritt(lies(kraken_liga.STATE), D, T, names, A, coefs_for(monat(D, len(D.T) - 1)), int(time.time() * 1000))
+        speichern(kraken_liga.STATE, K)
+        say(f"Auf Kraken, Tag {K['tag']}: Wert {K['wert']:.4f}, haelt {len(K['haelt'])} Positionen, neues Ziel mit {len(K['ziele'][-1]['w'])}")
+    except Exception as e:                                        # Kraken nicht erreichbar: der naechste Lauf holt den Tag nach
+        say(f"Auf Kraken heute noch nicht abgerechnet: {type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":

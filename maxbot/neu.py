@@ -7,8 +7,18 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STATE = os.path.join(ROOT, "state", "maxbot.json")
+KONTEN = [os.path.join(ROOT, "state", n) for n in ("maxbot.json", "maxbot_kraken.json")]
 URL = "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-{}.zip"
+
+
+def fertig(konten=KONTEN):
+    """Bis zu welchem Tag alle Konten abgerechnet sind. None, solange eines davon noch fehlt."""
+    tage = [""] * len(konten)
+    for k, p in enumerate(konten):
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                tage[k] = json.load(f)["tag"]
+    return min(tage) or None
 
 
 def online(day):
@@ -32,7 +42,7 @@ def newer(done, now=None, check=online):
 
 
 if __name__ == "__main__":
-    done = json.load(open(STATE, encoding="utf-8"))["tag"] if os.path.exists(STATE) else None
+    done = fertig()
     try:
         day = newer(done)
     except OSError as e:                                          # nicht erreichbar: der naechste Lauf versucht es wieder
