@@ -506,7 +506,7 @@ Binance veröffentlicht jeden Tag, wie viele Wetten auf jeden Coin offen sind un
 
 - **Es ist ein Rückblick.** Echte Ergebnisse sind fast immer schlechter als gerechnete. Der Beweis fängt erst jetzt an, in der Liga.
 - **Der Weg ist brutal.** Wer am falschen Tag einsteigt, sieht zuerst -50 %.
-- **In der EU geht das so derzeit kaum.** Die Aufsicht ESMA stuft solche Futures seit Februar 2026 [wahrscheinlich als CFDs ein](https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). Für Private ist dann bei Krypto [höchstens 2-facher Einsatz erlaubt, und die einzige dort genannte Börse mit EU-Zulassung hatte im März 2026 zwei Krypto-Verträge](https://datalab.financemagnates.com/compliance-insights/esma-says-crypto-perpetual-futures-are-cfds-targeting-a-60-trillion-market). Der Bot braucht Hunderte.
+- **In der EU geht das nur mit weniger Coins** und deutlich schwächer, siehe Runde 6.
 - **Es funktioniert nur mit kleinen Beträgen.** Er hält rund 63 Coins gleichzeitig, viele davon werden wenig gehandelt.
 
 ### So läuft er in der Liga (Spielgeld)
@@ -514,6 +514,36 @@ Binance veröffentlicht jeden Tag, wie viele Wetten auf jeden Coin offen sind un
 Jeden Vormittag veröffentlicht Binance die Kurse vom Vortag. Damit rechnet er ab und legt fest, was zum nächsten Tagesschluss gekauft und verkauft wird. Der Plan steht dann schon öffentlich im Repo, bevor der Kurs feststeht. So lässt sich nichts schönrechnen. Je Order sind 0,05 % Gebühr und 0,10 % Schlupf eingerechnet, dazu die Zinsen der Futures (im laufenden Monat geschätzt, weil Binance sie erst danach veröffentlicht).
 
 Gerechnet bis 28.12.2026. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py`, `python forschung/strategien.py`, `python forschung/schneller.py` und `python forschung/neue_daten.py`.
+
+## Runde 6: Dasselbe auf einer Börse in der EU (29.12.2026)
+
+In Runde 5 stand hier zuerst, in der EU gehe das kaum. **Das war falsch.** Kraken bietet Privatkunden in Österreich [solche Futures mit bis zu 10-fachem Einsatz an](https://www.kraken.com/de-at/features/futures), derzeit [knapp 200 Stück](https://support.kraken.com/articles/perpetual-contract-specifications-for-clients-in-the-eea). Davon sind 87 unter den 200 Coins, aus denen der Maximum-Bot auswählt.
+
+Nachgerechnet ist alles mit den Kursen, Zinsen und Handelstagen von Kraken, auch für die vielen Coins, die dort wieder gelöscht wurden. Weil die Auswahl kleiner ist, nimmt der Bot je Seite 8 statt 15 Coins. Das wurde nur mit den Jahren bis 2024 entschieden:
+
+| Einsatz | Juli 2022 bis 2024, pro Jahr | größter Rückgang | **2025 und 2026, pro Jahr** | größter Rückgang | nur 2025 | nur 2026 |
+|---|---:|---:|---:|---:|---:|---:|
+| ein Drittel | +40 % | -18 % | +61 % | -16 % | +112 % | +21 % |
+| zwei Drittel | +89 % | -33 % | +145 % | -30 % | +324 % | +40 % |
+| voll, wie in der Liga | +149 % | -46 % | +254 % | -43 % | +698 % | +55 % |
+
+**2026 blieb viel weniger übrig als mit allen Coins von Binance.** Mit vollem Einsatz waren 2025 und 2026 56 % der Tage im Plus, am schlechtesten Tag waren 14 % weg.
+
+| Prüfung mit vollem Einsatz | Juli 2022 bis 2024, pro Jahr | größter Rückgang | 2025 und 2026, pro Jahr | größter Rückgang |
+|---|---:|---:|---:|---:|
+| sofort gehandelt statt einen Tag später | +159 % | -43 % | +293 % | -40 % |
+| drei Tage zu spät gehandelt | +104 % | -54 % | +176 % | -45 % |
+| Kosten 0,25 % je Order | +84 % | -49 % | +167 % | -49 % |
+| Kosten 0,40 % je Order | +18 % | -63 % | +74 % | -62 % |
+| nur die Wetten, 3-fach | +91 % | -57 % | +212 % | -48 % |
+| nur der ruhige Teil | +28 % | -17 % | +11 % | -18 % |
+| ohne seine 10 besten Coins | +18 % | -63 % | +35 % | -59 % |
+
+- **Die Kosten sind eher zu hoch gerechnet:** Laut Orderbuch vom 29.12.2026 kostet eine Order samt Gebühr rund 0,10 %, gerechnet wird mit 0,15 %.
+- **Der Einsatz könnte sinken.** Die Aufsicht ESMA stuft solche Futures [wahrscheinlich als CFDs ein](https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). Dann wäre bei Krypto für Private nur noch 2-facher Einsatz erlaubt, und der Bot käme auf rund 40 % des vollen Einsatzes.
+- Die Liga rechnet weiter mit Binance und Spielgeld. Hier wird bei Kraken nur gelesen, nicht gehandelt.
+
+Nachrechnen: `python forschung/kraken_test.py`.
 
 ## Grenzen dieses Tests
 

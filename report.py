@@ -378,10 +378,7 @@ def round5():
     L += ["### Was dagegen spricht", "",
           "- **Es ist ein Rückblick.** Echte Ergebnisse sind fast immer schlechter als gerechnete. Der Beweis fängt erst jetzt an, in der Liga.",
           f"- **Der Weg ist brutal.** Wer am falschen Tag einsteigt, sieht zuerst {pct(new['low'])}.",
-          "- **In der EU geht das so derzeit kaum.** Die Aufsicht ESMA stuft solche Futures seit Februar 2026 [wahrscheinlich als CFDs ein]"
-          "(https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). "
-          "Für Private ist dann bei Krypto [höchstens 2-facher Einsatz erlaubt, und die einzige dort genannte Börse mit EU-Zulassung hatte im März 2026 zwei Krypto-Verträge]"
-          "(https://datalab.financemagnates.com/compliance-insights/esma-says-crypto-perpetual-futures-are-cfds-targeting-a-60-trillion-market). Der Bot braucht Hunderte.",
+          "- **In der EU geht das nur mit weniger Coins** und deutlich schwächer, siehe Runde 6.",
           f"- **Es funktioniert nur mit kleinen Beträgen.** Er hält rund {m['depot']['coins']:.0f} Coins gleichzeitig, viele davon werden wenig gehandelt.", "",
           "### So läuft er in der Liga (Spielgeld)", "",
           "Jeden Vormittag veröffentlicht Binance die Kurse vom Vortag. Damit rechnet er ab und legt fest, was zum nächsten Tagesschluss gekauft und verkauft wird. "
@@ -389,6 +386,34 @@ def round5():
           "dazu die Zinsen der Futures (im laufenden Monat geschätzt, weil Binance sie erst danach veröffentlicht).", "",
           f"Gerechnet bis {stamp}. Nachrechnen: `python -m maxbot.daten`, dann `python forschung/maxbot_test.py`, `python forschung/strategien.py`, `python forschung/schneller.py` und `python forschung/neue_daten.py`."]
     return L
+
+
+def round6():
+    """Der Maximum-Bot auf einer Boerse, die es in der EU gibt: Zahlen aus forschung/kraken_test.py."""
+    k = cached("maxbot", "kraken.json")
+    if not k:
+        return []
+    cell = lambda r: "**pleite** | alles weg" if r["pleite"] else f"{pct(r['year'])} | {pct(r['low'])}"
+    voll = k["stufen"][-1][2]
+    L = ["", "## Runde 6: Dasselbe auf einer Börse in der EU (29.12.2026)", "",
+         "In Runde 5 stand hier zuerst, in der EU gehe das kaum. **Das war falsch.** Kraken bietet Privatkunden in Österreich "
+         "[solche Futures mit bis zu 10-fachem Einsatz an](https://www.kraken.com/de-at/features/futures), derzeit "
+         "[knapp 200 Stück](https://support.kraken.com/articles/perpetual-contract-specifications-for-clients-in-the-eea). "
+         f"Davon sind {list(k['topf'].values())[-1]} unter den 200 Coins, aus denen der Maximum-Bot auswählt.", "",
+         "Nachgerechnet ist alles mit den Kursen, Zinsen und Handelstagen von Kraken, auch für die vielen Coins, die dort wieder gelöscht wurden. Weil die Auswahl kleiner ist, nimmt der Bot "
+         "je Seite 8 statt 15 Coins. Das wurde nur mit den Jahren bis 2024 entschieden:", "",
+         "| Einsatz | Juli 2022 bis 2024, pro Jahr | größter Rückgang | **2025 und 2026, pro Jahr** | größter Rückgang | nur 2025 | nur 2026 |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for (_, a, b), name in zip(k["stufen"], ("ein Drittel", "zwei Drittel", "voll, wie in der Liga")):
+        L.append(f"| {name} | {cell(a)} | {cell(b)} | {pct(b['years']['2025'])} | {pct(b['years']['2026'])} |")
+    L += ["", f"**2026 blieb viel weniger übrig als mit allen Coins von Binance.** Mit vollem Einsatz waren 2025 und 2026 {share(voll['plus_days'])} der Tage im Plus, am schlechtesten Tag waren {share(-voll['worst_day'])} weg.", "",
+          "| Prüfung mit vollem Einsatz | Juli 2022 bis 2024, pro Jahr | größter Rückgang | 2025 und 2026, pro Jahr | größter Rückgang |", "|---|---:|---:|---:|---:|"]
+    L += [f"| {n} | {cell(a)} | {cell(b)} |" for n, a, b in k["proben"][1:]]
+    return L + ["", "- **Die Kosten sind eher zu hoch gerechnet:** Laut Orderbuch vom 29.12.2026 kostet eine Order samt Gebühr rund 0,10 %, gerechnet wird mit 0,15 %.",
+                "- **Der Einsatz könnte sinken.** Die Aufsicht ESMA stuft solche Futures [wahrscheinlich als CFDs ein]"
+                "(https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). "
+                "Dann wäre bei Krypto für Private nur noch 2-facher Einsatz erlaubt, und der Bot käme auf rund 40 % des vollen Einsatzes.",
+                "- Die Liga rechnet weiter mit Binance und Spielgeld. Hier wird bei Kraken nur gelesen, nicht gehandelt.", "",
+                "Nachrechnen: `python forschung/kraken_test.py`."]
 
 
 def main():
@@ -527,6 +552,7 @@ def main():
     L += round3()
     L += round4()
     L += round5()
+    L += round6()
     L += ["", "## Grenzen dieses Tests", "",
           "- **Überlebende:** Getestet wurden nur Coins, die es heute noch auf Binance gibt. Tausende Meme-Coins, "
           "die auf null gefallen und verschwunden sind, fehlen. Meme-Ergebnisse sind dadurch eher zu gut.",

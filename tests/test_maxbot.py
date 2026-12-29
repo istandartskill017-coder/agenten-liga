@@ -11,7 +11,7 @@ from maxbot import neu  # noqa: E402
 try:
     import numpy as np
     import pandas  # noqa: F401
-    from maxbot import daten, gehirn, kern
+    from maxbot import daten, gehirn, kern, kraken
 except ImportError:
     np = None
 
@@ -188,6 +188,45 @@ class Abrechnung(unittest.TestCase):
             self.assertEqual((Z["tag"], len(Z["verlauf"]), len(Z["depots"])), (daten.day_text(T[111]), 2, 5))
         finally:
             kern.MINI, kern.MODELLE = alt
+
+
+@unittest.skipIf(np is None, "numpy und pandas fehlen")
+class Kraken(unittest.TestCase):
+    def test_names(self):
+        self.assertEqual([kraken.kontrakt(s) for s in ("BTCUSDT", "ETHUSDT", "1000PEPEUSDT", "1000000MOGUSDT")],
+                         ["PF_XBTUSD", "PF_ETHUSD", "PF_PEPEUSD", "PF_MOGUSD"])
+
+    def test_only_coins_that_really_trade_there(self):
+        """Gut, in anderer Stueckelung, fremder Coin mit gleichem Kuerzel, kaum gehandelt, zu neu, gar nicht da."""
+        kurs = np.full((30, 6), 5.0)
+        mark, menge = kurs.copy(), np.ones((30, 6))
+        mark[:, 1], mark[:, 2] = 0.005, 7.0
+        menge[:, 3] = np.arange(30) % 3 == 0
+        menge[:20, 4], mark[:, 5] = 0, np.nan
+        self.assertEqual(kraken.handelbar(mark, menge, kurs)[-1].tolist(), [True, True, False, False, False, False])
+
+    def test_choice_stays_inside_the_mask(self):
+        D = kern.bereit(*market(120, 60))
+        days, E = [100, 110, 119], np.random.default_rng(1).normal(size=(3, len(D.syms)))
+        nur = np.random.default_rng(2).random(E.shape) < 0.5
+        W = kern.tagesdepot(D, days, E, 8, nur)
+        self.assertTrue((W[~nur] == 0).all())
+        self.assertEqual(((W > 0).sum(1).tolist(), (W < 0).sum(1).tolist()), ([8] * 3, [8] * 3))
+        np.testing.assert_allclose(np.abs(W).sum(1), 1)
+        np.testing.assert_array_equal(kern.tagesdepot(D, days, E), kern.tagesdepot(D, days, E, nur=np.ones(E.shape, bool)))
+
+    def test_big_coins_with_brake(self):
+        T = np.arange(200) * DAY + daten.day_ms("2024-01-01")     # ein Montag
+        lauf = 1 + np.arange(1, 9) / 1000                         # jeder Coin steigt gleichmaessig, der letzte am staerksten
+        C, U = 100 * lauf ** np.arange(200)[:, None], np.full((200, 8), 1e8)
+        beste = set(kraken.GROSSE[-3:])
+        self.assertEqual(set(kraken.grosse_coins(T, C, U, 190)), beste)
+        C[185, 0] = 1                                             # ein einziger Tag unter dem Schnitt (Donnerstag) ...
+        self.assertEqual([set(kraken.grosse_coins(T, C, U, t)) for t in (184, 185, 188, 189)], [beste, set(), set(), beste])   # ... heisst: raus bis Montag
+
+    def test_both_parts_together(self):
+        a = kraken.zusammen({"PF_XBTUSD": 0.1, "PF_XUSD": -0.05}, {"PF_XBTUSD": 1 / 9, kraken.GOLD: 1 / 3})
+        self.assertEqual({k: round(x, 4) for k, x in a.items()}, {"PF_XBTUSD": 0.4111, "PF_XUSD": -0.15, kraken.GOLD: 0.3333})
 
 
 if __name__ == "__main__":

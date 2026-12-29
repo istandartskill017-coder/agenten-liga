@@ -122,7 +122,7 @@ def kennzahlen(T, syms, A, rhythmus=7):
     nan = np.full((1, n_coins), np.nan)
     after = lambda x: np.vstack([x[1:], nan])
     return types.SimpleNamespace(
-        T=T, syms=syms, keys=keys, X=X, live=~np.isnan(C), age=np.nan_to_num(age, nan=-1), vol=np.nan_to_num(std(rr, 30).to_numpy()),
+        T=T, syms=syms, keys=keys, X=X, kurs=C, live=~np.isnan(C), age=np.nan_to_num(age, nan=-1), vol=np.nan_to_num(std(rr, 30).to_numpy()),
         umsatz=np.nan_to_num(mean(q, 30).to_numpy()), nxt=np.nan_to_num(after(r)), pay=np.nan_to_num(after(F)),
         lo=np.nan_to_num(after(L) / C - 1), hi=np.nan_to_num(after(H) / C - 1))
 
@@ -238,9 +238,11 @@ def note(S):
     return np.where(m, (S - mu) / sd, 0)
 
 
-def tagesdepot(D, days, E, je_seite=SEITE):
-    """Je Tag die besten 15 kaufen und die schlechtesten 15 verkaufen, wilde Coins kleiner. Summe der Betraege = 1."""
+def tagesdepot(D, days, E, je_seite=SEITE, nur=None):
+    """Je Tag die besten 15 kaufen und die schlechtesten 15 verkaufen, wilde Coins kleiner. Summe der Betraege = 1.
+    nur = Coins, die ueberhaupt in Frage kommen (Tage x Coins), zum Beispiel weil es sie an einer Boerse gibt."""
     M = auswahl(D, max(m[0] for m in MODELLE))[days]
+    M = M if nur is None else M & nur
     n, vol = M.sum(1, keepdims=True), D.vol[days]
     r = np.argsort(np.argsort(np.where(M, E, np.inf), 1, kind="stable"), 1, kind="stable")
     s = np.where(M & (r < je_seite), -1.0, np.where(M & (r >= n - je_seite), 1.0, 0.0)) / np.maximum(vol, 0.02) * (vol > 0)
