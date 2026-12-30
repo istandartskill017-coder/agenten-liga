@@ -585,7 +585,42 @@ Jeder Tag seit Juli 2022 einmal als erster Tag. In Klammern das schlechteste Erg
 
 Das sind viereinhalb Jahre, die sich stark überschneiden, also nur wenige unabhängige Versuche.
 
-Nachrechnen: `python forschung/kraken_test.py` und `python forschung/kraken_fragen.py`.
+### Geht auf Kraken noch mehr? (30.12.2026)
+
+Entschieden wird wieder nur mit den Jahren bis 2024, nach dem Sharpe (Gewinn im Verhältnis zum Auf und Ab). 2025 und 2026 zeigen, ob es hält.
+
+**Mehr Coins zur Auswahl oder eine andere Aufteilung: nein.** Die heutige Fassung ist die beste, mit mehr Coins waren 2025 und 2026 deutlich schlechter:
+
+| Auswahl | Juli 2022 bis 2024, pro Jahr | größter Rückgang | Sharpe bis 2024 | 2025 | 2026 | größter Rückgang |
+|---|---:|---:|---:|---:|---:|---:|
+| 87 Coins (aus den 200 größten), 6 je Seite | +145 % | -54 % | 1,82 | +674 % | +75 % | -54 % |
+| **87 Coins (aus den 200 größten), 8 je Seite, wie jetzt** | +149 % | -46 % | 1,97 | +698 % | +55 % | -43 % |
+| 87 Coins (aus den 200 größten), 10 je Seite | +109 % | -42 % | 1,74 | +670 % | +43 % | -37 % |
+| 87 Coins (aus den 200 größten), 12 je Seite | +105 % | -38 % | 1,80 | +533 % | +38 % | -37 % |
+| 110 Coins (aus den 300 größten), 8 je Seite | +130 % | -44 % | 1,87 | +521 % | +50 % | -68 % |
+| 118 Coins (aus den 400 größten), 8 je Seite | +130 % | -44 % | 1,87 | +345 % | +6 % | -73 % |
+
+**Mehr Einsatz: auf dem Papier ja, aber der Preis ist hoch.** 2026 kam kaum mehr heraus, zwischendurch war viel mehr weg:
+
+| Wetten | Juli 2022 bis 2024, pro Jahr | größter Rückgang | 2025 | 2026 | größter Rückgang |
+|---|---:|---:|---:|---:|---:|
+| 3-fach, wie jetzt | +149 % | -46 % | +698 % | +55 % | -43 % |
+| 4-fach | +216 % | -57 % | +1.320 % | +65 % | -55 % |
+| 5-fach | +289 % | -66 % | +2.285 % | +68 % | -64 % |
+| 6-fach | +364 % | -73 % | +3.685 % | +64 % | -72 % |
+| 8-fach | **pleite** | alles weg | **pleite** | - | alles weg |
+
+**Billigere Orders: Das wäre der einzige Hebel ohne mehr Risiko:**
+
+| Kosten je Order | Juli 2022 bis 2024, pro Jahr | größter Rückgang | 2025 | 2026 | größter Rückgang |
+|---|---:|---:|---:|---:|---:|
+| 0,05 % | +235 % | -43 % | +980 % | +102 % | -37 % |
+| 0,10 % | +188 % | -44 % | +829 % | +77 % | -40 % |
+| 0,15 %, so wird gerechnet | +149 % | -46 % | +698 % | +55 % | -43 % |
+
+Der Versuch dazu: sich 12 Minuten lang zum besseren Preis anstellen, statt sofort zuzuschlagen. Zugesehen bei 87 Coins mit den echten Kursen und Geschäften in der Nacht auf den 30.12.2026, bestellt wurde nichts. Sofort kostet eine Order samt Gebühr 0,12 %, mit Geduld 0,10 %. Im ersten Durchgang waren es 0,05 % weniger, im zweiten 0,01 % mehr. **Zu wenig und zu unsicher, deshalb handelt der Bot weiter sofort.**
+
+Nachrechnen: `python forschung/kraken_test.py`, `python forschung/kraken_fragen.py`, `python forschung/kraken_mehr.py` und `python forschung/kraken_geduld.py`.
 
 ## Grenzen dieses Tests
 

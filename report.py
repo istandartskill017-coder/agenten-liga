@@ -413,7 +413,7 @@ def round6():
                 "(https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds). "
                 "Dann wäre bei Krypto für Private nur noch 2-facher Einsatz erlaubt, und der Bot käme auf rund 40 % des vollen Einsatzes.",
                 "- **Live-Vergleich:** Seit 30.12.2026 spielt diese Fassung als „Maximum-Bot auf Kraken“ in der Liga mit, mit Spielgeld und den echten Kursen und Zinsen von Kraken. "
-                "Bei Kraken wird hier nur gelesen, nicht gehandelt."] + kraken_fragen() + ["", "Nachrechnen: `python forschung/kraken_test.py` und `python forschung/kraken_fragen.py`."]
+                "Bei Kraken wird hier nur gelesen, nicht gehandelt."] + kraken_fragen() + kraken_mehr() + ["", "Nachrechnen: `python forschung/kraken_test.py`, `python forschung/kraken_fragen.py`, `python forschung/kraken_mehr.py` und `python forschung/kraken_geduld.py`."]
 
 
 def kraken_fragen():
@@ -439,6 +439,38 @@ def kraken_fragen():
     for n, r in x["start"].items():
         L.append(f"| {n} | " + " | ".join(f"{share(v[0])} ({pct(v[2])})" for v in r.values()) + " |")
     return L + ["", "Das sind viereinhalb Jahre, die sich stark überschneiden, also nur wenige unabhängige Versuche."]
+
+
+def kraken_mehr():
+    """Mehr Coins, mehr Einsatz, billigere Orders? (Zahlen aus forschung/kraken_mehr.py)"""
+    x = cached("maxbot", "mehr.json")
+    if not x:
+        return []
+    kopf = "| {} | Juli 2022 bis 2024, pro Jahr | größter Rückgang | {}2025 | 2026 | größter Rückgang |"
+    zeile = lambda n, a, b, extra="": f"| {n} | " + ("**pleite** | alles weg | " if a["pleite"] else f"{pct(a['year'])} | {pct(a['low'])} | ") + extra + (
+        "**pleite** | - | alles weg |" if b["pleite"] else f"{pct(b['years']['2025'])} | {pct(b['years']['2026'])} | {pct(b['low'])} |")
+    L = ["", "### Geht auf Kraken noch mehr? (30.12.2026)", "",
+         "Entschieden wird wieder nur mit den Jahren bis 2024, nach dem Sharpe (Gewinn im Verhältnis zum Auf und Ab). 2025 und 2026 zeigen, ob es hält.", "",
+         "**Mehr Coins zur Auswahl oder eine andere Aufteilung: nein.** Die heutige Fassung ist die beste, mit mehr Coins waren 2025 und 2026 deutlich schlechter:", "",
+         kopf.format("Auswahl", "Sharpe bis 2024 | "), "|---|---:|---:|---:|---:|---:|---:|"]
+    bester = max(x["auswahl"], key=lambda r: r[3]["sharpe"])
+    for r in x["auswahl"]:
+        if r[0] == 200 or r[2] == 8:
+            n = f"{r[1]} Coins (aus den {r[0]} größten), {r[2]} je Seite"
+            L.append(zeile(f"**{n}, wie jetzt**" if r is bester and r[:3:2] == [200, 8] else n, r[3], r[4], num(r[3]["sharpe"]) + " | "))
+    L += ["", "**Mehr Einsatz: auf dem Papier ja, aber der Preis ist hoch.** 2026 kam kaum mehr heraus, zwischendurch war viel mehr weg:", "", kopf.format("Wetten", ""), "|---|---:|---:|---:|---:|---:|"]
+    L += [zeile(f"{3 * r[0]:.0f}-fach" + (", wie jetzt" if r[0] == 1 else ""), r[1], r[2]) for r in x["einsatz"] if r[0] >= 1]
+    L += ["", "**Billigere Orders: Das wäre der einzige Hebel ohne mehr Risiko:**", "", kopf.format("Kosten je Order", ""), "|---|---:|---:|---:|---:|---:|"]
+    L += [zeile(f"{num(100 * r[0])} %" + (", so wird gerechnet" if r[0] == 0.0015 else ""), r[1], r[2]) for r in x["kosten"]]
+    g = cached("maxbot", "geduld.json")
+    if g:
+        w = g["werte"]
+        teil = lambda z: (sum(r[1] for r in z) / len(z), sum(r[2] + r[3] for r in z) / len(z) / 2)
+        (sofort, geduldig), halb = teil(w), [a - b for a, b in map(teil, (w[:len(w) // 2], w[len(w) // 2:]))]
+        L += ["", f"Der Versuch dazu: sich {g['minuten']} Minuten lang zum besseren Preis anstellen, statt sofort zuzuschlagen. Zugesehen bei {len({r[0] for r in w})} Coins mit den echten Kursen "
+              f"und Geschäften in der Nacht auf den {g['zeit'][8:10]}.{g['zeit'][5:7]}.{g['zeit'][:4]}, bestellt wurde nichts. Sofort kostet eine Order samt Gebühr {num(100 * sofort)} %, mit Geduld {num(100 * geduldig)} %. "
+              f"Im ersten Durchgang waren es {num(100 * halb[0])} % weniger, im zweiten {num(-100 * halb[1])} % mehr. **Zu wenig und zu unsicher, deshalb handelt der Bot weiter sofort.**"]
+    return L
 
 
 def main():
