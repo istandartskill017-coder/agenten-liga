@@ -2,17 +2,17 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-31 07:18 UTC · **läuft seit:** 10,6 Tagen · **Lauf:** ok · 11 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
+**Stand:** 2026-12-31 15:45 UTC · **läuft seit:** 10,9 Tagen · **Lauf:** ok · 2 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | **Angst-und-Gier-Agent** | 1.087 | +8,7 % | -4,5 % | 0 | - | BTC |
-| 2 | **Nur Bitcoin halten** | 1.087 | +8,7 % | -4,5 % | 0 | - | BTC |
+| 1 | **Angst-und-Gier-Agent** | 1.082 | +8,2 % | -4,5 % | 0 | - | BTC |
+| 2 | **Nur Bitcoin halten** | 1.082 | +8,2 % | -4,5 % | 0 | - | BTC |
 | 3 | **Kerzen-Agent** | 1.057 | +5,7 % | -1,7 % | 11 | 73 % | BNB, SOL |
-| 4 | **Meme-Coins halten** | 1.025 | +2,5 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
-| 5 | **Große Coins halten** | 1.012 | +1,2 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
-| 6 | **Drei Märkte halten** (seit 29.12.) | 1.011 | +1,1 % | -1,0 % | 0 | - | BTC, PAXG, QQQ |
-| 7 | **Dip-Käufer** | 1.008 | +0,8 % | -0,1 % | 1 | 100 % | nur Bargeld |
+| 4 | **Meme-Coins halten** | 1.009 | +0,9 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 5 | **Drei Märkte halten** (seit 29.12.) | 1.008 | +0,8 % | -1,0 % | 0 | - | BTC, PAXG, QQQ |
+| 6 | **Dip-Käufer** | 1.008 | +0,8 % | -0,1 % | 1 | 100 % | nur Bargeld |
+| 7 | **Große Coins halten** | 1.003 | +0,3 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
 | 8 | **Mix-Agent (Krypto + Gold)** (seit 29.12.) | 1.001 | +0,1 % | -0,1 % | 1 | 0 % | ADA, BNB, BTC, ETH, LINK, SOL |
 | 9 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 10 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
@@ -20,18 +20,18 @@
 | 12 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 13 | **Gold-Trend-Agent** (seit 29.12.) | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 14 | **Trend-Agent** | 999 | -0,1 % | -1,0 % | 6 | 17 % | ADA, BNB, BTC, ETH, LINK, SOL |
-| 15 | **Momentum-Agent** | 999 | -0,1 % | -2,8 % | 0 | - | PEPE |
-| 16 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
-| 17 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
-| 18 | **Maximum-Bot ohne Hebel** (seit 29.12.) | 996 | -0,4 % | -0,4 % | 0 | - | siehe unten |
-| 19 | **Drei-Märkte-Agent** (seit 29.12.) | 993 | -0,7 % | -1,1 % | 0 | - | PAXG, QQQ |
-| 20 | **Nur Gold halten** (seit 29.12.) | 993 | -0,7 % | -1,9 % | 0 | - | PAXG |
-| 21 | **Maximum-Bot auf Kraken** (seit 29.12.) | 992 | -0,8 % | -0,8 % | 0 | - | siehe unten |
-| 22 | **Maximum-Bot** (seit 29.12.) | 989 | -1,1 % | -1,1 % | 0 | - | siehe unten |
-| 23 | **Meme-Trend-Agent** | 988 | -1,2 % | -2,2 % | 13 | 8 % | BONK, MEME, PENGU, PEPE, TRUMP, WIF |
-| 24 | **Tagesausbruch** | 987 | -1,3 % | -1,9 % | 3 | 33 % | BNB, ETH |
-| 25 | **Trend-Agent schnell** | 985 | -1,5 % | -3,4 % | 17 | 6 % | ADA, AVAX, BNB, BTC, ETH, LINK, SOL |
-| 26 | **Daytrader** | 945 | -5,5 % | -5,8 % | 6 | 0 % | BTC, PEPE |
+| 15 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
+| 16 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
+| 17 | **Nur Gold halten** (seit 29.12.) | 995 | -0,5 % | -1,9 % | 0 | - | PAXG |
+| 18 | **Maximum-Bot ohne Hebel** (seit 29.12.) | 993 | -0,7 % | -0,7 % | 0 | - | siehe unten |
+| 19 | **Drei-Märkte-Agent** (seit 29.12.) | 992 | -0,8 % | -1,1 % | 0 | - | PAXG, QQQ |
+| 20 | **Momentum-Agent** | 991 | -0,9 % | -2,8 % | 0 | - | PEPE |
+| 21 | **Tagesausbruch** | 984 | -1,6 % | -2,3 % | 3 | 33 % | BNB, ETH |
+| 22 | **Trend-Agent schnell** | 981 | -1,9 % | -3,4 % | 17 | 6 % | ADA, AVAX, BNB, BTC, ETH, LINK, SOL |
+| 23 | **Meme-Trend-Agent** | 980 | -2,0 % | -2,2 % | 13 | 8 % | BONK, MEME, PENGU, PEPE, TRUMP, WIF |
+| 24 | **Maximum-Bot** (seit 29.12.) | 978 | -2,2 % | -2,2 % | 0 | - | siehe unten |
+| 25 | **Maximum-Bot auf Kraken** (seit 29.12.) | 944 | -5,6 % | -5,6 % | 0 | - | siehe unten |
+| 26 | **Daytrader** | 935 | -6,5 % | -6,5 % | 7 | 0 % | BTC |
 
 ![Verlauf](state/chart.svg)
 
@@ -66,26 +66,27 @@
 
 ## Was der Maximum-Bot gerade macht
 
-Abgerechnet bis 2026-12-29. Entschieden wird jeden Vormittag, ausgeführt zum nächsten Tagesschluss (00:00 Uhr UTC). Die Prozente sind der Anteil am Konto beim 3-fachen Einsatz. Je Order werden 0,05 % Gebühr und 0,10 % Schlupf auf den vollen Einsatz abgezogen.
+Abgerechnet bis 2026-12-30. Entschieden wird jeden Vormittag, ausgeführt zum nächsten Tagesschluss (00:00 Uhr UTC). Die Prozente sind der Anteil am Konto beim 3-fachen Einsatz. Je Order werden 0,05 % Gebühr und 0,10 % Schlupf auf den vollen Einsatz abgezogen.
 
-- **Gekauft:** 26 Coins, die größten: TRX 29,7 %, HYPE 15,2 %, CC 14,7 %, BTC 13,0 %, ETH 11,9 %, LTC 8,3 %, VVV 8,1 %, AZTEC 7,7 %
-- **Wette auf fallende Kurse:** 28 Coins, die größten: NEAR 16,5 %, FET 16,4 %, WLD 13,5 %, Q 13,5 %, ASTER 9,2 %, MMT 7,9 %, ARIA 7,1 %, SIREN 6,1 %
-- **Plan, kaufen:** 26 Coins, die größten: TRX 30,5 %, ETH 15,4 %, BTC 13,3 %, HYPE 12,1 %, CC 11,5 %, VVV 8,5 %, AZTEC 7,9 %, IDOL 6,4 %
-- **Plan, auf fallende Kurse wetten:** 31 Coins, die größten: FET 16,8 %, NEAR 16,6 %, WLD 11,0 %, Q 10,3 %, ASTER 9,2 %, BIGTIME 8,7 %, MMT 8,7 %, ARIA 7,1 %
+- **Gekauft:** 26 Coins, die größten: TRX 30,5 %, ETH 15,4 %, BTC 13,3 %, HYPE 12,1 %, CC 11,5 %, VVV 8,5 %, AZTEC 7,9 %, IDOL 6,4 %
+- **Wette auf fallende Kurse:** 31 Coins, die größten: FET 16,8 %, NEAR 16,6 %, WLD 11,0 %, Q 10,3 %, ASTER 9,2 %, BIGTIME 8,7 %, MMT 8,7 %, ARIA 7,1 %
+- **Plan, kaufen:** 27 Coins, die größten: TRX 31,8 %, ETH 16,0 %, BTC 13,9 %, HYPE 9,2 %, VVV 8,9 %, CC 8,8 %, AZTEC 8,3 %, IDOL 6,8 %
+- **Plan, auf fallende Kurse wetten:** 30 Coins, die größten: FET 16,3 %, NEAR 15,5 %, ASTER 12,0 %, BIGTIME 11,3 %, MMT 9,0 %, WLD 7,9 %, ARIA 7,1 %, Q 6,5 %
 
 ## Was der Maximum-Bot auf Kraken gerade macht
 
-Abgerechnet bis 2026-12-29. Entschieden wird jeden Vormittag, ausgeführt zum nächsten Tagesschluss (00:00 Uhr UTC). Die Prozente sind der Anteil am Konto, PAXG ist Gold und QQQX der Nasdaq-100. Je Order werden 0,05 % Gebühr und 0,10 % Schlupf auf den vollen Einsatz abgezogen.
+Abgerechnet bis 2026-12-30. Entschieden wird jeden Vormittag, ausgeführt zum nächsten Tagesschluss (00:00 Uhr UTC). Die Prozente sind der Anteil am Konto, PAXG ist Gold und QQQX der Nasdaq-100. Je Order werden 0,05 % Gebühr und 0,10 % Schlupf auf den vollen Einsatz abgezogen.
 
-- **Gekauft:** 17 Coins, die größten: TRX 39,1 %, PAXG 33,3 %, QQQX 33,3 %, HYPE 20,0 %, ETH 19,7 %, BTC 17,1 %, LTC 14,4 %, BONK 10,2 %
-- **Wette auf fallende Kurse:** 13 Coins, die größten: NEAR 23,5 %, FET 23,3 %, ASTER 23,2 %, WLD 19,3 %, ETHFI 14,7 %, FIL 9,2 %, EGLD 8,9 %, RIVER 6,4 %
-- **Plan, kaufen:** 16 Coins, die größten: TRX 40,5 %, PAXG 33,3 %, QQQX 33,3 %, ETH 20,4 %, BTC 17,7 %, HYPE 16,2 %, LTC 10,9 %, APE 9,5 %
-- **Plan, auf fallende Kurse wetten:** 16 Coins, die größten: FET 23,3 %, NEAR 22,9 %, ASTER 22,6 %, WLD 15,0 %, ETHFI 14,7 %, FIL 8,6 %, RIVER 6,2 %, EGLD 5,6 %
+- **Gekauft:** 16 Coins, die größten: TRX 40,5 %, PAXG 33,3 %, QQQX 33,3 %, ETH 20,4 %, BTC 17,7 %, HYPE 16,2 %, LTC 10,9 %, APE 9,5 %
+- **Wette auf fallende Kurse:** 16 Coins, die größten: FET 23,3 %, NEAR 22,9 %, ASTER 22,6 %, WLD 15,0 %, ETHFI 14,7 %, FIL 8,6 %, RIVER 6,2 %, EGLD 5,6 %
+- **Plan, kaufen:** 16 Coins, die größten: TRX 41,8 %, PAXG 33,3 %, QQQX 33,3 %, ETH 21,0 %, BTC 18,2 %, HYPE 12,5 %, APE 9,8 %, NIGHT 9,7 %
+- **Plan, auf fallende Kurse wetten:** 17 Coins, die größten: FET 23,6 %, ASTER 22,5 %, NEAR 22,3 %, ETHFI 14,7 %, WLD 11,3 %, FIL 8,3 %, TIA 7,6 %, RIVER 6,5 %
 
 ## Letzte abgeschlossene Trades
 
 | Ende (UTC) | Agent | Coin | Ergebnis | Grund |
 |---|---|---|---:|---|
+| 2026-12-31 15:45 | Daytrader | PEPE | -4,5 % | Stopp |
 | 2026-12-31 07:18 | Kerzen-Agent | BTC | +3,9 % | Ziel erreicht |
 | 2026-12-30 23:20 | Kerzen-Agent | SOL | -1,9 % | Stopp |
 | 2026-12-30 09:52 | Dip-Käufer | ETH | +2,3 % | Erholt (über dem 5er-Schnitt) |
@@ -97,7 +98,6 @@ Abgerechnet bis 2026-12-29. Entschieden wird jeden Vormittag, ausgeführt zum n�
 | 2026-12-29 04:55 | Meme-Trend-Agent | DOGE | -3,3 % | Trend 0/4 |
 | 2026-12-29 04:55 | Meme-Trend-Agent | FLOKI | -6,0 % | Trend 0/4 |
 | 2026-12-29 04:55 | Trend-Agent | XRP | 0,0 % | Trend 0/4 |
-| 2026-12-28 12:25 | Trend-Agent schnell | LINK | -4,7 % | Trend 0/4 |
 
 ## Wichtig
 
