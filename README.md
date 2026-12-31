@@ -2,36 +2,36 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2026-12-31 15:45 UTC · **läuft seit:** 10,9 Tagen · **Lauf:** ok · 2 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
+**Stand:** 2026-12-31 22:11 UTC · **läuft seit:** 11,2 Tagen · **Lauf:** ok · 6 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | **Angst-und-Gier-Agent** | 1.082 | +8,2 % | -4,5 % | 0 | - | BTC |
-| 2 | **Nur Bitcoin halten** | 1.082 | +8,2 % | -4,5 % | 0 | - | BTC |
-| 3 | **Kerzen-Agent** | 1.057 | +5,7 % | -1,7 % | 11 | 73 % | BNB, SOL |
-| 4 | **Meme-Coins halten** | 1.009 | +0,9 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
-| 5 | **Drei Märkte halten** (seit 29.12.) | 1.008 | +0,8 % | -1,0 % | 0 | - | BTC, PAXG, QQQ |
-| 6 | **Dip-Käufer** | 1.008 | +0,8 % | -0,1 % | 1 | 100 % | nur Bargeld |
-| 7 | **Große Coins halten** | 1.003 | +0,3 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
-| 8 | **Mix-Agent (Krypto + Gold)** (seit 29.12.) | 1.001 | +0,1 % | -0,1 % | 1 | 0 % | ADA, BNB, BTC, ETH, LINK, SOL |
-| 9 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 10 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 11 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 12 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 13 | **Gold-Trend-Agent** (seit 29.12.) | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 14 | **Trend-Agent** | 999 | -0,1 % | -1,0 % | 6 | 17 % | ADA, BNB, BTC, ETH, LINK, SOL |
-| 15 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
-| 16 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
-| 17 | **Nur Gold halten** (seit 29.12.) | 995 | -0,5 % | -1,9 % | 0 | - | PAXG |
-| 18 | **Maximum-Bot ohne Hebel** (seit 29.12.) | 993 | -0,7 % | -0,7 % | 0 | - | siehe unten |
-| 19 | **Drei-Märkte-Agent** (seit 29.12.) | 992 | -0,8 % | -1,1 % | 0 | - | PAXG, QQQ |
-| 20 | **Momentum-Agent** | 991 | -0,9 % | -2,8 % | 0 | - | PEPE |
-| 21 | **Tagesausbruch** | 984 | -1,6 % | -2,3 % | 3 | 33 % | BNB, ETH |
-| 22 | **Trend-Agent schnell** | 981 | -1,9 % | -3,4 % | 17 | 6 % | ADA, AVAX, BNB, BTC, ETH, LINK, SOL |
-| 23 | **Meme-Trend-Agent** | 980 | -2,0 % | -2,2 % | 13 | 8 % | BONK, MEME, PENGU, PEPE, TRUMP, WIF |
-| 24 | **Maximum-Bot** (seit 29.12.) | 978 | -2,2 % | -2,2 % | 0 | - | siehe unten |
+| 1 | **Angst-und-Gier-Agent** | 1.054 | +5,4 % | -4,5 % | 0 | - | BTC |
+| 2 | **Nur Bitcoin halten** | 1.054 | +5,4 % | -4,5 % | 0 | - | BTC |
+| 3 | **Kerzen-Agent** | 1.042 | +4,2 % | -1,7 % | 11 | 73 % | BNB, SOL |
+| 4 | **Dip-Käufer** | 1.008 | +0,8 % | -0,1 % | 1 | 100 % | nur Bargeld |
+| 5 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 6 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 7 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 8 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 9 | **Gold-Trend-Agent** (seit 29.12.) | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
+| 10 | **Mix-Agent (Krypto + Gold)** (seit 29.12.) | 999 | -0,1 % | -0,2 % | 1 | 0 % | ADA, BNB, BTC, ETH, LINK, SOL |
+| 11 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
+| 12 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
+| 13 | **Drei Märkte halten** (seit 29.12.) | 997 | -0,3 % | -1,3 % | 0 | - | BTC, PAXG, QQQ |
+| 14 | **Meme-Coins halten** | 996 | -0,4 % | -6,2 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 15 | **Trend-Agent** | 995 | -0,5 % | -1,0 % | 6 | 17 % | ADA, BNB, BTC, ETH, LINK, SOL |
+| 16 | **Nur Gold halten** (seit 29.12.) | 994 | -0,6 % | -1,9 % | 0 | - | PAXG |
+| 17 | **Maximum-Bot ohne Hebel** (seit 29.12.) | 993 | -0,7 % | -0,7 % | 0 | - | siehe unten |
+| 18 | **Drei-Märkte-Agent** (seit 29.12.) | 990 | -1,0 % | -1,1 % | 0 | - | PAXG, QQQ |
+| 19 | **Momentum-Agent** | 984 | -1,6 % | -2,8 % | 0 | - | PEPE |
+| 20 | **Große Coins halten** | 980 | -2,0 % | -5,8 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 21 | **Maximum-Bot** (seit 29.12.) | 978 | -2,2 % | -2,2 % | 0 | - | siehe unten |
+| 22 | **Meme-Trend-Agent** | 976 | -2,4 % | -2,5 % | 13 | 8 % | BONK, MEME, PENGU, PEPE, TRUMP, WIF |
+| 23 | **Tagesausbruch** | 973 | -2,7 % | -3,3 % | 3 | 33 % | BNB, ETH |
+| 24 | **Trend-Agent schnell** | 964 | -3,6 % | -3,9 % | 20 | 5 % | BNB, BTC, ETH, SOL |
 | 25 | **Maximum-Bot auf Kraken** (seit 29.12.) | 944 | -5,6 % | -5,6 % | 0 | - | siehe unten |
-| 26 | **Daytrader** | 935 | -6,5 % | -6,5 % | 7 | 0 % | BTC |
+| 26 | **Daytrader** | 926 | -7,4 % | -7,4 % | 8 | 0 % | nur Bargeld |
 
 ![Verlauf](state/chart.svg)
 
@@ -86,6 +86,10 @@ Abgerechnet bis 2026-12-30. Entschieden wird jeden Vormittag, ausgeführt zum n�
 
 | Ende (UTC) | Agent | Coin | Ergebnis | Grund |
 |---|---|---|---:|---|
+| 2026-12-31 22:11 | Daytrader | BTC | -1,0 % | Nachzieh-Stopp |
+| 2026-12-31 22:11 | Trend-Agent schnell | ADA | -1,3 % | Trend 0/4 |
+| 2026-12-31 22:11 | Trend-Agent schnell | AVAX | -3,5 % | Trend 0/4 |
+| 2026-12-31 22:11 | Trend-Agent schnell | LINK | -4,3 % | Trend 0/4 |
 | 2026-12-31 15:45 | Daytrader | PEPE | -4,5 % | Stopp |
 | 2026-12-31 07:18 | Kerzen-Agent | BTC | +3,9 % | Ziel erreicht |
 | 2026-12-30 23:20 | Kerzen-Agent | SOL | -1,9 % | Stopp |
@@ -94,10 +98,6 @@ Abgerechnet bis 2026-12-30. Entschieden wird jeden Vormittag, ausgeführt zum n�
 | 2026-12-30 02:13 | Mix-Agent (Krypto + Gold) | LINK | -2,6 % | Trend 0/4 |
 | 2026-12-30 02:13 | Trend-Agent | LINK | -6,9 % | Trend 0/4 |
 | 2026-12-29 21:31 | Daytrader | PENGU | -7,4 % | Stopp |
-| 2026-12-29 16:22 | Trend-Agent schnell | LINK | -3,4 % | Trend 0/4 |
-| 2026-12-29 04:55 | Meme-Trend-Agent | DOGE | -3,3 % | Trend 0/4 |
-| 2026-12-29 04:55 | Meme-Trend-Agent | FLOKI | -6,0 % | Trend 0/4 |
-| 2026-12-29 04:55 | Trend-Agent | XRP | 0,0 % | Trend 0/4 |
 
 ## Wichtig
 
