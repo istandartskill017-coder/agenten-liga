@@ -2,35 +2,35 @@
 
 > **Nur Spielgeld.** Kein Börsenkonto, keine Schlüssel, keine echten Orders. Jeder Agent hat beim Start 1.000 USDT Spielgeld bekommen und handelt nach einer festen Regel. Gebühr 0,15 % + Schlupf 0,10 % pro Order sind eingerechnet.
 
-**Stand:** 2027-01-02 08:30 UTC · **läuft seit:** 12,6 Tagen · **Lauf:** ok · 1 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
+**Stand:** 2027-01-02 15:49 UTC · **läuft seit:** 12,9 Tagen · **Lauf:** ok · 0 Spielgeld-Orders in diesem Lauf · **Daten:** binance (78), kraken (3), kraken-zinsen (1), hyperliquid (1)
 
 | Platz | Agent | Wert | seit Start | größter Rückgang | Trades | Treffer | hält gerade |
 |---:|---|---:|---:|---:|---:|---:|---|
 | 1 | **Maximum-Bot** (seit 29.12.) | 1.032 | +3,2 % | -2,2 % | 0 | - | siehe unten |
 | 2 | **Kerzen-Agent** | 1.014 | +1,4 % | -4,0 % | 13 | 62 % | nur Bargeld |
 | 3 | **Maximum-Bot ohne Hebel** (seit 29.12.) | 1.014 | +1,4 % | -0,7 % | 0 | - | siehe unten |
-| 4 | **Dip-Käufer** | 1.004 | +0,4 % | -0,4 % | 1 | 100 % | ETH |
+| 4 | **Dip-Käufer** | 1.001 | +0,1 % | -0,7 % | 1 | 100 % | ETH |
 | 5 | **Meme-Jäger** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 6 | **Ichimoku (alter Bot)** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 7 | **Momentum mit Bremse** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 8 | **Momentum mit Bremse, nur große Coins** | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
 | 9 | **Gold-Trend-Agent** (seit 29.12.) | 1.000 | 0,0 % | 0,0 % | 0 | - | nur Bargeld |
-| 10 | **Angst-und-Gier-Agent** | 998 | -0,2 % | -8,2 % | 0 | - | BTC |
-| 11 | **Nur Bitcoin halten** | 998 | -0,2 % | -8,2 % | 0 | - | BTC |
-| 12 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
-| 13 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
-| 14 | **Mix-Agent (Krypto + Gold)** (seit 29.12.) | 996 | -0,4 % | -0,5 % | 5 | 0 % | BTC, ETH |
-| 15 | **Maximum-Bot auf Kraken** (seit 29.12.) | 996 | -0,4 % | -5,6 % | 0 | - | siehe unten |
+| 10 | **Kopier-Topf (HLP)** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | HLP |
+| 11 | **Zinsen-Agent** (seit 29.12.) | 998 | -0,2 % | -0,2 % | 0 | - | BTC-ZINS |
+| 12 | **Mix-Agent (Krypto + Gold)** (seit 29.12.) | 996 | -0,4 % | -0,5 % | 5 | 0 % | BTC, ETH |
+| 13 | **Maximum-Bot auf Kraken** (seit 29.12.) | 996 | -0,4 % | -5,6 % | 0 | - | siehe unten |
+| 14 | **Angst-und-Gier-Agent** | 996 | -0,4 % | -8,4 % | 0 | - | BTC |
+| 15 | **Nur Bitcoin halten** | 996 | -0,4 % | -8,4 % | 0 | - | BTC |
 | 16 | **Trend-Agent** | 989 | -1,1 % | -1,5 % | 10 | 10 % | BTC, ETH |
-| 17 | **Nur Gold halten** (seit 29.12.) | 988 | -1,2 % | -1,9 % | 0 | - | PAXG |
-| 18 | **Drei-Märkte-Agent** (seit 29.12.) | 982 | -1,8 % | -1,8 % | 0 | - | PAXG, QQQ |
+| 17 | **Nur Gold halten** (seit 29.12.) | 987 | -1,3 % | -1,9 % | 0 | - | PAXG |
+| 18 | **Drei-Märkte-Agent** (seit 29.12.) | 981 | -1,9 % | -1,9 % | 0 | - | PAXG, QQQ |
 | 19 | **Tagesausbruch** | 974 | -2,6 % | -3,3 % | 5 | 20 % | nur Bargeld |
-| 20 | **Drei Märkte halten** (seit 29.12.) | 971 | -2,9 % | -4,0 % | 0 | - | BTC, PAXG, QQQ |
-| 21 | **Meme-Trend-Agent** | 966 | -3,4 % | -3,5 % | 16 | 6 % | MEME, PENGU, WIF |
-| 22 | **Momentum-Agent** | 954 | -4,6 % | -5,6 % | 0 | - | PEPE |
-| 23 | **Trend-Agent schnell** | 938 | -6,2 % | -6,6 % | 25 | 4 % | ETH |
-| 24 | **Meme-Coins halten** | 937 | -6,3 % | -8,5 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
-| 25 | **Große Coins halten** | 937 | -6,3 % | -8,2 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
+| 20 | **Drei Märkte halten** (seit 29.12.) | 969 | -3,1 % | -4,1 % | 0 | - | BTC, PAXG, QQQ |
+| 21 | **Meme-Trend-Agent** | 967 | -3,3 % | -3,5 % | 16 | 6 % | MEME, PENGU, WIF |
+| 22 | **Momentum-Agent** | 958 | -4,2 % | -5,6 % | 0 | - | PEPE |
+| 23 | **Meme-Coins halten** | 941 | -5,9 % | -8,5 % | 0 | - | 1000SATS, ACT, BOME, BONK, DOGE, DOGS, FLOKI, MEME, NEIRO, PENGU, PEOPLE, PEPE, SHIB, TRUMP, TURBO, WIF |
+| 24 | **Trend-Agent schnell** | 937 | -6,3 % | -6,6 % | 25 | 4 % | ETH |
+| 25 | **Große Coins halten** | 932 | -6,8 % | -8,7 % | 0 | - | ADA, AVAX, BNB, BTC, ETH, LINK, SOL, XRP |
 | 26 | **Daytrader** | 926 | -7,4 % | -7,4 % | 8 | 0 % | nur Bargeld |
 
 ![Verlauf](state/chart.svg)
